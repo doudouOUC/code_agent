@@ -1,5 +1,25 @@
 # qwen-code feature 技术方案
 
+## fresh ingest、P1 服务端与 GC MQ，2026-11-29
+
+main `885bdc7f26ad`；本节更新11-28日更，重叠能力、配置与路径取代下方旧日期口径。 W48累计61个本人PR：58 merged / 1 open / 2 closed，58个merge均在main；公开强类型SDK18247仍open。
+
+[#18557](../weekly-report/2026-11-23_2026-11-29/implementations/pr-18557.md) 已合入：默认关闭的fresh ingest选择、原子RUNNING owner转交、取消优先认领和重放202推送；非全量无stream。
+
+[#18559](../weekly-report/2026-11-23_2026-11-29/implementations/pr-18559.md) 已合入：默认关闭MySQL-only GC wake，SQL任务权威和1秒polling兜底；不含全量清理/receipt裁剪。
+
+[#18561](../weekly-report/2026-11-23_2026-11-29/implementations/pr-18561.md) 仅设计合入：P1.1 claim与P1.2 holder通道分开；后续服务端已部分实现，CLI poller仍缺。
+
+[#18589](../weekly-report/2026-11-23_2026-11-29/implementations/pr-18589.md) 已合入：DB时钟30秒claim reservation，成功writer acquire消费；不绕过原takeover/lease证明。
+
+[#18592](../weekly-report/2026-11-23_2026-11-29/implementations/pr-18592.md) 已合入：默认关闭P1.1私有poll/claim与30秒push fallback；当前CLI poller和P1.2 holder通道仍未实现。
+
+[#18594](../weekly-report/2026-11-23_2026-11-29/implementations/pr-18594.md) CI定义已合入：MQ case强制参数、精确method选择与报告fail-closed；非本次实测CI通过。
+
+[#18608](../weekly-report/2026-11-23_2026-11-29/implementations/pr-18608.md) 已合入：GC source扫描USE改FORCE unique-id索引，更新查询预算测试识别；未量化性能。
+
+本次仅完整diff/文件、源码、引用、格式和命令静态核验；未运行产品测试、构建、typecheck、CI、MySQL、RocketMQ、Hosted、Kubernetes、provider、性能或浏览器验收。保留旧日期史料及现有调度设计，createdAt归属周不变。
+
 ## 共享 Broker 入口与事件 ingest 前两片，2026-11-28
 
 main `95502a5c27b9`；本节更新11-27日更，重叠状态、配置和路径取代下方旧日期口径。 W48累计54个本人PR：51 merged / 1 open / 2 closed；51个merge均在main，仅18247仍open。

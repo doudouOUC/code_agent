@@ -1,5 +1,15 @@
 # Managed 普通客户端、交互与事件投影
 
+## fresh ingest、P1 服务端与 GC MQ，2026-11-29
+
+main `885bdc7f26ad`；本节更新11-28日更，重叠能力、配置与路径取代下方旧日期口径。
+
+[#18592](../../weekly-report/2026-11-23_2026-11-29/implementations/pr-18592.md) 已合入：默认关闭P1.1私有poll/claim与30秒push fallback；当前CLI poller和P1.2 holder通道仍未实现。
+
+P1.1的30秒DB reservation、私有poll、静态成员容量门与30秒push fallback已合；harness-pull.enabled默认false。当前CLI/Core没有work-pull/1广告或poll loop，P1.2 holder-channel/请求回复表和未配置成员仍仅设计，不能把服务端片段说成已运行的完整pull或取消Java直连。
+
+本次仅完整diff/文件、源码、引用、格式和命令静态核验；未运行产品测试、构建、typecheck、CI、MySQL、RocketMQ、Hosted、Kubernetes、provider、性能或浏览器验收。保留旧日期史料及现有调度设计，createdAt归属周不变。
+
 ## 共享 Broker 入口与事件 ingest 前两片，2026-11-28
 
 main `95502a5c27b9`；本节更新11-27日更，重叠状态、配置和路径取代下方旧日期口径。

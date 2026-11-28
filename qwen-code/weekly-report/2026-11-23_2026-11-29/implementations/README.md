@@ -56,5 +56,12 @@
 | [#18506](https://github.com/QwenLM/qwen-code/pull/18506) | merged | perf(managed-agent): Avoid replay floor full-table scans | [pr-18506.md](pr-18506.md) |
 | [#18509](https://github.com/QwenLM/qwen-code/pull/18509) | merged | feat(managed-agent): Propose Harness event ingest and add its Store route | [pr-18509.md](pr-18509.md) |
 | [#18519](https://github.com/QwenLM/qwen-code/pull/18519) | merged | feat(cli): Push an ingested Turn's events from the Harness | [pr-18519.md](pr-18519.md) |
+| [#18557](https://github.com/QwenLM/qwen-code/pull/18557) | merged | feat(managed-agent): Hand a fresh Turn's event delivery to the Harness | [pr-18557.md](pr-18557.md) |
+| [#18559](https://github.com/QwenLM/qwen-code/pull/18559) | merged | feat(managed-agent): Wake MySQL session resource GC via RocketMQ | [pr-18559.md](pr-18559.md) |
+| [#18561](https://github.com/QwenLM/qwen-code/pull/18561) | merged | docs(managed-agent): Design Harness pull for released Sessions (P1) | [pr-18561.md](pr-18561.md) |
+| [#18589](https://github.com/QwenLM/qwen-code/pull/18589) | merged | feat(managed-agent): Reserve a Harness claim until its writer acquires | [pr-18589.md](pr-18589.md) |
+| [#18592](https://github.com/QwenLM/qwen-code/pull/18592) | merged | feat(managed-agent): Let a Harness claim released Sessions over a work poll | [pr-18592.md](pr-18592.md) |
+| [#18594](https://github.com/QwenLM/qwen-code/pull/18594) | merged | ci(managed-agent): Require the Session resource GC MQ test | [pr-18594.md](pr-18594.md) |
+| [#18608](https://github.com/QwenLM/qwen-code/pull/18608) | merged | fix(managed-agent): Bound session resource GC scans | [pr-18608.md](pr-18608.md) |
 
-_按个人 PR 口径更新于 2026-11-28_
+_按个人 PR 口径更新于 2026-11-29_
