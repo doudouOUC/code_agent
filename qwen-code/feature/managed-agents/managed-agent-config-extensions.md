@@ -1,5 +1,25 @@
 # Managed Agent：有效配置、初始化、Skills、MCP 与 Hooks
 
+## P1.1 CLI、公开 Skills 与 P1.2 候选，2026-11-30
+
+main `e890893740a8`；本节整理11-29日更，重叠状态和能力取代旧日期口径。
+
+[#18624](../../weekly-report/2026-11-23_2026-11-29/implementations/pr-18624.md) 已合入：4线程offer、独立超时、同boot串行与100候选窗口；原容量/claim门不变。
+
+[#18626](../../weekly-report/2026-11-23_2026-11-29/implementations/pr-18626.md) 已合入：opt-in CLI广告/轮询、容量门、reservation去重与self-load，补齐P1.1；非P1.2去直连。
+
+[#18674](../../weekly-report/2026-11-23_2026-11-29/implementations/pr-18674.md) 已合入：公开GET skills复用WebShell目录和读授权/no-store，仅metadata，不启动Harness。
+
+[#18682](../../weekly-report/2026-11-23_2026-11-29/implementations/pr-18682.md) 当前open：request持久化/凭据恢复、full poll与CLI executor已有代码，但feature广告/Java transport/reply面未齐。
+
+18626已补work-pull/1广告与实际CLI loop：显式work URL/instance、cold-open余量、Bearer/契约、self-load、原reservation去重；Java harness-pull仍默认关闭，配置匹配后P1.1成立。18624隔离慢attempt并保同boot串行；18650仅给出跨Java/健康双Harness测试定义，P1.1仍可直连静态成员。此处取代旧日期“CLI poller尚缺”，不等价P1.2。
+
+18682当前open diff不是空schema：有placement-fenced JDBC request、凭据redact/restore、full poll/显式pullHeld及CLI unary executor/events-push/watchdog；但未广告holder-channel/1，Java/SDK transport、reply HTTP和完整holder路由仍未接齐，不能承诺非成员/全量stream-free P1.2。
+
+公开GET Session skills与旧WebShell POST共用READER_ACTOR/当前读授权和no-store目录，仅names/descriptions；初始/active配置来源沿用既有服务，不触发安装、Runtime/Harness或SDK发行。
+
+本次仅文件/diff、源码、引用、格式和命令静态核验；未执行产品测试、构建、typecheck、CI、MySQL、RocketMQ、Hosted、Kubernetes、业务provider、性能或浏览器验收。P1.1/P4测试合入不等于本次独立通过，旧日期史料与现有设计保留。
+
 ## fresh ingest、P1 服务端与 GC MQ，2026-11-29
 
 main `885bdc7f26ad`；本节更新11-28日更，重叠能力、配置与路径取代下方旧日期口径。

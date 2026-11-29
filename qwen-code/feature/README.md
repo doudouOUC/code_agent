@@ -1,5 +1,25 @@
 # qwen-code feature 技术方案
 
+## P1.1 CLI、公开 Skills 与 P1.2 候选，2026-11-30
+
+main `e890893740a8`；本节整理11-29日更，重叠状态和能力取代旧日期口径。 W48累计68个本人PR：64 merged / 2 open / 2 closed；63个merged在main，18638仅dev。18247/18682仍open，不改变createdAt归属。
+
+[#18624](../weekly-report/2026-11-23_2026-11-29/implementations/pr-18624.md) 已合入：4线程offer、独立超时、同boot串行与100候选窗口；原容量/claim门不变。
+
+[#18626](../weekly-report/2026-11-23_2026-11-29/implementations/pr-18626.md) 已合入：opt-in CLI广告/轮询、容量门、reservation去重与self-load，补齐P1.1；非P1.2去直连。
+
+[#18638](../weekly-report/2026-11-23_2026-11-29/implementations/pr-18638.md) 仅dev/managed-agent已合入、未进入main：独立park观察lane，按boot/event/placement锁内fence。
+
+[#18650](../weekly-report/2026-11-23_2026-11-29/implementations/pr-18650.md) 仅测试合入：双Java/健康双Harness、lost claim回复及旧writer fence的P1.1定义；本次未执行。
+
+[#18671](../weekly-report/2026-11-23_2026-11-29/implementations/pr-18671.md) 仅测试合入：双Java故障、批次重放/乱序、取消及stream/ingest事件等价定义；无本次测量结果。
+
+[#18674](../weekly-report/2026-11-23_2026-11-29/implementations/pr-18674.md) 已合入：公开GET skills复用WebShell目录和读授权/no-store，仅metadata，不启动Harness。
+
+[#18682](../weekly-report/2026-11-23_2026-11-29/implementations/pr-18682.md) 当前open：request持久化/凭据恢复、full poll与CLI executor已有代码，但feature广告/Java transport/reply面未齐。
+
+本次仅文件/diff、源码、引用、格式和命令静态核验；未执行产品测试、构建、typecheck、CI、MySQL、RocketMQ、Hosted、Kubernetes、业务provider、性能或浏览器验收。P1.1/P4测试合入不等于本次独立通过，旧日期史料与现有设计保留。
+
 ## fresh ingest、P1 服务端与 GC MQ，2026-11-29
 
 main `885bdc7f26ad`；本节更新11-28日更，重叠能力、配置与路径取代下方旧日期口径。 W48累计61个本人PR：58 merged / 1 open / 2 closed，58个merge均在main；公开强类型SDK18247仍open。

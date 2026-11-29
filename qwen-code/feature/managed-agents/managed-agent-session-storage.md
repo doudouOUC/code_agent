@@ -1,5 +1,21 @@
 # Managed Session：记录格式、提交与协议限额
 
+## P1.1 CLI、公开 Skills 与 P1.2 候选，2026-11-30
+
+main `e890893740a8`；本节整理11-29日更，重叠状态和能力取代旧日期口径。
+
+[#18638](../../weekly-report/2026-11-23_2026-11-29/implementations/pr-18638.md) 仅dev/managed-agent已合入、未进入main：独立park观察lane，按boot/event/placement锁内fence。
+
+[#18671](../../weekly-report/2026-11-23_2026-11-29/implementations/pr-18671.md) 仅测试合入：双Java故障、批次重放/乱序、取消及stream/ingest事件等价定义；无本次测量结果。
+
+[#18682](../../weekly-report/2026-11-23_2026-11-29/implementations/pr-18682.md) 当前open：request持久化/凭据恢复、full poll与CLI executor已有代码，但feature广告/Java transport/reply面未齐。
+
+18682当前open diff不是空schema：有placement-fenced JDBC request、凭据redact/restore、full poll/显式pullHeld及CLI unary executor/events-push/watchdog；但未广告holder-channel/1，Java/SDK transport、reply HTTP和完整holder路由仍未接齐，不能承诺非成员/全量stream-free P1.2。
+
+main V1仍49表；18682候选50表，新增ma_harness_request和pull-held标记，不能与main目录混用或以表数推兼容。18638只在dev的原attachment观察fence不倒算为main修复；均无原地升级链。
+
+本次仅文件/diff、源码、引用、格式和命令静态核验；未执行产品测试、构建、typecheck、CI、MySQL、RocketMQ、Hosted、Kubernetes、业务provider、性能或浏览器验收。P1.1/P4测试合入不等于本次独立通过，旧日期史料与现有设计保留。
+
 ## fresh ingest、P1 服务端与 GC MQ，2026-11-29
 
 main `885bdc7f26ad`；本节更新11-28日更，重叠能力、配置与路径取代下方旧日期口径。

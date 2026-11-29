@@ -63,5 +63,12 @@
 | [#18592](https://github.com/QwenLM/qwen-code/pull/18592) | merged | feat(managed-agent): Let a Harness claim released Sessions over a work poll | [pr-18592.md](pr-18592.md) |
 | [#18594](https://github.com/QwenLM/qwen-code/pull/18594) | merged | ci(managed-agent): Require the Session resource GC MQ test | [pr-18594.md](pr-18594.md) |
 | [#18608](https://github.com/QwenLM/qwen-code/pull/18608) | merged | fix(managed-agent): Bound session resource GC scans | [pr-18608.md](pr-18608.md) |
+| [#18624](https://github.com/QwenLM/qwen-code/pull/18624) | merged | fix(managed-agent): harden Harness work polling | [pr-18624.md](pr-18624.md) |
+| [#18626](https://github.com/QwenLM/qwen-code/pull/18626) | merged | feat(managed-agent): Let a Hosted Harness claim released Sessions over the work poll | [pr-18626.md](pr-18626.md) |
+| [#18638](https://github.com/QwenLM/qwen-code/pull/18638) | merged | fix(managed-agent): fence parked Harness observations by attachment | [pr-18638.md](pr-18638.md) |
+| [#18650](https://github.com/QwenLM/qwen-code/pull/18650) | merged | test(managed-agent): Cover P1.1 pull handoff across Java replicas | [pr-18650.md](pr-18650.md) |
+| [#18671](https://github.com/QwenLM/qwen-code/pull/18671) | merged | test(managed-agent): Verify P4 event ingest across Java replicas | [pr-18671.md](pr-18671.md) |
+| [#18674](https://github.com/QwenLM/qwen-code/pull/18674) | merged | feat(managed-agent): Expose Session Skills in the public API | [pr-18674.md](pr-18674.md) |
+| [#18682](https://github.com/QwenLM/qwen-code/pull/18682) | open | feat(managed-agent): Add P1.2 holder-channel foundation | [pr-18682.md](pr-18682.md) |
 
-_按个人 PR 口径更新于 2026-11-29_
+_按个人 PR 口径更新于 2026-11-30_
