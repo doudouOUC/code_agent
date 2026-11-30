@@ -1,5 +1,7 @@
 # 2026-11-23 ~ 2026-11-29 PR 实现文档
 
+已于2026-11-30周一上午按北京时间完整创建周独立复核：68个本人PR，64 merged / 2 open / 2 closed；其中63个merge在main，18638仅dev/managed-agent。实现按固定PR diff与最新main分开描述，不纳入新周创建的PR。
+
 | PR | 状态 | 标题 | 实现文档 |
 |---|---|---|---|
 | [#18125](https://github.com/QwenLM/qwen-code/pull/18125) | merged | fix(managed-agent): Discover runtime providers with the application loader | [pr-18125.md](pr-18125.md) |

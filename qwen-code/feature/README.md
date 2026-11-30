@@ -1,5 +1,19 @@
 # qwen-code feature 技术方案
 
+## W48完整周复核，2026-11-30 周更
+
+main `a4429a752137`；独立复核北京时间11-23至11-29完整创建周。本节取代下方同日凌晨及更早日期的重叠现状，旧日期和固定PR原范围保留。
+
+W48共68个本人PR，64 merged / 2 open / 2 closed；63个merge在main，[#18638](../weekly-report/2026-11-23_2026-11-29/implementations/pr-18638.md)仅dev/managed-agent合入；[#18247](../weekly-report/2026-11-23_2026-11-29/implementations/pr-18247.md)与[#18682](../weekly-report/2026-11-23_2026-11-29/implementations/pr-18682.md)仍open。周一新建PR不纳入本周统计。
+
+原Action停靠/多实例恢复、默认关闭fresh ingest、[#18626](../weekly-report/2026-11-23_2026-11-29/implementations/pr-18626.md)的opt-in P1.1 CLI poll与公开Skills已按代码核对；测试合入不等于本次独立通过或部署已开启。P1.1仍允许Java直连静态成员，完整holder通道不在本周已交付能力内。
+
+[#18682](../weekly-report/2026-11-23_2026-11-29/implementations/pr-18682.md)固定head仍为候选：full poll、凭据恢复、CLI unary executor等不等于完整P1.2。最新main已另行具备ma_harness_request/JDBC生命周期原语和HostedHarnessClient.Builder.httpClient通用注入，但生产work poll/reply与holder transport尚未接线，也没有holder-channel/1广告；不能再说main完全没有请求表或通用注入入口，也不能反推完整通道可用。
+
+main和候选V1均为50表，但main没有is_harness_pull_held标记且请求契约/实现不同；同名表和相同数量不是目录兼容证明。main的enqueue锁Session核placement，交付/回复用DB deadline与boot CAS，close保留交付证据，takeover过期旧epoch、retirement/sweep有界清理；没有候选凭据恢复或自动sweep接线。V1仍按重建开发目录处理，无原地升级链。
+
+本次只做完整周分页、PR文件/patch与源码、格式/引用/命令静态复核；未运行产品测试、构建、typecheck、CI、MySQL、RocketMQ、Hosted、Kubernetes、业务provider、性能或浏览器验收。后续main事实不倒算为本周PR原始diff，也不新增窗口外/其他作者PR条目。
+
 ## P1.1 CLI、公开 Skills 与 P1.2 候选，2026-11-30
 
 main `e890893740a8`；本节整理11-29日更，重叠状态和能力取代旧日期口径。 W48累计68个本人PR：64 merged / 2 open / 2 closed；63个merged在main，18638仅dev。18247/18682仍open，不改变createdAt归属。

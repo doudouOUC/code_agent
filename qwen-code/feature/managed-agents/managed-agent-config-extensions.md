@@ -1,5 +1,15 @@
 # Managed Agent：有效配置、初始化、Skills、MCP 与 Hooks
 
+## 公开Skills与pull配置边界，2026-11-30 周更
+
+main `a4429a752137`；独立复核北京时间11-23至11-29完整创建周。本节取代下方同日凌晨及更早日期的重叠现状，旧日期和固定PR原范围保留。
+
+[#18682](../../weekly-report/2026-11-23_2026-11-29/implementations/pr-18682.md)固定head仍为候选：full poll、凭据恢复、CLI unary executor等不等于完整P1.2。最新main已另行具备ma_harness_request/JDBC生命周期原语和HostedHarnessClient.Builder.httpClient通用注入，但生产work poll/reply与holder transport尚未接线，也没有holder-channel/1广告；不能再说main完全没有请求表或通用注入入口，也不能反推完整通道可用。
+
+公开GET Session skills沿用WebShell读授权/no-store与metadata-only目录；Java harness-pull/event-ingest仍默认关闭，CLI work URL与instance为显式opt-in。此处不修改安装、模型执行或权限规则。
+
+本次只做完整周分页、PR文件/patch与源码、格式/引用/命令静态复核；未运行产品测试、构建、typecheck、CI、MySQL、RocketMQ、Hosted、Kubernetes、业务provider、性能或浏览器验收。后续main事实不倒算为本周PR原始diff，也不新增窗口外/其他作者PR条目。
+
 ## P1.1 CLI、公开 Skills 与 P1.2 候选，2026-11-30
 
 main `e890893740a8`；本节整理11-29日更，重叠状态和能力取代旧日期口径。
