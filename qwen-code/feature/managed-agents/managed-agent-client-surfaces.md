@@ -1,5 +1,21 @@
 # Managed 普通客户端、交互与事件投影
 
+## P3/P5后续实现、ACP与CI边界，2026-12-02
+
+main `0155cf6e140f`；本节为12-01新建PR日更，取代下方旧日期重叠现状，不改原PR范围/创建周。新增16个本人PR；W49累计28个，27 merged / 1 open / 0 closed。
+
+[#18816](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-18816.md) 已合入：attached 无 prompt 状态读最多等2秒 cleanup，不改变 busy/cleanup 准入。
+
+[#18825](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-18825.md) 已合入：空池pull-only、首poller契约、可选readiness贡献及默认120秒claim期限。
+
+[#18849](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-18849.md) 已合入：认证HTTP/SSE ACP文本/permission试点，显式WebShell开关；多副本/完整协议待验。
+
+[#18870](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-18870.md) 已合入：holder上的side-query/client-files，路径限定剥凭据、原身份与nonce派生恢复。
+
+ACP公共认证POST/GET/DELETE /acp复用MA Session/Turn/Action；WebShell仅显式acpConversationCwd+baseUrl启用文本/permission试点。原REST保留；断流重连load但不自动重提，结构化question/完整ACP方法/stdio直连与多副本无缝接管未交付。
+
+本次完整核对 changed files/patch、固定 PR head 与 main，执行文档引用/统计/源码静态审计；未运行产品测试、构建、typecheck、CI、MySQL、Hosted、provider、性能或浏览器验收。 保留下方旧日期历史与独立调度设计。
+
 ## P1.2接线、P3前两步与外部Runtime恢复，2026-12-01
 
 main `347961396523`；本节按11-30创建窗口整理，重叠现状取代下方旧日期“holder尚未接线”等口径，保留各PR原范围与历史。W49新增12个本人PR，均merged main；不移动旧周PR。

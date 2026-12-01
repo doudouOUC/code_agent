@@ -1,5 +1,21 @@
 # SDK (Python / TypeScript / Java) 技术方案
 
+## P3/P5后续实现、ACP与CI边界，2026-12-02
+
+main `0155cf6e140f`；本节为12-01新建PR日更，取代下方旧日期重叠现状，不改原PR范围/创建周。新增16个本人PR；W49累计28个，27 merged / 1 open / 0 closed。
+
+[#18783](../weekly-report/2026-11-30_2026-12-06/implementations/pr-18783.md) 已合入：create 绑定原 Session，poll 文档可结束正在等待的协商。
+
+[#18849](../weekly-report/2026-11-30_2026-12-06/implementations/pr-18849.md) 已合入：认证HTTP/SSE ACP文本/permission试点，显式WebShell开关；多副本/完整协议待验。
+
+[#18870](../weekly-report/2026-11-30_2026-12-06/implementations/pr-18870.md) 已合入：holder上的side-query/client-files，路径限定剥凭据、原身份与nonce派生恢复。
+
+ACP公共认证POST/GET/DELETE /acp复用MA Session/Turn/Action；WebShell仅显式acpConversationCwd+baseUrl启用文本/permission试点。原REST保留；断流重连load但不自动重提，结构化question/完整ACP方法/stdio直连与多副本无缝接管未交付。
+
+原SDK的HttpClient注入继续承载holder通道；create及不带Session路径的调用绑定选定Session。side-query的prepare携tenant/session，submit/status/cancel沿同一holder选择；凭据在请求入库前剥离，交付时按原身份/nonce恢复，原hash校验保持。没有借此发布新版SDK，也不能把未知写入安全重试。
+
+本次完整核对 changed files/patch、固定 PR head 与 main，执行文档引用/统计/源码静态审计；未运行产品测试、构建、typecheck、CI、MySQL、Hosted、provider、性能或浏览器验收。 保留下方旧日期历史与独立调度设计。
+
 ## P1.2接线、P3前两步与外部Runtime恢复，2026-12-01
 
 main `347961396523`；本节按11-30创建窗口整理，重叠现状取代下方旧日期“holder尚未接线”等口径，保留各PR原范围与历史。W49新增12个本人PR，均merged main；不移动旧周PR。

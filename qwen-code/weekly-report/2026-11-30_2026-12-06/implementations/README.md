@@ -14,5 +14,21 @@
 | [#18736](https://github.com/QwenLM/qwen-code/pull/18736) | merged | feat(cli): Cap the Sessions a Hosted Harness claims (P3.1) | [pr-18736.md](pr-18736.md) |
 | [#18737](https://github.com/QwenLM/qwen-code/pull/18737) | merged | feat(managed-agent): Place new Sessions by Harness claim (P3.2) | [pr-18737.md](pr-18737.md) |
 | [#18751](https://github.com/QwenLM/qwen-code/pull/18751) | merged | fix(managed-agent): Resolve external file sessions across Broker replicas | [pr-18751.md](pr-18751.md) |
+| [#18783](https://github.com/QwenLM/qwen-code/pull/18783) | merged | fix(managed-agent): Unblock holder-channel negotiation and queue creates on their Session | [pr-18783.md](pr-18783.md) |
+| [#18797](https://github.com/QwenLM/qwen-code/pull/18797) | merged | test(managed-agent): Measure push and pull latency on the same load (P3.0) | [pr-18797.md](pr-18797.md) |
+| [#18803](https://github.com/QwenLM/qwen-code/pull/18803) | merged | fix(managed-agent): Run user-message queue transactions at READ COMMITTED | [pr-18803.md](pr-18803.md) |
+| [#18808](https://github.com/QwenLM/qwen-code/pull/18808) | merged | feat(managed-agent): Wake pull-holder waits from a 50 ms tick (P3.3) | [pr-18808.md](pr-18808.md) |
+| [#18816](https://github.com/QwenLM/qwen-code/pull/18816) | merged | fix(serve): Let a Hosted status read wait out a finished Turn's cleanup | [pr-18816.md](pr-18816.md) |
+| [#18819](https://github.com/QwenLM/qwen-code/pull/18819) | merged | docs(managed-agent): Design the zero-Push launch for Harness pull (P5) | [pr-18819.md](pr-18819.md) |
+| [#18822](https://github.com/QwenLM/qwen-code/pull/18822) | merged | test(managed-agent): Record where recovery stops after a pull holder stalls or drains (P5.0) | [pr-18822.md](pr-18822.md) |
+| [#18825](https://github.com/QwenLM/qwen-code/pull/18825) | merged | feat(managed-agent): Serve a Harness pool without members through polls (P5.1) | [pr-18825.md](pr-18825.md) |
+| [#18828](https://github.com/QwenLM/qwen-code/pull/18828) | merged | test(managed-agent): Run the P5.0 experiment on durable local Runtimes | [pr-18828.md](pr-18828.md) |
+| [#18837](https://github.com/QwenLM/qwen-code/pull/18837) | merged | feat(managed-agent): Report Harness claim demand as gauges (P5.5a) | [pr-18837.md](pr-18837.md) |
+| [#18839](https://github.com/QwenLM/qwen-code/pull/18839) | merged | feat(managed-agent): Shorten recovery after a pull holder stalls or drains (P5.4) | [pr-18839.md](pr-18839.md) |
+| [#18845](https://github.com/QwenLM/qwen-code/pull/18845) | merged | feat(managed-agent): Claim Sessions for lifecycle operations in pull-only mode (P5.2) | [pr-18845.md](pr-18845.md) |
+| [#18849](https://github.com/QwenLM/qwen-code/pull/18849) | merged | feat(managed-agent): Add an ACP v1 conversation pilot | [pr-18849.md](pr-18849.md) |
+| [#18861](https://github.com/QwenLM/qwen-code/pull/18861) | merged | ci(managed-agent): Deduplicate Runtime Broker tests in the MySQL job | [pr-18861.md](pr-18861.md) |
+| [#18870](https://github.com/QwenLM/qwen-code/pull/18870) | merged | feat(managed-agent): derive channel credentials and route pull-only side queries and client files (P5.3) | [pr-18870.md](pr-18870.md) |
+| [#18878](https://github.com/QwenLM/qwen-code/pull/18878) | open | fix(managed-agent): Unblock the MySQL CI unit-test phase | [pr-18878.md](pr-18878.md) |
 
-_按个人 PR 口径更新于 2026-12-01_
+_按个人 PR 口径更新于 2026-12-02_
