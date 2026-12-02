@@ -29,6 +29,21 @@
 | [#18849](https://github.com/QwenLM/qwen-code/pull/18849) | merged | feat(managed-agent): Add an ACP v1 conversation pilot | [pr-18849.md](pr-18849.md) |
 | [#18861](https://github.com/QwenLM/qwen-code/pull/18861) | merged | ci(managed-agent): Deduplicate Runtime Broker tests in the MySQL job | [pr-18861.md](pr-18861.md) |
 | [#18870](https://github.com/QwenLM/qwen-code/pull/18870) | merged | feat(managed-agent): derive channel credentials and route pull-only side queries and client files (P5.3) | [pr-18870.md](pr-18870.md) |
-| [#18878](https://github.com/QwenLM/qwen-code/pull/18878) | open | fix(managed-agent): Unblock the MySQL CI unit-test phase | [pr-18878.md](pr-18878.md) |
+| [#18878](https://github.com/QwenLM/qwen-code/pull/18878) | merged | fix(managed-agent): Unblock the MySQL CI unit-test phase | [pr-18878.md](pr-18878.md) |
+| [#18886](https://github.com/QwenLM/qwen-code/pull/18886) | merged | feat(kubernetes): Run the reference chart's Harnesses pull-only (P5.5b) | [pr-18886.md](pr-18886.md) |
+| [#18902](https://github.com/QwenLM/qwen-code/pull/18902) | merged | test(managed-agent): Add the P5.6 combined launch gate for zero-member pull | [pr-18902.md](pr-18902.md) |
+| [#18915](https://github.com/QwenLM/qwen-code/pull/18915) | merged | fix(managed-agent): Enforce pull claim deadline during runtime preparation and complete P5.6 gate cases | [pr-18915.md](pr-18915.md) |
+| [#18924](https://github.com/QwenLM/qwen-code/pull/18924) | merged | fix(managed-agent): Recover unbound Session creation after deadlocks | [pr-18924.md](pr-18924.md) |
+| [#18926](https://github.com/QwenLM/qwen-code/pull/18926) | merged | fix(cli): Drain async Hooks during Hosted Session deletion | [pr-18926.md](pr-18926.md) |
+| [#18930](https://github.com/QwenLM/qwen-code/pull/18930) | merged | feat(managed-agent): Prepare packages in pull-only mode through object links | [pr-18930.md](pr-18930.md) |
+| [#18934](https://github.com/QwenLM/qwen-code/pull/18934) | merged | perf(managed-agent): Batch Hosted Harness message reads | [pr-18934.md](pr-18934.md) |
+| [#18942](https://github.com/QwenLM/qwen-code/pull/18942) | merged | refactor(managed-agent): remove Session-create warm | [pr-18942.md](pr-18942.md) |
+| [#18948](https://github.com/QwenLM/qwen-code/pull/18948) | open | feat(managed-agent): Unify Hosted Harness on pull scheduling and remove push mode (P6.1-P6.3) | [pr-18948.md](pr-18948.md) |
+| [#18953](https://github.com/QwenLM/qwen-code/pull/18953) | merged | fix(managed-agent): Run Turn dispatch leases on database time | [pr-18953.md](pr-18953.md) |
+| [#18955](https://github.com/QwenLM/qwen-code/pull/18955) | open | feat(managed-agent): Make ACP v1 stateless across replicas and harden P0 | [pr-18955.md](pr-18955.md) |
+| [#18972](https://github.com/QwenLM/qwen-code/pull/18972) | merged | fix(managed-agent): Release external Runtime placement slots on binding retirement | [pr-18972.md](pr-18972.md) |
+| [#18979](https://github.com/QwenLM/qwen-code/pull/18979) | open | perf(managed-agent): Reduce resident memory in Managed Session authority | [pr-18979.md](pr-18979.md) |
+| [#18981](https://github.com/QwenLM/qwen-code/pull/18981) | open | fix(managed-agent): Adopt all external Runtime bindings across Broker replicas | [pr-18981.md](pr-18981.md) |
+| [#18994](https://github.com/QwenLM/qwen-code/pull/18994) | merged | fix(managed-agent): Allow lifecycle v2 neverInitialized on zero-activity dedicated bindings | [pr-18994.md](pr-18994.md) |
 
-_按个人 PR 口径更新于 2026-12-02_
+_按个人 PR 口径更新于 2026-12-03_
