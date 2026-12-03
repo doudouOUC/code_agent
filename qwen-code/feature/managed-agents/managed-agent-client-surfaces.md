@@ -1,5 +1,19 @@
 # Managed 普通客户端、交互与事件投影
 
+## Pull无TCP与多副本部署/恢复，2026-12-04
+
+main `5376e2a4b495`；12-03新建本人PR日更，新增19个，W49累计62个：60 merged / 2 open / 0 closed。本节取代旧日期重叠现状，保留原PR范围和创建周。
+
+[#19060](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-19060.md) 已合入：持久claim/hash恢复后向原holder尽力取消，无新认领。
+
+[#18948](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-18948.md) 已合入：P6统一Hosted Pull，后续main已共享契约/无TCP；非部署验收。
+
+[#18955](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-18955.md) 已合入：SQL ACP多副本关联/代际SSE及最终取消竞态处理；未独立验收。
+
+ACP最终head补ADMITTING取消标记、orphan Turn尽力取消、审批ID回读与有界清理。公共Session/Turn/Action、签名/tenant/actor及原事件游标仍复用；不是完整ACP协议或本次浏览器/多副本验收。side-query取消和unattached push不创造新执行身份。
+
+本次核对完整changed files/patch、固定PR head和最新main，并执行文档引用/统计/源码静态审计。未运行产品测试、build/typecheck、CI、MySQL、Hosted、OSS、Helm/Kubernetes、provider、性能或浏览器验收。 验证入口见实现页，旧日期历史及独立调度设计保留。
+
 ## P5交付与P6/ACP/内存候选边界，2026-12-03
 
 main `d6a7128438d7`；本节为12-02新建PR日更，取代下方旧日期重叠现状，不改原PR范围或创建周。新增15个本人PR，W49累计43个：39 merged / 4 open / 0 closed。

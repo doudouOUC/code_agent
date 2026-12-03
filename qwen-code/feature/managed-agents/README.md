@@ -1,5 +1,71 @@
 # Qwen Code Managed Agents 双链路方案
 
+## Pull无TCP与多副本部署/恢复，2026-12-04
+
+main `5376e2a4b495`；12-03新建本人PR日更，新增19个，W49累计62个：60 merged / 2 open / 0 closed。本节取代旧日期重叠现状，保留原PR范围和创建周。
+
+[#19001](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-19001.md) 已合入：认领前核验原Session能力，channel锁按holder隔离。
+
+[#19002](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-19002.md) 已合入：HTTP须显式opt-in，Store只能复用同一已验证origin。
+
+[#19009](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-19009.md) 已合入：内部connector独立TLS及bundle重载，默认不继承公共TLS。
+
+[#19022](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-19022.md) 已合入：SQL契约、lease/generation与跨副本readiness同步。
+
+[#19031](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-19031.md) 已合入：分离Java/Harness Deployment，内部HTTPS与CA最小挂载。
+
+[#19053](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-19053.md) 已合入：unit/MySQL阶段和三类Hosted分片，保精确报告及旧ref回退。
+
+[#19054](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-19054.md) 已合入：证书缺失升级拒绝、CA rollout、严格HTTP/Runtime组合。
+
+[#19055](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-19055.md) 已合入：unbound文本Turn不再启动Runtime准备future。
+
+[#19059](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-19059.md) 已合入：channel契约重验、writer重叠lease及可诊断重试。
+
+[#19060](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-19060.md) 已合入：持久claim/hash恢复后向原holder尽力取消，无新认领。
+
+[#19062](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-19062.md) 已合入：cleanup共享节奏、wake前缀继续点，main V1累计56表。
+
+[#19063](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-19063.md) 已合入：Pull模式无TCP，原Express handler经内存HTTP分发，健康/排空转文件。
+
+[#19064](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-19064.md) 已合入：首poll等待有效capabilities，当前main已用无TCP本地分发。
+
+[#19074](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-19074.md) 已合入：相关Session写用RC，真实deadlock在事务外有限重试。
+
+[#19076](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-19076.md) 已合入：仅原holder的无attachment push，精确epoch缓存/heartbeat退役。
+
+[#19085](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-19085.md) 已合入：CI JDK21矩阵与gate选择，未宣称SDK最低运行版本提高。
+
+[#19102](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-19102.md) 已合入：减少重复读和monitor持有，未执行性能/并发验收。
+
+[#19103](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-19103.md) 当前open diff：OSS外移、operation粒度claim和三个索引，main未采用。
+
+[#19104](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-19104.md) 当前open diff：只读降共享锁与version CAS，main仍原写锁路径。
+
+[#18948](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-18948.md) 已合入：P6统一Hosted Pull，后续main已共享契约/无TCP；非部署验收。
+
+[#18955](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-18955.md) 已合入：SQL ACP多副本关联/代际SSE及最终取消竞态处理；未独立验收。
+
+[#18979](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-18979.md) 已合入：有持久回读前提的authority历史淘汰，未报告堆实测。
+
+[#18981](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-18981.md) 已合入：external Workspace/独立scratch按原身份冷接管。
+
+18948/18955/18979/18981已由候选转merged：Hosted统一Pull、ACP SQL多副本关联、authority历史淘汰与外部原身份接管已进入main。19001先核原Session再claim，19022/19059共享契约代际和writer重叠；19063以同一Express内存HTTP分发代替self TCP，不代表另建一套业务协议。
+
+当前Chart由19031拆分Java/Harness Deployment，后续19054默认内部HTTPS、缺失保留材料升级拒绝、CA checksum rollout；LOCAL Runtime仍只允单server副本。19063 Pull Harness无TCP，健康文件替代4170探针；独立Deployment/证书配置不是实际部署、HPA或mTLS身份验收。
+
+19060依据SQL claim/hash向原holder尽力取消side-query；19062共享cleanup retry节奏与wake前缀继续点，accepted不等于confirmed；19076仅既有holder的unattached event push，并按SQL epoch精确退役缓存/heartbeat，SQL失败不清未知项。19074保原围栏，只在事务外有限重试真正deadlock。
+
+main V1现56表：共享契约、三ACP表、cleanup retry/wake proof均已纳入，无V2升级链。19102已合入重复锁/Java pinning优化；19103/19104仍open，分别涉及OSS外移及publication/GC、FOR SHARE/延迟锁/CAS；候选仍56表，batch2另加三个索引。本次无MySQL/OSS并发或性能数值。
+
+ACP最终head补ADMITTING取消标记、orphan Turn尽力取消、审批ID回读与有界清理。公共Session/Turn/Action、签名/tenant/actor及原事件游标仍复用；不是完整ACP协议或本次浏览器/多副本验收。side-query取消和unattached push不创造新执行身份。
+
+19076 SDK新增原holder无attachment push和本地retire；无TCP仅替换Harness入站形态，原HTTP body/headers/解析仍在。19085仅CI验证收敛JDK21，SDK compiler.release仍11，不据此宣布最低运行版本或发行变更。
+
+19053把MySQL验证分unit/integration、Hosted分三组并精确查报告，旧ref回退完整集合；19085删该workflow重复daemon E2E腿及旧JDK腿。19055只跳过unbound文本Turn准备，绑定Workspace的认领/恢复不变。CI定义合入不等于本次已运行/通过。
+
+本次核对完整changed files/patch、固定PR head和最新main，并执行文档引用/统计/源码静态审计。未运行产品测试、build/typecheck、CI、MySQL、Hosted、OSS、Helm/Kubernetes、provider、性能或浏览器验收。 验证入口见实现页，旧日期历史及独立调度设计保留。
+
 ## P5交付与P6/ACP/内存候选边界，2026-12-03
 
 main `d6a7128438d7`；本节为12-02新建PR日更，取代下方旧日期重叠现状，不改原PR范围或创建周。新增15个本人PR，W49累计43个：39 merged / 4 open / 0 closed。

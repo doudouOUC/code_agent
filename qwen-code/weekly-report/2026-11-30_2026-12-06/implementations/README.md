@@ -38,12 +38,31 @@
 | [#18930](https://github.com/QwenLM/qwen-code/pull/18930) | merged | feat(managed-agent): Prepare packages in pull-only mode through object links | [pr-18930.md](pr-18930.md) |
 | [#18934](https://github.com/QwenLM/qwen-code/pull/18934) | merged | perf(managed-agent): Batch Hosted Harness message reads | [pr-18934.md](pr-18934.md) |
 | [#18942](https://github.com/QwenLM/qwen-code/pull/18942) | merged | refactor(managed-agent): remove Session-create warm | [pr-18942.md](pr-18942.md) |
-| [#18948](https://github.com/QwenLM/qwen-code/pull/18948) | open | feat(managed-agent): Unify Hosted Harness on pull scheduling and remove push mode (P6.1-P6.3) | [pr-18948.md](pr-18948.md) |
+| [#18948](https://github.com/QwenLM/qwen-code/pull/18948) | merged | feat(managed-agent): Unify Hosted Harness on pull scheduling and remove push mode (P6.1-P6.3) | [pr-18948.md](pr-18948.md) |
 | [#18953](https://github.com/QwenLM/qwen-code/pull/18953) | merged | fix(managed-agent): Run Turn dispatch leases on database time | [pr-18953.md](pr-18953.md) |
-| [#18955](https://github.com/QwenLM/qwen-code/pull/18955) | open | feat(managed-agent): Make ACP v1 stateless across replicas and harden P0 | [pr-18955.md](pr-18955.md) |
+| [#18955](https://github.com/QwenLM/qwen-code/pull/18955) | merged | feat(managed-agent): Make ACP v1 stateless across replicas and harden P0 | [pr-18955.md](pr-18955.md) |
 | [#18972](https://github.com/QwenLM/qwen-code/pull/18972) | merged | fix(managed-agent): Release external Runtime placement slots on binding retirement | [pr-18972.md](pr-18972.md) |
-| [#18979](https://github.com/QwenLM/qwen-code/pull/18979) | open | perf(managed-agent): Reduce resident memory in Managed Session authority | [pr-18979.md](pr-18979.md) |
-| [#18981](https://github.com/QwenLM/qwen-code/pull/18981) | open | fix(managed-agent): Adopt all external Runtime bindings across Broker replicas | [pr-18981.md](pr-18981.md) |
+| [#18979](https://github.com/QwenLM/qwen-code/pull/18979) | merged | perf(managed-agent): Reduce resident memory in Managed Session authority | [pr-18979.md](pr-18979.md) |
+| [#18981](https://github.com/QwenLM/qwen-code/pull/18981) | merged | fix(managed-agent): Adopt all external Runtime bindings across Broker replicas | [pr-18981.md](pr-18981.md) |
 | [#18994](https://github.com/QwenLM/qwen-code/pull/18994) | merged | fix(managed-agent): Allow lifecycle v2 neverInitialized on zero-activity dedicated bindings | [pr-18994.md](pr-18994.md) |
+| [#19001](https://github.com/QwenLM/qwen-code/pull/19001) | merged | fix(managed-agent): Harden Pull claim checks and locking for mixed Harness versions | [pr-19001.md](pr-19001.md) |
+| [#19002](https://github.com/QwenLM/qwen-code/pull/19002) | merged | feat(serve): Allow opt-in HTTP work and Session Store origin for Hosted Harness | [pr-19002.md](pr-19002.md) |
+| [#19009](https://github.com/QwenLM/qwen-code/pull/19009) | merged | feat(managed-agent): Support native TLS on the internal listener | [pr-19009.md](pr-19009.md) |
+| [#19022](https://github.com/QwenLM/qwen-code/pull/19022) | merged | feat(managed-agent): Share Hosted Harness feature contract across replicas in SQL | [pr-19022.md](pr-19022.md) |
+| [#19031](https://github.com/QwenLM/qwen-code/pull/19031) | merged | feat(managed-agent): separate multi-replica Helm Deployments over internal HTTPS | [pr-19031.md](pr-19031.md) |
+| [#19053](https://github.com/QwenLM/qwen-code/pull/19053) | merged | ci: Parallelize Managed Agent Java validation | [pr-19053.md](pr-19053.md) |
+| [#19054](https://github.com/QwenLM/qwen-code/pull/19054) | merged | fix(managed-agent): harden multi-replica Helm chart TLS guards and tests | [pr-19054.md](pr-19054.md) |
+| [#19055](https://github.com/QwenLM/qwen-code/pull/19055) | merged | fix(managed-agent): skip Runtime warm for unbound text Sessions | [pr-19055.md](pr-19055.md) |
+| [#19059](https://github.com/QwenLM/qwen-code/pull/19059) | merged | fix(managed-agent): harden shared Harness contract overlap, retry, and logging | [pr-19059.md](pr-19059.md) |
+| [#19060](https://github.com/QwenLM/qwen-code/pull/19060) | merged | feat(managed-agent): forward side-query cancel across replicas via persisted claim | [pr-19060.md](pr-19060.md) |
+| [#19062](https://github.com/QwenLM/qwen-code/pull/19062) | merged | feat(managed-agent): deduplicate cleanup retry and wake proof scans across replicas | [pr-19062.md](pr-19062.md) |
+| [#19063](https://github.com/QwenLM/qwen-code/pull/19063) | merged | feat(managed-agent): run pull-mode Hosted Harness without a TCP listener | [pr-19063.md](pr-19063.md) |
+| [#19064](https://github.com/QwenLM/qwen-code/pull/19064) | merged | fix(serve): Wait for local capabilities before starting Hosted Harness work polls | [pr-19064.md](pr-19064.md) |
+| [#19074](https://github.com/QwenLM/qwen-code/pull/19074) | merged | fix(managed-agent): Run remaining concurrent Session writes at READ COMMITTED and retry deadlock victims | [pr-19074.md](pr-19074.md) |
+| [#19076](https://github.com/QwenLM/qwen-code/pull/19076) | merged | fix(managed-agent): support unattached holder event push and evict stale attachment cache | [pr-19076.md](pr-19076.md) |
+| [#19085](https://github.com/QwenLM/qwen-code/pull/19085) | merged | ci(sdk-java): Run Java CI on JDK 21 only | [pr-19085.md](pr-19085.md) |
+| [#19102](https://github.com/QwenLM/qwen-code/pull/19102) | merged | perf(managed-agent): reduce redundant SQL locks and Java pinning (batch 1) | [pr-19102.md](pr-19102.md) |
+| [#19103](https://github.com/QwenLM/qwen-code/pull/19103) | open | perf(managed-agent): move OSS I/O off DB locks and cut publication/GC contention (batch 2) | [pr-19103.md](pr-19103.md) |
+| [#19104](https://github.com/QwenLM/qwen-code/pull/19104) | open | perf(managed-agent): downgrade read locks to FOR SHARE, defer stream locks, and convert CAS paths (batch 3) | [pr-19104.md](pr-19104.md) |
 
-_按个人 PR 口径更新于 2026-12-03_
+_按个人 PR 口径更新于 2026-12-04_
