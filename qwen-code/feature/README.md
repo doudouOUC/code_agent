@@ -1,5 +1,47 @@
 # qwen-code feature 技术方案
 
+## 锁优化后续与扩展权限边界，2026-12-05
+
+main `e474234acb96`；12-04新建本人PR日更，新增10个，W49累计72个：68 merged / 3 open / 1 closed。本节取代旧日期重叠现状，保留原PR和创建周。
+
+[#19115](../weekly-report/2026-11-30_2026-12-06/implementations/pr-19115.md) 关闭未合入：413分类与异常保真仅作历史方案观察。
+
+[#19139](../weekly-report/2026-11-30_2026-12-06/implementations/pr-19139.md) 已合入：stall同时停止writer/activation续租，覆盖晚完成请求。
+
+[#19140](../weekly-report/2026-11-30_2026-12-06/implementations/pr-19140.md) 已合入：锁级别/预读连接整理和回归定义；puller兜底后被19147撤回。
+
+[#19144](../weekly-report/2026-11-30_2026-12-06/implementations/pr-19144.md) 已合入：仅已请求drain且无其他阻断才重试，warm共享原预算。
+
+[#19147](../weekly-report/2026-11-30_2026-12-06/implementations/pr-19147.md) 已合入：IT真实注册、移除puller回读、资源冲突读用SHARE。
+
+[#19168](../weekly-report/2026-11-30_2026-12-06/implementations/pr-19168.md) 已合入：显式caller deadline API贯穿source/poll准备；公共入口尚未传入。
+
+[#19169](../weekly-report/2026-11-30_2026-12-06/implementations/pr-19169.md) 当前open diff：策略约束的allowedTools与先持久激活；main尚无该能力。
+
+[#19173](../weekly-report/2026-11-30_2026-12-06/implementations/pr-19173.md) 当前open diff：trust须发布者/pin/策略授权，显式审批规则优先。
+
+[#19176](../weekly-report/2026-11-30_2026-12-06/implementations/pr-19176.md) 当前open diff：子代理模式取声明/父/策略最低权限，SQL重验原launch。
+
+[#19178](../weekly-report/2026-11-30_2026-12-06/implementations/pr-19178.md) 已合入：MCP描述与可选发现总预算；不含trust权限候选。
+
+[#19103](../weekly-report/2026-11-30_2026-12-06/implementations/pr-19103.md) 已合入：OSS外移、operation粒度claim和三个索引；未执行并发/性能验收。
+
+[#19104](../weekly-report/2026-11-30_2026-12-06/implementations/pr-19104.md) 已合入：共享读锁、延迟stream与version CAS；后续修正另见实现页。
+
+19103/19104现已合入；19140/19147明确后续取舍：admission预读共用连接，resource冲突共享读，puller零更新回读最终移除。main仍56表，候选权限方案只在既有包表加元数据列，不新增表；无V2升级链，也无性能/并发验收结论。
+
+19139 work-poll stall同时停止writer和activation续租，并处理晚完成load/unary；19144仅全部重叠阻断均为已请求drain时才重试，保原claim/preparation预算。停续租/可重试不代表旧worker已经释放或新副本已经接管。
+
+19178 MCP description及可选100–300000ms discovery总预算已进入main，描述不改变审批；19169 allowedTools、19173 trust、19176子代理approvalMode仍open。后两项基于issue19157_support，分别记录，不把三个head拼成已合入方案。
+
+19115关闭未合入，413上传分类不记main修复。19168新增caller deadline API，但公共HTTP入口仍调用旧重载、阻塞I/O不保证即时中断；包对象/SQL请求清理和原完整性围栏继续有效。
+
+诊断与OpenAPI已支持19178的MCP描述；三项权限候选的公开诊断/类型仅作候选观察。Skill先持久激活，trust须原pin和发布者策略，child mode受父/声明/策略最低权限；不能视为当前main客户端已支持。
+
+work-poll stall与warm重试分别受原watchdog和claim/preparation预算约束，不启动替代执行身份。子代理approvalMode候选只收窄原launch快照，plan/auto/bubble不新增child执行语义。
+
+本次核对完整changed files/patch、固定PR head与最新main，执行文档/引用/统计及源码静态审计；未运行产品测试、build/typecheck、CI、MySQL、Hosted、OSS、MCP实进程、Helm/Kubernetes、provider、性能或浏览器验收。以下仅列复核入口。 验证命令见实现页；下方旧日期历史及独立调度设计保留。
+
 ## Pull无TCP与多副本部署/恢复，2026-12-04
 
 main `5376e2a4b495`；12-03新建本人PR日更，新增19个，W49累计62个：60 merged / 2 open / 0 closed。本节取代旧日期重叠现状，保留原PR范围和创建周。

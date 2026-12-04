@@ -1,5 +1,15 @@
 # SDK (Python / TypeScript / Java) 技术方案
 
+## 锁优化后续与扩展权限边界，2026-12-05
+
+main `e474234acb96`；12-04新建本人PR日更，新增10个，W49累计72个：68 merged / 3 open / 1 closed。本节取代旧日期重叠现状，保留原PR和创建周。
+
+[#19169](../weekly-report/2026-11-30_2026-12-06/implementations/pr-19169.md) 当前open diff：策略约束的allowedTools与先持久激活；main尚无该能力。
+
+19169候选导出portable rule校验并同步HostedPermissionRules适配；原授权优先级仍需候选端到端验证。本轮无SDK发行或最低运行版本变化；19168的新deadline overload也不等于所有现有调用方已传入。
+
+本次核对完整changed files/patch、固定PR head与最新main，执行文档/引用/统计及源码静态审计；未运行产品测试、build/typecheck、CI、MySQL、Hosted、OSS、MCP实进程、Helm/Kubernetes、provider、性能或浏览器验收。以下仅列复核入口。 验证命令见实现页；下方旧日期历史及独立调度设计保留。
+
 ## Pull无TCP与多副本部署/恢复，2026-12-04
 
 main `5376e2a4b495`；12-03新建本人PR日更，新增19个，W49累计62个：60 merged / 2 open / 0 closed。本节取代旧日期重叠现状，保留原PR范围和创建周。

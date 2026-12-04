@@ -62,7 +62,17 @@
 | [#19076](https://github.com/QwenLM/qwen-code/pull/19076) | merged | fix(managed-agent): support unattached holder event push and evict stale attachment cache | [pr-19076.md](pr-19076.md) |
 | [#19085](https://github.com/QwenLM/qwen-code/pull/19085) | merged | ci(sdk-java): Run Java CI on JDK 21 only | [pr-19085.md](pr-19085.md) |
 | [#19102](https://github.com/QwenLM/qwen-code/pull/19102) | merged | perf(managed-agent): reduce redundant SQL locks and Java pinning (batch 1) | [pr-19102.md](pr-19102.md) |
-| [#19103](https://github.com/QwenLM/qwen-code/pull/19103) | open | perf(managed-agent): move OSS I/O off DB locks and cut publication/GC contention (batch 2) | [pr-19103.md](pr-19103.md) |
-| [#19104](https://github.com/QwenLM/qwen-code/pull/19104) | open | perf(managed-agent): downgrade read locks to FOR SHARE, defer stream locks, and convert CAS paths (batch 3) | [pr-19104.md](pr-19104.md) |
+| [#19103](https://github.com/QwenLM/qwen-code/pull/19103) | merged | perf(managed-agent): move OSS I/O off DB locks and cut publication/GC contention (batch 2) | [pr-19103.md](pr-19103.md) |
+| [#19104](https://github.com/QwenLM/qwen-code/pull/19104) | merged | perf(managed-agent): downgrade read locks to FOR SHARE, defer stream locks, and convert CAS paths (batch 3) | [pr-19104.md](pr-19104.md) |
+| [#19115](https://github.com/QwenLM/qwen-code/pull/19115) | closed | fix(managed-agent): preserve HTTP 413 on extension package upload | [pr-19115.md](pr-19115.md) |
+| [#19139](https://github.com/QwenLM/qwen-code/pull/19139) | merged | fix(managed-agent): stop activation lease renewal on Hosted Harness work-poll stall | [pr-19139.md](pr-19139.md) |
+| [#19140](https://github.com/QwenLM/qwen-code/pull/19140) | merged | perf(managed-agent): harden lock follow-ups and test coverage | [pr-19140.md](pr-19140.md) |
+| [#19144](https://github.com/QwenLM/qwen-code/pull/19144) | merged | fix(managed-agent): harden draining placement retryability and warm retries | [pr-19144.md](pr-19144.md) |
+| [#19147](https://github.com/QwenLM/qwen-code/pull/19147) | merged | fix(managed-agent): fix storage lock order IT and trim over-defensive lock checks | [pr-19147.md](pr-19147.md) |
+| [#19168](https://github.com/QwenLM/qwen-code/pull/19168) | merged | fix(managed-agent): bound extension source import by caller deadline | [pr-19168.md](pr-19168.md) |
+| [#19169](https://github.com/QwenLM/qwen-code/pull/19169) | open | feat(managed-agent): support extension Skill allowedTools with permission policy | [pr-19169.md](pr-19169.md) |
+| [#19173](https://github.com/QwenLM/qwen-code/pull/19173) | open | feat(managed-agent): support policy-gated MCP trust in extension packages | [pr-19173.md](pr-19173.md) |
+| [#19176](https://github.com/QwenLM/qwen-code/pull/19176) | open | feat(managed-agent): support approvalMode for extension subagents | [pr-19176.md](pr-19176.md) |
+| [#19178](https://github.com/QwenLM/qwen-code/pull/19178) | merged | feat(managed-agent): support MCP description and discoveryTimeoutMs in extensions | [pr-19178.md](pr-19178.md) |
 
-_按个人 PR 口径更新于 2026-12-04_
+_按个人 PR 口径更新于 2026-12-05_
