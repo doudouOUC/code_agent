@@ -70,9 +70,17 @@
 | [#19144](https://github.com/QwenLM/qwen-code/pull/19144) | merged | fix(managed-agent): harden draining placement retryability and warm retries | [pr-19144.md](pr-19144.md) |
 | [#19147](https://github.com/QwenLM/qwen-code/pull/19147) | merged | fix(managed-agent): fix storage lock order IT and trim over-defensive lock checks | [pr-19147.md](pr-19147.md) |
 | [#19168](https://github.com/QwenLM/qwen-code/pull/19168) | merged | fix(managed-agent): bound extension source import by caller deadline | [pr-19168.md](pr-19168.md) |
-| [#19169](https://github.com/QwenLM/qwen-code/pull/19169) | open | feat(managed-agent): support extension Skill allowedTools with permission policy | [pr-19169.md](pr-19169.md) |
-| [#19173](https://github.com/QwenLM/qwen-code/pull/19173) | open | feat(managed-agent): support policy-gated MCP trust in extension packages | [pr-19173.md](pr-19173.md) |
-| [#19176](https://github.com/QwenLM/qwen-code/pull/19176) | open | feat(managed-agent): support approvalMode for extension subagents | [pr-19176.md](pr-19176.md) |
+| [#19169](https://github.com/QwenLM/qwen-code/pull/19169) | merged | feat(managed-agent): support extension Skill allowedTools with permission policy | [pr-19169.md](pr-19169.md) |
+| [#19173](https://github.com/QwenLM/qwen-code/pull/19173) | merged | feat(managed-agent): support policy-gated MCP trust in extension packages | [pr-19173.md](pr-19173.md) |
+| [#19176](https://github.com/QwenLM/qwen-code/pull/19176) | merged | feat(managed-agent): support approvalMode for extension subagents | [pr-19176.md](pr-19176.md) |
 | [#19178](https://github.com/QwenLM/qwen-code/pull/19178) | merged | feat(managed-agent): support MCP description and discoveryTimeoutMs in extensions | [pr-19178.md](pr-19178.md) |
+| [#19191](https://github.com/QwenLM/qwen-code/pull/19191) | merged | perf(cli): skip Hosted Harness instance counters while accepting work | [pr-19191.md](pr-19191.md) |
+| [#19194](https://github.com/QwenLM/qwen-code/pull/19194) | merged | perf(managed-agent): keep the Harness work poll open over claims already loading | [pr-19194.md](pr-19194.md) |
+| [#19196](https://github.com/QwenLM/qwen-code/pull/19196) | merged | feat(kubernetes): expose the Harness resident Session limit in the chart | [pr-19196.md](pr-19196.md) |
+| [#19202](https://github.com/QwenLM/qwen-code/pull/19202) | merged | perf(managed-agent): serialize work-poll claims and bound lifecycle claim guards | [pr-19202.md](pr-19202.md) |
+| [#19233](https://github.com/QwenLM/qwen-code/pull/19233) | open | fix(managed-agent): adopt Turn admissions whose 202 reply was lost | [pr-19233.md](pr-19233.md) |
+| [#19242](https://github.com/QwenLM/qwen-code/pull/19242) | merged | fix(managed-agent): Use a writable transaction for skill grants | [pr-19242.md](pr-19242.md) |
+| [#19250](https://github.com/QwenLM/qwen-code/pull/19250) | open | perf(managed-agent): retire ingest-settled prompts without a status probe | [pr-19250.md](pr-19250.md) |
+| [#19251](https://github.com/QwenLM/qwen-code/pull/19251) | merged | perf(cli): skip expired Hosted Harness requests and back off event ingest | [pr-19251.md](pr-19251.md) |
 
-_按个人 PR 口径更新于 2026-12-05_
+_按个人 PR 口径更新于 2026-12-06_

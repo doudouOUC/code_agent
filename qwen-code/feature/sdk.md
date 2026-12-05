@@ -1,5 +1,18 @@
 # SDK (Python / TypeScript / Java) 技术方案
 
+## Pull轮询、权限合入与ingest后续，2026-12-06
+
+main `df5fbc2cd0a0`；12-05新建本人PR新增8个，W49累计80个：77 merged / 2 open / 1 closed。本节取代旧日期重叠现状，原创建周与历史保留。
+
+[#19250](../weekly-report/2026-11-30_2026-12-06/implementations/pr-19250.md) 当前open diff：原Harness终态证明退休SDK prompt标记，下一prompt有界等清理。
+
+[#19169](../weekly-report/2026-11-30_2026-12-06/implementations/pr-19169.md) 已合入：默认关闭的策略门与Skill持久激活授权；19242修可写事务。
+
+19250当前open diff增加observeTerminal/activePromptId并按原prompt退休标记。Managed端只认可带source_key的原Harness terminal，SDK公开入口仍要求调用方给出正确证明；无SDK发行或最低版本变化。
+
+本次核对完整changed files/patch、固定PR head与最新main，执行文档/引用/统计及源码静态审计；未运行产品测试、build/typecheck、CI、MySQL、Hosted、OSS、Helm/Kubernetes、provider、性能或浏览器验收。以下仅列复核入口。 验证命令见实现页；下方旧日期及独立调度设计保持原文。
+
+
 ## 锁优化后续与扩展权限边界，2026-12-05
 
 main `e474234acb96`；12-04新建本人PR日更，新增10个，W49累计72个：68 merged / 3 open / 1 closed。本节取代旧日期重叠现状，保留原PR和创建周。

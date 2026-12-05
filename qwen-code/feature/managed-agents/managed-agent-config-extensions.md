@@ -1,5 +1,26 @@
 # Managed Agent：有效配置、初始化、Skills、MCP 与 Hooks
 
+## Pull轮询、权限合入与ingest后续，2026-12-06
+
+main `df5fbc2cd0a0`；12-05新建本人PR新增8个，W49累计80个：77 merged / 2 open / 1 closed。本节取代旧日期重叠现状，原创建周与历史保留。
+
+[#19196](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-19196.md) 已合入：chart可选maxSessions传入原CLI claim容量门。
+
+[#19242](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-19242.md) 已合入：Skill grants仅修事务可写性，原writer/policy授权不变。
+
+[#19251](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-19251.md) 已合入：到期Session请求不再启动，ingest重试退避但不改原围栏。
+
+[#19169](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-19169.md) 已合入：默认关闭的策略门与Skill持久激活授权；19242修可写事务。
+
+[#19173](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-19173.md) 已合入：声明/pin/发布者策略交集的MCP trust，显式规则优先。
+
+[#19176](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-19176.md) 已合入：子代理模式受声明/父/策略上限，includeSubagents显式查询。
+
+19196新增可选harness.maxSessions，空值不注入，合法数值整数1–999999999传入原CLI驻留claim门，不做驱逐。19169/19173/19176最终已合入但相关开关默认关闭，发布者/白名单/显式审批优先及child最低权限边界保留。
+
+本次核对完整changed files/patch、固定PR head与最新main，执行文档/引用/统计及源码静态审计；未运行产品测试、build/typecheck、CI、MySQL、Hosted、OSS、Helm/Kubernetes、provider、性能或浏览器验收。以下仅列复核入口。 验证命令见实现页；下方旧日期及独立调度设计保持原文。
+
+
 ## 锁优化后续与扩展权限边界，2026-12-05
 
 main `e474234acb96`；12-04新建本人PR日更，新增10个，W49累计72个：68 merged / 3 open / 1 closed。本节取代旧日期重叠现状，保留原PR和创建周。
