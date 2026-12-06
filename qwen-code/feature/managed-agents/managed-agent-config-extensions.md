@@ -1,5 +1,20 @@
 # Managed Agent：有效配置、初始化、Skills、MCP 与 Hooks
 
+## 请求预算、Turn槽位与模型轮次，2026-12-07
+
+main `03ee6bfaef7f`；12-06新建本人PR新增7个，W49累计87个：84 merged / 2 open / 1 closed。本节取代旧日期重叠现状，原创建周与历史保留。
+
+[#19270](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-19270.md) 已合入：Session交付重启回复期限，leased fresh ingest可续排队；死holder修正仍open。
+
+[#19280](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-19280.md) 已合入：扩展maxTurns约束模型轮次，原prompt stamp延续恢复预算。
+
+[#19289](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-19289.md) 已合入：可选并发Turn槽位门先保cancel/decision，parent等待child暂让槽。
+
+三个上限独立：maxSessions是驻留/冷开claim门；QWEN_HOSTED_HARNESS_MAX_TURNS是单Harness并发Turn槽；扩展agent maxTurns是模型逻辑轮次预算。并发满槽250ms poll、parent等child让槽与drain缺字段均不扩大审批权限。
+
+本次核对完整changed files/patch、固定PR head与最新main，执行文档/引用/统计及源码静态审计；未运行产品测试、build/typecheck、CI、MySQL、Hosted、OSS、Helm/Kubernetes、provider、性能或浏览器验收。以下仅列复核入口。 验证命令见实现页；下方旧日期及独立调度设计保持原文。
+
+
 ## Pull轮询、权限合入与ingest后续，2026-12-06
 
 main `df5fbc2cd0a0`；12-05新建本人PR新增8个，W49累计80个：77 merged / 2 open / 1 closed。本节取代旧日期重叠现状，原创建周与历史保留。

@@ -78,9 +78,16 @@
 | [#19194](https://github.com/QwenLM/qwen-code/pull/19194) | merged | perf(managed-agent): keep the Harness work poll open over claims already loading | [pr-19194.md](pr-19194.md) |
 | [#19196](https://github.com/QwenLM/qwen-code/pull/19196) | merged | feat(kubernetes): expose the Harness resident Session limit in the chart | [pr-19196.md](pr-19196.md) |
 | [#19202](https://github.com/QwenLM/qwen-code/pull/19202) | merged | perf(managed-agent): serialize work-poll claims and bound lifecycle claim guards | [pr-19202.md](pr-19202.md) |
-| [#19233](https://github.com/QwenLM/qwen-code/pull/19233) | open | fix(managed-agent): adopt Turn admissions whose 202 reply was lost | [pr-19233.md](pr-19233.md) |
+| [#19233](https://github.com/QwenLM/qwen-code/pull/19233) | merged | fix(managed-agent): adopt Turn admissions whose 202 reply was lost | [pr-19233.md](pr-19233.md) |
 | [#19242](https://github.com/QwenLM/qwen-code/pull/19242) | merged | fix(managed-agent): Use a writable transaction for skill grants | [pr-19242.md](pr-19242.md) |
-| [#19250](https://github.com/QwenLM/qwen-code/pull/19250) | open | perf(managed-agent): retire ingest-settled prompts without a status probe | [pr-19250.md](pr-19250.md) |
+| [#19250](https://github.com/QwenLM/qwen-code/pull/19250) | merged | perf(managed-agent): retire ingest-settled prompts without a status probe | [pr-19250.md](pr-19250.md) |
 | [#19251](https://github.com/QwenLM/qwen-code/pull/19251) | merged | perf(cli): skip expired Hosted Harness requests and back off event ingest | [pr-19251.md](pr-19251.md) |
+| [#19270](https://github.com/QwenLM/qwen-code/pull/19270) | merged | perf(managed-agent): start the Harness reply deadline at delivery | [pr-19270.md](pr-19270.md) |
+| [#19274](https://github.com/QwenLM/qwen-code/pull/19274) | merged | perf(core): commit Hosted model requests without re-parsing them | [pr-19274.md](pr-19274.md) |
+| [#19280](https://github.com/QwenLM/qwen-code/pull/19280) | merged | feat(managed-agent): enforce maxTurns for extension subagents | [pr-19280.md](pr-19280.md) |
+| [#19287](https://github.com/QwenLM/qwen-code/pull/19287) | merged | perf(core): commit a Hosted model request again without reading it back | [pr-19287.md](pr-19287.md) |
+| [#19289](https://github.com/QwenLM/qwen-code/pull/19289) | merged | perf(managed-agent): deliver Hosted prompts only into free Harness Turn slots | [pr-19289.md](pr-19289.md) |
+| [#19302](https://github.com/QwenLM/qwen-code/pull/19302) | open | fix(managed-agent): stop renewing a queued Hosted prompt once its holder is dead | [pr-19302.md](pr-19302.md) |
+| [#19305](https://github.com/QwenLM/qwen-code/pull/19305) | open | perf(core): describe a Hosted journal commit without re-validating its copy | [pr-19305.md](pr-19305.md) |
 
-_按个人 PR 口径更新于 2026-12-06_
+_按个人 PR 口径更新于 2026-12-07_

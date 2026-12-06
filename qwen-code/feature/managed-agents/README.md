@@ -1,5 +1,44 @@
 # Qwen Code Managed Agents 双链路方案
 
+## 请求预算、Turn槽位与模型轮次，2026-12-07
+
+main `03ee6bfaef7f`；12-06新建本人PR新增7个，W49累计87个：84 merged / 2 open / 1 closed。本节取代旧日期重叠现状，原创建周与历史保留。
+
+[#19270](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-19270.md) 已合入：Session交付重启回复期限，leased fresh ingest可续排队；死holder修正仍open。
+
+[#19274](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-19274.md) 已合入：模型发布声明nested refs，stage闭包免重复解析；后续释放缓存另归19287。
+
+[#19280](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-19280.md) 已合入：扩展maxTurns约束模型轮次，原prompt stamp延续恢复预算。
+
+[#19287](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-19287.md) 已合入：仅缓存最后一个释放声明的引用列表，重复提交仍验完整ref。
+
+[#19289](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-19289.md) 已合入：可选并发Turn槽位门先保cancel/decision，parent等待child暂让槽。
+
+[#19302](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-19302.md) 当前open diff：leased排队续期前查holder存活，死亡走原close而非无限续期。
+
+[#19305](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-19305.md) 当前open diff：本地JSON副本保字节/深度门，外部记录parser不变。
+
+[#19233](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-19233.md) 已合入：普通push在原writer/Session/Turn CAS条件下接纳遗失202。
+
+[#19250](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-19250.md) 已合入：原Harness终态退休SDK prompt标记，下一prompt有界等待清理。
+
+19270把Session回复期限放到delivery后并允许leased fresh ingest续排队；19289先保非prompt请求，再按空Turn槽交付。原tenant/boot/epoch、CAS和unknown outcome边界保留；19302的死holder续期修正仍open，不是主干已有保证。
+
+main仍56表；V1请求表已增加timeout_millis、is_turn_start并扩展delivery索引，无升级链。19274只复用staged声明引用，19287再保留单个released ref/nested而不保bytes，服务端完整性/闭包仍原路径。19305仅为本地提交描述副本减重复校验的open方案。
+
+19233/19250现已合入：遗失202接纳和原Harness终态标记退休分别解决admission及SDK后续探测。19280用原prompt轮次stamp延续child预算；不代表迟到202、取消/接管或负载路径已实测通过。
+
+三个上限独立：maxSessions是驻留/冷开claim门；QWEN_HOSTED_HARNESS_MAX_TURNS是单Harness并发Turn槽；扩展agent maxTurns是模型逻辑轮次预算。并发满槽250ms poll、parent等child让槽与drain缺字段均不扩大审批权限。
+
+并发Turn槽按原Session去重，active parent在前台child等待期暂不占槽；SQL先交付cancel/decision等非prompt，满槽不靠prompt持续唤醒。不是全局硬配额或模型轮次上限；19302仍需候选验证原死holder等待能回到后继选择。
+
+扩展agent maxTurns进入编译contributions与原child descriptor；普通恢复和接管重建模型轮次，旧记录无stamp时保计数回退。不新增plan/auto/bubble执行模式，不修改父审批或默认授权。
+
+19250最终SDK observeTerminal/activePromptId已合入，UUID规范化后按原prompt退休标记；Managed调用仍要求原Harness terminal/source_key证明。没有SDK发行或最低运行版本变化；请求预算改动另归19270。
+
+本次核对完整changed files/patch、固定PR head与最新main，执行文档/引用/统计及源码静态审计；未运行产品测试、build/typecheck、CI、MySQL、Hosted、OSS、Helm/Kubernetes、provider、性能或浏览器验收。以下仅列复核入口。 验证命令见实现页；下方旧日期及独立调度设计保持原文。
+
+
 ## Pull轮询、权限合入与ingest后续，2026-12-06
 
 main `df5fbc2cd0a0`；12-05新建本人PR新增8个，W49累计80个：77 merged / 2 open / 1 closed。本节取代旧日期重叠现状，原创建周与历史保留。

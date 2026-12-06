@@ -1,5 +1,16 @@
 # SDK (Python / TypeScript / Java) 技术方案
 
+## 请求预算、Turn槽位与模型轮次，2026-12-07
+
+main `03ee6bfaef7f`；12-06新建本人PR新增7个，W49累计87个：84 merged / 2 open / 1 closed。本节取代旧日期重叠现状，原创建周与历史保留。
+
+[#19250](../weekly-report/2026-11-30_2026-12-06/implementations/pr-19250.md) 已合入：原Harness终态退休SDK prompt标记，下一prompt有界等待清理。
+
+19250最终SDK observeTerminal/activePromptId已合入，UUID规范化后按原prompt退休标记；Managed调用仍要求原Harness terminal/source_key证明。没有SDK发行或最低运行版本变化；请求预算改动另归19270。
+
+本次核对完整changed files/patch、固定PR head与最新main，执行文档/引用/统计及源码静态审计；未运行产品测试、build/typecheck、CI、MySQL、Hosted、OSS、Helm/Kubernetes、provider、性能或浏览器验收。以下仅列复核入口。 验证命令见实现页；下方旧日期及独立调度设计保持原文。
+
+
 ## Pull轮询、权限合入与ingest后续，2026-12-06
 
 main `df5fbc2cd0a0`；12-05新建本人PR新增8个，W49累计80个：77 merged / 2 open / 1 closed。本节取代旧日期重叠现状，原创建周与历史保留。
