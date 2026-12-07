@@ -1,5 +1,16 @@
 # Managed Agent：有效配置、初始化、Skills、MCP 与 Hooks
 
+## W50首日：请求围栏、ACP与Hook输入，2026-12-08
+
+北京时间12-07新建15个本人PR：13 merged / 2 open / 0 closed；主干对照 `5afe3392f9e7`。两个未合入PR仅登记当前open diff，本节覆盖下方旧日期中重叠的现状，不移动原创建周。
+
+[#19313](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19313.md)、[#19391](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19391.md)、[#19393](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19393.md)、[#19396](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19396.md)、[#19397](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19397.md)、[#19409](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19409.md)。
+
+Hook plan可从inline input改用inputRef；原input+Function messages合计预算仍为8MiB减预留，默认权限不变。ACP P0模式/模型操作复用原revision CAS与actor/Workspace授权。19409候选会让retention仅随Broker启用，旧独立开关不再是停清理入口；main仍保留默认关闭的独立开关。
+
+本次核对完整PR diff/changed files、固定head与最新main，执行文档/作者/引用/统计及源码静态审计；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、Helm/Kubernetes、provider、浏览器或性能验收。以下仅是复核入口。 验证命令见实现页；历史正文及独立设计保留。
+
+
 ## W49 周更复核，2026-12-07
 
 独立核验北京时间11-30至12-06完整创建周，87个本人PR：86 merged / 0 open / 1 closed；86个merged均在main `085539c608d7`。本节覆盖下方日更中重叠的现状，旧日期快照及原PR范围保留。

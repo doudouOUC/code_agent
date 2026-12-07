@@ -1,5 +1,16 @@
 # Managed 普通客户端、交互与事件投影
 
+## W50首日：请求围栏、ACP与Hook输入，2026-12-08
+
+北京时间12-07新建15个本人PR：13 merged / 2 open / 0 closed；主干对照 `5afe3392f9e7`。两个未合入PR仅登记当前open diff，本节覆盖下方旧日期中重叠的现状，不移动原创建周。
+
+[#19391](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19391.md)、[#19396](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19396.md)。
+
+主干ACP P0以HTTP POST+SSE支持会话list/resume/close、模式/模型配置及工具/计划/问题帧，authenticate复用既有HTTP认证，不新增OAuth。P1 open diff才扩10MiB、POST先于GET、session/permission、鲜活context usage与有界WebSocket pumps；不能混成已落地能力或完整Daemon兼容结论。
+
+本次核对完整PR diff/changed files、固定head与最新main，执行文档/作者/引用/统计及源码静态审计；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、Helm/Kubernetes、provider、浏览器或性能验收。以下仅是复核入口。 验证命令见实现页；历史正文及独立设计保留。
+
+
 ## 请求预算、Turn槽位与模型轮次，2026-12-07
 
 main `03ee6bfaef7f`；12-06新建本人PR新增7个，W49累计87个：84 merged / 2 open / 1 closed。本节取代旧日期重叠现状，原创建周与历史保留。

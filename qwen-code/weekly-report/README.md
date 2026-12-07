@@ -2,10 +2,10 @@
 
 我（[@doudouOUC](https://github.com/doudouOUC)）在 [QwenLM/qwen-code](https://github.com/QwenLM/qwen-code) 提交的 PR，按周整理。每个周目录下的 `README.md` 含该周完整明细（类型 / 代码量 / 文件数 / 链接）及逐 PR 的“解决了什么问题 / 怎么做的”摘要；已建立深读记录的 PR，其完整中文实现或方案观察放在对应周目录的 `implementations/` 下。最终口径以 merged diff、changed files、patch、测试/配置路径和关闭状态为准；PR body 只作为目标线索。
 
-> 历史周目录 `README.md` 的状态与规模保留归档快照；W39/W40 已在 2026-10-09 同次复核，W41 周更完整集合已核验，2026-10-13 完成整理并刷新后续合入状态；W42 于 2026-10-19 周一上午完成周更；W43 于 2026-10-26 周一上午独立复核北京时间 10-19 至 10-25 完整创建集合及最新状态/实现；W44 于 2026-11-02 周一上午独立复核北京时间 10-26 至 11-01 完整创建集合及最新状态/实现；W45 于 2026-11-09 周一上午独立复核北京时间 11-02 至 11-08 完整创建集合及最新状态/实现，未发布周更于 11-10 凌晨完成最终状态/规模复核；W46 于 2026-11-16 周一上午独立核验北京时间 11-09 至 11-15 完整创建集合及最新状态/实现，共 37 个本人 PR，36 merged / 1 open / 0 closed。PR 按 createdAt 固定周归属，不能按后续合入日期移动，#13642 后续合入也仍属 W41。单 PR 文档可后续复核为最终状态；W47 于2026-11-23周一上午独立核验北京时间11-16至11-22完整创建周，共51个本人PR，49 merged / 2 open / 0 closed；#17450仅功能分支合入，48个在main；Phase3b与Action parking已合入且默认关闭，身份迁移仍open。 W48于2026-11-30周一上午独立核验北京时间11-23至11-29完整创建周，共68个本人PR：64 merged / 2 open / 2 closed；63个merged在main，18638仅开发分支。P1.1已接CLI，跨Java测试仅定义；公开Skills已合，后续main已有请求JDBC原语和SDK通用注入，但完整P1.2仍候选，未独立产品验收。 W49于2026-12-07周一上午独立核验北京时间11-30至12-06完整创建周，共87个本人PR：86 merged / 0 open / 1 closed；86个merged均在main。Pull-only/无监听Harness、SQL ACP与扩展权限已合入；死holder续期和本地提交描述优化已合入，最新main缓存/槽位/inline读取边界已复核，未独立产品验收。
+> 历史周目录 `README.md` 的状态与规模保留归档快照；W39/W40 已在 2026-10-09 同次复核，W41 周更完整集合已核验，2026-10-13 完成整理并刷新后续合入状态；W42 于 2026-10-19 周一上午完成周更；W43 于 2026-10-26 周一上午独立复核北京时间 10-19 至 10-25 完整创建集合及最新状态/实现；W44 于 2026-11-02 周一上午独立复核北京时间 10-26 至 11-01 完整创建集合及最新状态/实现；W45 于 2026-11-09 周一上午独立复核北京时间 11-02 至 11-08 完整创建集合及最新状态/实现，未发布周更于 11-10 凌晨完成最终状态/规模复核；W46 于 2026-11-16 周一上午独立核验北京时间 11-09 至 11-15 完整创建集合及最新状态/实现，共 37 个本人 PR，36 merged / 1 open / 0 closed。PR 按 createdAt 固定周归属，不能按后续合入日期移动，#13642 后续合入也仍属 W41。单 PR 文档可后续复核为最终状态；W47 于2026-11-23周一上午独立核验北京时间11-16至11-22完整创建周，共51个本人PR，49 merged / 2 open / 0 closed；#17450仅功能分支合入，48个在main；Phase3b与Action parking已合入且默认关闭，身份迁移仍open。 W48于2026-11-30周一上午独立核验北京时间11-23至11-29完整创建周，共68个本人PR：64 merged / 2 open / 2 closed；63个merged在main，18638仅开发分支。P1.1已接CLI，跨Java测试仅定义；公开Skills已合，后续main已有请求JDBC原语和SDK通用注入，但完整P1.2仍候选，未独立产品验收。 W49于2026-12-07周一上午独立核验北京时间11-30至12-06完整创建周，共87个本人PR：86 merged / 0 open / 1 closed；86个merged均在main。Pull-only/无监听Harness、SQL ACP与扩展权限已合入；死holder续期和本地提交描述优化已合入，最新main缓存/槽位/inline读取边界已复核，未独立产品验收。 W50日更至12-07，15个本人PR：13 merged / 2 open / 0 closed；请求围栏和ACP P0已合入，P1及retention开关移除仍open；未独立产品验收。
 
-**时间范围**: 2026-04-06 ~ 2026-12-06（持续更新）
-**总计**: 1023 PRs（W39–W46 保留完整创建周归档快照）
+**时间范围**: 2026-04-06 ~ 2026-12-07（持续更新）
+**总计**: 1038 PRs（W39–W46 保留完整创建周归档快照）
 **代码量**: W15–W22 历史累计 +361,436 / -61,427；后续逐周规模见下表及周目录。文件数为逐 PR changedFiles 累加，不是去重文件数。
 **月度审计**: [2026-07 PR 月度无方向审计汇总](2026-07-monthly-audit.md)
 
@@ -51,10 +51,11 @@
 | 2026-11-16 ~ 2026-11-22 ([GitHub](https://github.com/doudouOUC/code_agent/tree/main/qwen-code/weekly-report/2026-11-16_2026-11-22) · [Obsidian](2026-11-16_2026-11-22/README.md)) (W47 周更) | 51 | 49/2/0 | +83,991/-37,962 | Phase3b/Action parking已合、身份迁移候选 |
 | 2026-11-23 ~ 2026-11-29 ([GitHub](https://github.com/doudouOUC/code_agent/tree/main/qwen-code/weekly-report/2026-11-23_2026-11-29) · [Obsidian](2026-11-23_2026-11-29/README.md)) (W48 周更) | 68 | 64/2/2 | +102,576/-71,455 | 停靠/恢复、ingest/P1.1与Skills；P1.2候选、观察fence仅dev |
 | 2026-11-30 ~ 2026-12-06 ([GitHub](https://github.com/doudouOUC/code_agent/tree/main/qwen-code/weekly-report/2026-11-30_2026-12-06) · [Obsidian](2026-11-30_2026-12-06/README.md)) (W49 周更) | 87 | 86/0/1 | +65,176/-16,072 | Pull-only、SQL控制/权限、请求预算与容量 |
+| 2026-12-07 ~ 2026-12-13 ([GitHub](https://github.com/doudouOUC/code_agent/tree/main/qwen-code/weekly-report/2026-12-07_2026-12-13) · [Obsidian](2026-12-07_2026-12-13/README.md)) (W50 日更至12-07) | 15 | 13/2/0 | +9,596/-1,014 | 请求围栏/journal降载、ACP与Hook；P1/保留开关候选 |
 
 ## 类型分布
 
-feat ×455, fix ×331, refactor ×78, other ×8, docs ×37, chore ×14, perf ×59, test ×36, merge ×1, ci ×4
+feat ×458, fix ×336, refactor ×78, other ×8, docs ×37, chore ×14, perf ×65, test ×37, merge ×1, ci ×4
 
 类型按各周明细的类型字段（旧周）或标题前缀（新周）汇总，与逐周统计一致；不在总索引另行重分类。W23 的 revert 计入 other。
 

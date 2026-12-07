@@ -1,5 +1,16 @@
 # Managed Session：记录格式、提交与协议限额
 
+## W50首日：请求围栏、ACP与Hook输入，2026-12-08
+
+北京时间12-07新建15个本人PR：13 merged / 2 open / 0 closed；主干对照 `5afe3392f9e7`。两个未合入PR仅登记当前open diff，本节覆盖下方旧日期中重叠的现状，不移动原创建周。
+
+[#19313](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19313.md)、[#19314](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19314.md)、[#19316](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19316.md)、[#19320](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19320.md)、[#19324](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19324.md)、[#19328](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19328.md)、[#19391](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19391.md)、[#19393](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19393.md)、[#19396](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19396.md)、[#19397](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19397.md)、[#19405](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19405.md)、[#19409](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19409.md)。
+
+引用缓存最多32项ref/nested而不保bytes；MYSQL_INLINE已物化读在授权、scope/digest验证后requireLive。journal提交复用根快照和records，ingest普通水位复用但终态仍读SQL。work-poll保逐项CAS后批读body。P0扩原ACP请求表stream_scope/emitted_event_id，仍56表；V1变动要求重建开发catalog，无原位升级链。
+
+本次核对完整PR diff/changed files、固定head与最新main，执行文档/作者/引用/统计及源码静态审计；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、Helm/Kubernetes、provider、浏览器或性能验收。以下仅是复核入口。 验证命令见实现页；历史正文及独立设计保留。
+
+
 ## W49 周更复核，2026-12-07
 
 独立核验北京时间11-30至12-06完整创建周，87个本人PR：86 merged / 0 open / 1 closed；86个merged均在main `085539c608d7`。本节覆盖下方日更中重叠的现状，旧日期快照及原PR范围保留。
