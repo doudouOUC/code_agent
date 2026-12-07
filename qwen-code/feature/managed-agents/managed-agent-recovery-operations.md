@@ -1,5 +1,18 @@
 # Managed Runtime：持久回执、平台与运行验收
 
+## W49 周更复核，2026-12-07
+
+独立核验北京时间11-30至12-06完整创建周，87个本人PR：86 merged / 0 open / 1 closed；86个merged均在main `085539c608d7`。本节覆盖下方日更中重叠的现状，旧日期快照及原PR范围保留。
+
+[#19302](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-19302.md)、[#19305](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-19305.md)、[#19289](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-19289.md)、[#19287](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-19287.md)。
+
+19302已合入，但存活检查只发生在排队续期窗口，不是即时死亡通知、writer停租或已交付执行取消；后继重选仍沿原dispatcher。19305已合入但不是关闭对外JSON/journal校验。
+
+并发槽位当前也计入recoveredTurn，parent前台等child仍让槽；32项引用缓存未命中可回原读取解析，clear可清空。没有把源码/测试定义升级为故障恢复或性能验收。
+
+本次核对完整PR diff/changed files、固定head和最新main，仅执行文档与源码静态检查；未运行产品测试、构建、CI、MySQL、Hosted或部署/性能验收。验证入口见实现页。
+
+
 ## 请求预算、Turn槽位与模型轮次，2026-12-07
 
 main `03ee6bfaef7f`；12-06新建本人PR新增7个，W49累计87个：84 merged / 2 open / 1 closed。本节取代旧日期重叠现状，原创建周与历史保留。

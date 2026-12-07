@@ -1,5 +1,18 @@
 # Managed 自动任务、Channels 与子任务交付
 
+## W49 周更复核，2026-12-07
+
+独立核验北京时间11-30至12-06完整创建周，87个本人PR：86 merged / 0 open / 1 closed；86个merged均在main `085539c608d7`。本节覆盖下方日更中重叠的现状，旧日期快照及原PR范围保留。
+
+[#19302](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-19302.md)、[#19289](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-19289.md)。
+
+已合入的19302使死holder上的leased排队等待经原close收口，未交付、原lease与原Session围栏不变。请求交付先非prompt，再受turnSlots及原数量/字节预算约束。
+
+当前main的忙槽集合还包括recoveredTurn；缺turnSlots保持兼容路径，child等待让槽，不是全局硬预留，也不是子代理模型轮次上限。
+
+本次核对完整PR diff/changed files、固定head和最新main，仅执行文档与源码静态检查；未运行产品测试、构建、CI、MySQL、Hosted或部署/性能验收。验证入口见实现页。
+
+
 ## 请求预算、Turn槽位与模型轮次，2026-12-07
 
 main `03ee6bfaef7f`；12-06新建本人PR新增7个，W49累计87个：84 merged / 2 open / 1 closed。本节取代旧日期重叠现状，原创建周与历史保留。

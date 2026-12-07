@@ -1,5 +1,18 @@
 # Managed Session：记录格式、提交与协议限额
 
+## W49 周更复核，2026-12-07
+
+独立核验北京时间11-30至12-06完整创建周，87个本人PR：86 merged / 0 open / 1 closed；86个merged均在main `085539c608d7`。本节覆盖下方日更中重叠的现状，旧日期快照及原PR范围保留。
+
+[#18934](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-18934.md)、[#19274](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-19274.md)、[#19287](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-19287.md)、[#19305](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-19305.md)、[#19289](../../weekly-report/2026-11-30_2026-12-06/implementations/pr-19289.md)。
+
+19274声明nested refs、19287单项released是各自原增量；当前main为最多32项known ref/nested缓存，命中仍requireSameRef，未命中回原读取解析，clear清空，不缓存bytes。19305只减本地stringify副本的重复校验，外部/持久journal解析器不变。
+
+MYSQL_INLINE单读/批读已持有并验证完整字节，返回前requireLive，不再为该分支建临时readlease或更新批读last_verified_at；非inline单读走原readResource。V1仍56表，两列delivery索引和三列turn_delivery索引并存，开发catalog须重建，无原位升级链。
+
+本次核对完整PR diff/changed files、固定head和最新main，仅执行文档与源码静态检查；未运行产品测试、构建、CI、MySQL、Hosted或部署/性能验收。验证入口见实现页。
+
+
 ## 请求预算、Turn槽位与模型轮次，2026-12-07
 
 main `03ee6bfaef7f`；12-06新建本人PR新增7个，W49累计87个：84 merged / 2 open / 1 closed。本节取代旧日期重叠现状，原创建周与历史保留。

@@ -87,7 +87,7 @@
 | [#19280](https://github.com/QwenLM/qwen-code/pull/19280) | merged | feat(managed-agent): enforce maxTurns for extension subagents | [pr-19280.md](pr-19280.md) |
 | [#19287](https://github.com/QwenLM/qwen-code/pull/19287) | merged | perf(core): commit a Hosted model request again without reading it back | [pr-19287.md](pr-19287.md) |
 | [#19289](https://github.com/QwenLM/qwen-code/pull/19289) | merged | perf(managed-agent): deliver Hosted prompts only into free Harness Turn slots | [pr-19289.md](pr-19289.md) |
-| [#19302](https://github.com/QwenLM/qwen-code/pull/19302) | open | fix(managed-agent): stop renewing a queued Hosted prompt once its holder is dead | [pr-19302.md](pr-19302.md) |
-| [#19305](https://github.com/QwenLM/qwen-code/pull/19305) | open | perf(core): describe a Hosted journal commit without re-validating its copy | [pr-19305.md](pr-19305.md) |
+| [#19302](https://github.com/QwenLM/qwen-code/pull/19302) | merged | fix(managed-agent): stop renewing a queued Hosted prompt once its holder is dead | [pr-19302.md](pr-19302.md) |
+| [#19305](https://github.com/QwenLM/qwen-code/pull/19305) | merged | perf(core): describe a Hosted journal commit without re-validating its copy | [pr-19305.md](pr-19305.md) |
 
 _按个人 PR 口径更新于 2026-12-07_
