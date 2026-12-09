@@ -1,5 +1,16 @@
 # Managed 普通客户端、交互与事件投影
 
+## Tracing、冷开恢复与P2-a最终范围，2026-12-10
+
+北京时间12-09新增14个本人PR：13 merged / 0 open / 1 closed；W50累计40个，39 merged / 0 open / 1 closed；main `02e2dd895050`。本节覆盖下方旧日期中重叠的现状；关闭方案不算main能力，创建周和历史正文不移动。
+
+[#19391](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19391.md)、[#19396](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19396.md)、[#19480](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19480.md)、[#19527](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19527.md)、[#19543](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19543.md)。
+
+ACP P2-a已合入且最终16文件：bulk按gmt_modified续期/过期、detail才投影细项、paused/recovery_blocked状态与SDK detach合成204已补；有界context/artifacts/tasks与原授权仍保留。旧日期候选描述以本节和最终实现页为准。
+
+本次核对完整PR diff/changed files、固定head与最新main，执行文档/作者/引用/统计及源码静态审计；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、Helm/Kubernetes、provider、浏览器或性能验收。以下仅是复核入口。 复核命令见对应实现页。
+
+
 ## ingest降载、ACP互通与Shell捕获，2026-12-09
 
 北京时间12-08新增11个本人PR：10 merged / 1 open；W50累计26个，25 merged / 1 open / 0 closed；main `ad796ee67cdf`。本节明确覆盖下方旧日期中重叠的现状，保留原PR创建周及独立设计。

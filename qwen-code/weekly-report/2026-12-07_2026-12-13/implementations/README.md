@@ -27,6 +27,20 @@
 | [#19527](https://github.com/QwenLM/qwen-code/pull/19527) | merged | fix(core): prevent unsupported detected encodings from crashing Shell exit previews | [pr-19527.md](pr-19527.md) |
 | [#19538](https://github.com/QwenLM/qwen-code/pull/19538) | merged | fix(managed-agent): avoid repeat extension prepare before activation | [pr-19538.md](pr-19538.md) |
 | [#19542](https://github.com/QwenLM/qwen-code/pull/19542) | merged | perf(managed-agent): reduce external Shell RTTs and preserve container HOME | [pr-19542.md](pr-19542.md) |
-| [#19543](https://github.com/QwenLM/qwen-code/pull/19543) | open | feat(managed-agent): add core _qwen/* session extensions and _meta.qwen.methods on /acp (P2-a) | [pr-19543.md](pr-19543.md) |
+| [#19543](https://github.com/QwenLM/qwen-code/pull/19543) | merged | feat(managed-agent): add core _qwen/* session extensions and _meta.qwen.methods on /acp (P2-a) | [pr-19543.md](pr-19543.md) |
+| [#19559](https://github.com/QwenLM/qwen-code/pull/19559) | merged | feat(managed-agent): add OpenTelemetry distributed tracing integration (Phase 1) | [pr-19559.md](pr-19559.md) |
+| [#19563](https://github.com/QwenLM/qwen-code/pull/19563) | merged | fix(serve): keep the Harness directory out of Hosted Turns | [pr-19563.md](pr-19563.md) |
+| [#19574](https://github.com/QwenLM/qwen-code/pull/19574) | merged | test(managed-agent): accept a retryable first push in the crash driver | [pr-19574.md](pr-19574.md) |
+| [#19581](https://github.com/QwenLM/qwen-code/pull/19581) | merged | fix(managed-agent): keep cold-open slots for Hosted Turns still waiting | [pr-19581.md](pr-19581.md) |
+| [#19635](https://github.com/QwenLM/qwen-code/pull/19635) | merged | perf(managed-agent): start a Hosted Turn with fewer Session Store round trips | [pr-19635.md](pr-19635.md) |
+| [#19640](https://github.com/QwenLM/qwen-code/pull/19640) | merged | perf(managed-agent): read a Hosted Session's journal in fewer pages on cold open | [pr-19640.md](pr-19640.md) |
+| [#19647](https://github.com/QwenLM/qwen-code/pull/19647) | closed | fix(managed-agent): version the external publication protocol and refuse mixed pairs at placement | [pr-19647.md](pr-19647.md) |
+| [#19669](https://github.com/QwenLM/qwen-code/pull/19669) | merged | feat(managed-agent): name the worker release in external provision requests | [pr-19669.md](pr-19669.md) |
+| [#19677](https://github.com/QwenLM/qwen-code/pull/19677) | merged | ci: Add hz17 and hz18 to Runner CLI updates | [pr-19677.md](pr-19677.md) |
+| [#19678](https://github.com/QwenLM/qwen-code/pull/19678) | merged | feat(serve): split Hosted cold-open timing into stages in debug mode | [pr-19678.md](pr-19678.md) |
+| [#19685](https://github.com/QwenLM/qwen-code/pull/19685) | merged | perf(core): read a reopened Session's execution diagnostics ahead of replay | [pr-19685.md](pr-19685.md) |
+| [#19688](https://github.com/QwenLM/qwen-code/pull/19688) | merged | perf(core): scan a restored Hosted journal without parsing it again | [pr-19688.md](pr-19688.md) |
+| [#19709](https://github.com/QwenLM/qwen-code/pull/19709) | merged | fix(managed-agent): record hosted interaction I/O attributes and stitch inbound traceparent | [pr-19709.md](pr-19709.md) |
+| [#19729](https://github.com/QwenLM/qwen-code/pull/19729) | merged | perf(core): validate Hosted journal records with less CPU | [pr-19729.md](pr-19729.md) |
 
-_按个人 PR 口径更新于 2026-12-09_
+_按个人 PR 口径更新于 2026-12-10_

@@ -1,5 +1,16 @@
 # OTel SDK 初始化与 OTLP 信号路由（深入）
 
+## Tracing、冷开恢复与P2-a最终范围，2026-12-10
+
+北京时间12-09新增14个本人PR：13 merged / 0 open / 1 closed；W50累计40个，39 merged / 0 open / 1 closed；main `02e2dd895050`。本节覆盖下方旧日期中重叠的现状；关闭方案不算main能力，创建周和历史正文不移动。
+
+[#19559](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19559.md)。
+
+ManagedTelemetryConfiguration独立装配Resource、Sampler、HTTP/gRPC exporter与BatchSpanProcessor；默认off，服务名qwen-managed-agent-server，HTTP base默认127.0.0.1:4318，专用traces endpoint优先。队列2048/batch512/export timeout10秒，默认ratio1、inbound-force-sampled=true；不新增内置OTLP metrics/logs出口，保传统CLI信号路由。
+
+本次核对完整PR diff/changed files、固定head与最新main，执行文档/作者/引用/统计及源码静态审计；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、Helm/Kubernetes、provider、浏览器或性能验收。以下仅是复核入口。 复核命令见对应实现页。
+
+
 > 子文档；总览见 [README.md](README.md)。本文 **SUPERSEDES** 总览 `telemetry-observability.md` 的 §3.1，进入 function / line 级。
 > 代码基准：`QwenLM/qwen-code@main`。#7276 已合入后，当前主线由轻量 `packages/core/src/telemetry/sdk.ts` facade、heavy `sdk-impl.ts`、`otlp-urls.ts` 以及按协议拆分的 `sdk-exporters-http.ts` / `sdk-exporters-grpc.ts` 共同组成。
 > 引用约定：`file:symbol`（+行号），行号对应 `main` 当前快照，仅作定位锚点。

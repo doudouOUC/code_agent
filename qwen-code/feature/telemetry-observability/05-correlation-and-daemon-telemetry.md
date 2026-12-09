@@ -1,5 +1,16 @@
 # trace↔日志关联与 daemon 端遥测（深入）
 
+## Tracing、冷开恢复与P2-a最终范围，2026-12-10
+
+北京时间12-09新增14个本人PR：13 merged / 0 open / 1 closed；W50累计40个，39 merged / 0 open / 1 closed；main `02e2dd895050`。本节覆盖下方旧日期中重叠的现状；关闭方案不算main能力，创建周和历史正文不移动。
+
+[#19559](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19559.md)、[#19709](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19709.md)。
+
+Managed Java将traceId/spanId映射并恢复MDC；SQL保存admission父上下文，HTTP/SQL channel透传traceparent/tracestate。无HTTP observation时Filter/commit补接续，Broker排除重复parent。debug Turn/cold-open时间线含阶段/HTTP status和5秒event-loop观测，是stderr诊断而非collector链路验收。
+
+本次核对完整PR diff/changed files、固定head与最新main，执行文档/作者/引用/统计及源码静态审计；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、Helm/Kubernetes、provider、浏览器或性能验收。以下仅是复核入口。 复核命令见对应实现页。
+
+
 > 子文档；总览见 [README.md](README.md)。本篇**取代**总览 telemetry-observability.md 的 §3.5 / §3.6，下沉到函数与行级。
 >
 > **分支说明**：`getTraceContext` 及 debug log 注入位于 `main`（`packages/core/src/utils/debugLogger.ts`）；daemon 端遥测最初落在 **`daemon_mode_b_main`**，已随 #4490 于 2026-06-11 合入 `main`。文中保留 `daemon_mode_b_main` 标注用于说明原始落地位置，阅读当前代码时以 `main` 为准。

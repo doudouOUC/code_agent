@@ -1,5 +1,16 @@
 # telemetry 可观测性技术方案
 
+## Tracing、冷开恢复与P2-a最终范围，2026-12-10
+
+北京时间12-09新增14个本人PR：13 merged / 0 open / 1 closed；W50累计40个，39 merged / 0 open / 1 closed；main `02e2dd895050`。本节覆盖下方旧日期中重叠的现状；关闭方案不算main能力，创建周和历史正文不移动。
+
+[#19559](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19559.md)、[#19709](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19709.md)。
+
+Managed新增独立Java tracing装配与NOOP SPI，并非替换传统CLI telemetry。Phase 1默认off、只导traces；控制面持久admission context、Runtime Broker和Hosted interaction/tool spans形成跨进程关联。后续补敏感I/O必须显式opt-in，debug计时不是OTel或真实采样验收。
+
+本次核对完整PR diff/changed files、固定head与最新main，执行文档/作者/引用/统计及源码静态审计；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、Helm/Kubernetes、provider、浏览器或性能验收。以下仅是复核入口。 复核命令见对应实现页。
+
+
 > 适用代码库：`QwenLM/qwen-code`（TypeScript CLI agent）
 > 主分支：`main`。早期 daemon 端遥测先落在 `daemon_mode_b_main`，已随 #4490 于 2026-06-11 合入 `main`；文中历史分支标注用于解释演进来源。
 > 关联 epic：[#3731 harden OpenTelemetry](https://github.com/QwenLM/qwen-code/issues/3731)、关联需求 [#4384 propagate W3C traceparent + X-Qwen-Code-Session-Id](https://github.com/QwenLM/qwen-code/issues/4384)。

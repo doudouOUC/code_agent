@@ -1,5 +1,16 @@
 # 敏感属性 opt-in 与 PII（深入）
 
+## Tracing、冷开恢复与P2-a最终范围，2026-12-10
+
+北京时间12-09新增14个本人PR：13 merged / 0 open / 1 closed；W50累计40个，39 merged / 0 open / 1 closed；main `02e2dd895050`。本节覆盖下方旧日期中重叠的现状；关闭方案不算main能力，创建周和历史正文不移动。
+
+[#19559](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19559.md)、[#19563](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19563.md)、[#19709](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19709.md)。
+
+Hosted不再把Harness cwd startup context注入模型；这是上下文选择修正，不是日志脱敏。19709沿既有Core敏感helper写fresh input、工具args/result和最终可见reply，默认sensitive opt-in=false；不写隐藏/中间工具轮作最终输出。model/user/标识符及异常仍需独立隐私审查，不能声称所有trace/log安全。
+
+本次核对完整PR diff/changed files、固定head与最新main，执行文档/作者/引用/统计及源码静态审计；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、Helm/Kubernetes、provider、浏览器或性能验收。以下仅是复核入口。 复核命令见对应实现页。
+
+
 > 子文档；总览见 README.md
 > 本文 **取代并细化** 总览 `telemetry-observability.md` 的 §3.4，下沉到 function/line 级。
 > 代码均基于 `QwenLM/qwen-code@main`（除显式标注分支外）。引用格式 `file:symbol`（+行号），行号以阅读时的 `main` 为准。
@@ -126,10 +137,10 @@ function isEnabled(config: Config): boolean {
 
 | helper（`detailed-span-attributes.ts:symbol`） | 行 | 写入的 span 属性 | 入口守卫 |
 |---|---|---|---|
-| `addUserPromptAttributes` | L53–68 | `new_context = "[USER PROMPT]\n…"` | `if (!isEnabled(config) || !promptText) return;` (L58) |
-| `addSystemPromptAttributes` | L72–97 | `system_prompt_hash` / `_preview` / `_length` /（去重后）`system_prompt` | `if (!isEnabled(config) || !systemInstruction) return;` (L77) |
-| `addToolSchemaAttributes` | L101–150 | `tools`(summary) / `tools_count` / 逐 decl `tool_schema` event | `if (!isEnabled(config) || !tools?.length) return;` (L106) |
-| `addModelOutputAttributes` | L154–169 | `response.model_output` | `if (!isEnabled(config) || !responseText) return;` (L159) |
+| `addUserPromptAttributes` | L53–68 | `new_context = "[USER PROMPT]\n…"` | `if (!isEnabled(config) \|\| !promptText) return;` (L58) |
+| `addSystemPromptAttributes` | L72–97 | `system_prompt_hash` / `_preview` / `_length` /（去重后）`system_prompt` | `if (!isEnabled(config) \|\| !systemInstruction) return;` (L77) |
+| `addToolSchemaAttributes` | L101–150 | `tools`(summary) / `tools_count` / 逐 decl `tool_schema` event | `if (!isEnabled(config) \|\| !tools?.length) return;` (L106) |
+| `addModelOutputAttributes` | L154–169 | `response.model_output` | `if (!isEnabled(config) \|\| !responseText) return;` (L159) |
 | `addToolInputAttributes` | L173–189 | `tool_input = "[TOOL INPUT: …]\n…"` | `if (!isEnabled(config)) return;` (L179) |
 | `addToolResultAttributes` | L193–209 | `tool_result = "[TOOL RESULT: …]\n…"` | `if (!isEnabled(config)) return;` (L199) |
 
