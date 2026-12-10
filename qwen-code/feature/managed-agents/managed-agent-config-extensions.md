@@ -1,5 +1,16 @@
 # Managed Agent：有效配置、初始化、Skills、MCP 与 Hooks
 
+## 后台Trace、存储热锁与单次解码边界，2026-12-11
+
+北京时间12-10新增18个本人PR：17 merged / 1 open / 0 closed；W50累计58个，56 merged / 1 open / 1 closed；main `7529f257a007`。本节替代旧日期中重叠的现状；历史正文/创建周保留，open不作为main承诺。
+
+[#19313](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19313.md)、[#19391](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19391.md)、[#19393](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19393.md)、[#19396](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19396.md)、[#19397](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19397.md)、[#19409](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19409.md)、[#19480](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19480.md)、[#19493](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19493.md)、[#19538](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19538.md)、[#19542](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19542.md)、[#19543](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19543.md)、[#19559](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19559.md)、[#19563](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19563.md)、[#19635](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19635.md)、[#19640](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19640.md)、[#19647](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19647.md)、[#19669](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19669.md)、[#19678](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19678.md)、[#19709](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19709.md)、[#19807](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19807.md)、[#19841](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19841.md)。
+
+无新增telemetry启用开关，默认off。OTLP path补在query/fragment前，tracestate限制成员/键/value。原权限、对象链接与provider配置未被trace代替。
+
+本次核对完整PR diff/changed files、固定head与最新main，执行文档/作者/引用/统计及源码静态审计；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、Helm/Kubernetes、provider、浏览器或性能验收。以下仅是复核入口。 复核命令见对应实现页。
+
+
 ## Tracing、冷开恢复与P2-a最终范围，2026-12-10
 
 北京时间12-09新增14个本人PR：13 merged / 0 open / 1 closed；W50累计40个，39 merged / 0 open / 1 closed；main `02e2dd895050`。本节覆盖下方旧日期中重叠的现状；关闭方案不算main能力，创建周和历史正文不移动。

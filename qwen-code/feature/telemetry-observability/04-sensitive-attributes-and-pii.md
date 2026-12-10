@@ -1,5 +1,16 @@
 # 敏感属性 opt-in 与 PII（深入）
 
+## 后台Trace、存储热锁与单次解码边界，2026-12-11
+
+北京时间12-10新增18个本人PR：17 merged / 1 open / 0 closed；W50累计58个，56 merged / 1 open / 1 closed；main `7529f257a007`。本节替代旧日期中重叠的现状；历史正文/创建周保留，open不作为main承诺。
+
+[#19559](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19559.md)、[#19563](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19563.md)、[#19709](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19709.md)、[#19731](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19731.md)、[#19791](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19791.md)、[#19807](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19807.md)、[#19835](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19835.md)、[#19841](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19841.md)。
+
+route模板收敛动态ID，Broker provision错误仅类型，健康projection lag不伪报error。MQ topic/group/messageId、tenant/session及其他metadata仍需隐私评估；trace不是鉴权，未取得全字段脱敏或真实collector证据。
+
+本次核对完整PR diff/changed files、固定head与最新main，执行文档/作者/引用/统计及源码静态审计；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、Helm/Kubernetes、provider、浏览器或性能验收。以下仅是复核入口。 复核命令见对应实现页。
+
+
 ## Tracing、冷开恢复与P2-a最终范围，2026-12-10
 
 北京时间12-09新增14个本人PR：13 merged / 0 open / 1 closed；W50累计40个，39 merged / 0 open / 1 closed；main `02e2dd895050`。本节覆盖下方旧日期中重叠的现状；关闭方案不算main能力，创建周和历史正文不移动。

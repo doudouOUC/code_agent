@@ -1,5 +1,16 @@
 # OTel SDK 初始化与 OTLP 信号路由（深入）
 
+## 后台Trace、存储热锁与单次解码边界，2026-12-11
+
+北京时间12-10新增18个本人PR：17 merged / 1 open / 0 closed；W50累计58个，56 merged / 1 open / 1 closed；main `7529f257a007`。本节替代旧日期中重叠的现状；历史正文/创建周保留，open不作为main承诺。
+
+[#19559](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19559.md)、[#19841](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19841.md)。
+
+默认关闭与原HTTP/gRPC导出不变；OTLP base补/v1/traces时保query/fragment，专用traces endpoint仍优先。tracestate在业务SPI边界校验最多32成员和512字节，非法state不成为业务失败。
+
+本次核对完整PR diff/changed files、固定head与最新main，执行文档/作者/引用/统计及源码静态审计；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、Helm/Kubernetes、provider、浏览器或性能验收。以下仅是复核入口。 复核命令见对应实现页。
+
+
 ## Tracing、冷开恢复与P2-a最终范围，2026-12-10
 
 北京时间12-09新增14个本人PR：13 merged / 0 open / 1 closed；W50累计40个，39 merged / 0 open / 1 closed；main `02e2dd895050`。本节覆盖下方旧日期中重叠的现状；关闭方案不算main能力，创建周和历史正文不移动。

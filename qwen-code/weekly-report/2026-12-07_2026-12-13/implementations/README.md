@@ -42,5 +42,23 @@
 | [#19688](https://github.com/QwenLM/qwen-code/pull/19688) | merged | perf(core): scan a restored Hosted journal without parsing it again | [pr-19688.md](pr-19688.md) |
 | [#19709](https://github.com/QwenLM/qwen-code/pull/19709) | merged | fix(managed-agent): record hosted interaction I/O attributes and stitch inbound traceparent | [pr-19709.md](pr-19709.md) |
 | [#19729](https://github.com/QwenLM/qwen-code/pull/19729) | merged | perf(core): validate Hosted journal records with less CPU | [pr-19729.md](pr-19729.md) |
+| [#19731](https://github.com/QwenLM/qwen-code/pull/19731) | merged | feat(managed-agent): trace automation, channel, side-query, relay and child Git work | [pr-19731.md](pr-19731.md) |
+| [#19735](https://github.com/QwenLM/qwen-code/pull/19735) | merged | docs(design): judge text-coalescing latency at the highest matched rate | [pr-19735.md](pr-19735.md) |
+| [#19736](https://github.com/QwenLM/qwen-code/pull/19736) | merged | fix(managed-agent): keep a failed trace lookup from deferring wake recovery | [pr-19736.md](pr-19736.md) |
+| [#19737](https://github.com/QwenLM/qwen-code/pull/19737) | merged | feat(managed-agent): support caller-supplied session IDs on creation | [pr-19737.md](pr-19737.md) |
+| [#19772](https://github.com/QwenLM/qwen-code/pull/19772) | merged | perf(core): cheaper id control-character check and a single-decode restore design | [pr-19772.md](pr-19772.md) |
+| [#19776](https://github.com/QwenLM/qwen-code/pull/19776) | merged | feat(managed-agent): trace Broker observation pulls back to their tool call | [pr-19776.md](pr-19776.md) |
+| [#19783](https://github.com/QwenLM/qwen-code/pull/19783) | merged | perf(managed-agent): index a Session's Turns by creation and its messages by Turn | [pr-19783.md](pr-19783.md) |
+| [#19790](https://github.com/QwenLM/qwen-code/pull/19790) | merged | perf(managed-agent): authorize with one lock on the Session row | [pr-19790.md](pr-19790.md) |
+| [#19791](https://github.com/QwenLM/qwen-code/pull/19791) | merged | feat(managed-agent): trace Broker attest, adopt, drain and parked MCP reclamation | [pr-19791.md](pr-19791.md) |
+| [#19792](https://github.com/QwenLM/qwen-code/pull/19792) | merged | perf(managed-agent): read a commit's resource rows once | [pr-19792.md](pr-19792.md) |
+| [#19795](https://github.com/QwenLM/qwen-code/pull/19795) | merged | perf(cli): skip empty initial event-ingest push on start | [pr-19795.md](pr-19795.md) |
+| [#19798](https://github.com/QwenLM/qwen-code/pull/19798) | merged | perf(managed-agent): answer an empty user-message claim at once | [pr-19798.md](pr-19798.md) |
+| [#19807](https://github.com/QwenLM/qwen-code/pull/19807) | merged | feat(managed-agent): trace publication upload, verification, artifact reads and package preparation | [pr-19807.md](pr-19807.md) |
+| [#19817](https://github.com/QwenLM/qwen-code/pull/19817) | merged | perf(managed-agent): cut lock contention between event ingest and message materialization | [pr-19817.md](pr-19817.md) |
+| [#19821](https://github.com/QwenLM/qwen-code/pull/19821) | merged | perf(core): keep the journal JSON walk free of named closures | [pr-19821.md](pr-19821.md) |
+| [#19835](https://github.com/QwenLM/qwen-code/pull/19835) | merged | feat(managed-agent): trace RocketMQ event transport publish and consume | [pr-19835.md](pr-19835.md) |
+| [#19841](https://github.com/QwenLM/qwen-code/pull/19841) | merged | fix(managed-agent): address Phase 1/2 trace accuracy, validation, and review follow-ups | [pr-19841.md](pr-19841.md) |
+| [#19888](https://github.com/QwenLM/qwen-code/pull/19888) | open | perf(core): decode each Hosted journal record once | [pr-19888.md](pr-19888.md) |
 
-_按个人 PR 口径更新于 2026-12-10_
+_按个人 PR 口径更新于 2026-12-11_

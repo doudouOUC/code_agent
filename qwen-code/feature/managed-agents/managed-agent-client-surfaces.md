@@ -1,5 +1,16 @@
 # Managed 普通客户端、交互与事件投影
 
+## 后台Trace、存储热锁与单次解码边界，2026-12-11
+
+北京时间12-10新增18个本人PR：17 merged / 1 open / 0 closed；W50累计58个，56 merged / 1 open / 1 closed；main `7529f257a007`。本节替代旧日期中重叠的现状；历史正文/创建周保留，open不作为main承诺。
+
+[#19391](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19391.md)、[#19396](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19396.md)、[#19480](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19480.md)、[#19527](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19527.md)、[#19543](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19543.md)、[#19737](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19737.md)。
+
+createWorkspaceSession的Java重载可带小写RFC4122 v1–5 UUID，旧重载仍自动生成；requestDigest和原receipt限定重放，已有跨tenant ID拒绝。未新增公开HTTP/OpenAPI字段，不承诺新全局唯一约束或已验证跨tenant并发。
+
+本次核对完整PR diff/changed files、固定head与最新main，执行文档/作者/引用/统计及源码静态审计；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、Helm/Kubernetes、provider、浏览器或性能验收。以下仅是复核入口。 复核命令见对应实现页。
+
+
 ## Tracing、冷开恢复与P2-a最终范围，2026-12-10
 
 北京时间12-09新增14个本人PR：13 merged / 0 open / 1 closed；W50累计40个，39 merged / 0 open / 1 closed；main `02e2dd895050`。本节覆盖下方旧日期中重叠的现状；关闭方案不算main能力，创建周和历史正文不移动。
