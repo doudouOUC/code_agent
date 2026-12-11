@@ -59,6 +59,19 @@
 | [#19821](https://github.com/QwenLM/qwen-code/pull/19821) | merged | perf(core): keep the journal JSON walk free of named closures | [pr-19821.md](pr-19821.md) |
 | [#19835](https://github.com/QwenLM/qwen-code/pull/19835) | merged | feat(managed-agent): trace RocketMQ event transport publish and consume | [pr-19835.md](pr-19835.md) |
 | [#19841](https://github.com/QwenLM/qwen-code/pull/19841) | merged | fix(managed-agent): address Phase 1/2 trace accuracy, validation, and review follow-ups | [pr-19841.md](pr-19841.md) |
-| [#19888](https://github.com/QwenLM/qwen-code/pull/19888) | open | perf(core): decode each Hosted journal record once | [pr-19888.md](pr-19888.md) |
+| [#19888](https://github.com/QwenLM/qwen-code/pull/19888) | merged | perf(core): decode each Hosted journal record once | [pr-19888.md](pr-19888.md) |
+| [#19894](https://github.com/QwenLM/qwen-code/pull/19894) | merged | test(managed-agent): queue a message before checking the claim's Turn plan | [pr-19894.md](pr-19894.md) |
+| [#19896](https://github.com/QwenLM/qwen-code/pull/19896) | merged | fix(managed-agent): address Java OpenTelemetry review follow-ups | [pr-19896.md](pr-19896.md) |
+| [#19901](https://github.com/QwenLM/qwen-code/pull/19901) | merged | perf(managed-agent): trim duplicate session, head, and stream row locks | [pr-19901.md](pr-19901.md) |
+| [#19902](https://github.com/QwenLM/qwen-code/pull/19902) | merged | fix(cli): address Hosted Harness OpenTelemetry review follow-ups | [pr-19902.md](pr-19902.md) |
+| [#19917](https://github.com/QwenLM/qwen-code/pull/19917) | merged | feat(managed-agent): pin Hosted Workspace and user instructions from the Managed store | [pr-19917.md](pr-19917.md) |
+| [#19926](https://github.com/QwenLM/qwen-code/pull/19926) | merged | perf(managed-agent): run read-only ordinary authorization in one lock-free query | [pr-19926.md](pr-19926.md) |
+| [#19929](https://github.com/QwenLM/qwen-code/pull/19929) | merged | docs(design): record the Hosted single-decode cloud retest and correct the worker note | [pr-19929.md](pr-19929.md) |
+| [#19933](https://github.com/QwenLM/qwen-code/pull/19933) | merged | perf(core): send Hosted Store requests through undici request() | [pr-19933.md](pr-19933.md) |
+| [#19949](https://github.com/QwenLM/qwen-code/pull/19949) | merged | perf(core): reuse the authority's parsed bodies when appending to the Hosted Store | [pr-19949.md](pr-19949.md) |
+| [#19953](https://github.com/QwenLM/qwen-code/pull/19953) | merged | perf(managed-agent): coalesce message projection writes and trim redundant hot-path queries | [pr-19953.md](pr-19953.md) |
+| [#19959](https://github.com/QwenLM/qwen-code/pull/19959) | merged | perf(managed-agent): pace background materialization for continuing text deltas | [pr-19959.md](pr-19959.md) |
+| [#19963](https://github.com/QwenLM/qwen-code/pull/19963) | merged | perf(cli): wake Hosted event ingest on first text delta and Turn settlement | [pr-19963.md](pr-19963.md) |
+| [#19975](https://github.com/QwenLM/qwen-code/pull/19975) | merged | perf(managed-agent,cli): stream Hosted text deltas ephemerally over event ingest | [pr-19975.md](pr-19975.md) |
 
-_按个人 PR 口径更新于 2026-12-11_
+_按个人 PR 口径更新于 2026-12-12_

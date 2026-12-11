@@ -1,5 +1,16 @@
 # qwen-code feature 技术方案
 
+## 指令固定、热路径降载与临时文本对账，2026-12-12
+
+北京时间12-11新增13个本人PR，均merged；W50累计71个，70 merged / 0 open / 1 closed；main `d55e7fb88be6`。本节替代旧日期中重叠的现状；历史正文/创建周保留，open不作为main承诺。
+
+[#19314](../weekly-report/2026-12-07_2026-12-13/implementations/pr-19314.md)、[#19559](../weekly-report/2026-12-07_2026-12-13/implementations/pr-19559.md)、[#19790](../weekly-report/2026-12-07_2026-12-13/implementations/pr-19790.md)、[#19817](../weekly-report/2026-12-07_2026-12-13/implementations/pr-19817.md)、[#19835](../weekly-report/2026-12-07_2026-12-13/implementations/pr-19835.md)、[#19888](../weekly-report/2026-12-07_2026-12-13/implementations/pr-19888.md)、[#19894](../weekly-report/2026-12-07_2026-12-13/implementations/pr-19894.md)、[#19896](../weekly-report/2026-12-07_2026-12-13/implementations/pr-19896.md)、[#19901](../weekly-report/2026-12-07_2026-12-13/implementations/pr-19901.md)、[#19902](../weekly-report/2026-12-07_2026-12-13/implementations/pr-19902.md)、[#19917](../weekly-report/2026-12-07_2026-12-13/implementations/pr-19917.md)、[#19926](../weekly-report/2026-12-07_2026-12-13/implementations/pr-19926.md)、[#19929](../weekly-report/2026-12-07_2026-12-13/implementations/pr-19929.md)、[#19933](../weekly-report/2026-12-07_2026-12-13/implementations/pr-19933.md)、[#19949](../weekly-report/2026-12-07_2026-12-13/implementations/pr-19949.md)、[#19953](../weekly-report/2026-12-07_2026-12-13/implementations/pr-19953.md)、[#19959](../weekly-report/2026-12-07_2026-12-13/implementations/pr-19959.md)、[#19963](../weekly-report/2026-12-07_2026-12-13/implementations/pr-19963.md)、[#19975](../weekly-report/2026-12-07_2026-12-13/implementations/pr-19975.md)。
+
+本轮13个新增均merged；重点为Managed指令两层pin、只读授权快照、事务内消息合写、后台物化节拍及协商临时文本。单次解码已合入，复测记录属于设计证据而非本轮实测；closed publication协议仍未合入。
+
+本次核对完整PR diff/changed files、固定head与最新main，执行文档/作者/引用/统计及源码静态审计；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、Helm/Kubernetes、provider、浏览器或性能验收。以下仅是复核入口。 复核命令见对应实现页。
+
+
 ## 后台Trace、存储热锁与单次解码边界，2026-12-11
 
 北京时间12-10新增18个本人PR：17 merged / 1 open / 0 closed；W50累计58个，56 merged / 1 open / 1 closed；main `7529f257a007`。本节替代旧日期中重叠的现状；历史正文/创建周保留，open不作为main承诺。

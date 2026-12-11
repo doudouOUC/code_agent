@@ -10,13 +10,13 @@
 
 ## 0. 方案目标与最新主干基线校准
 
-本方案旨在不推翻 MySQL 单事务状态权威、不破坏本地单机零依赖模式（`qwen serve --managed --open`）的前提下，基于主干已合入的 `EventTransport` 接缝（`#13909`）与 `MQ2b`（`#14029`）能力，分三期将 Apache RocketMQ `5.5.0+` LiteTopic 纵深推进至**跨副本中继唤醒、流式输出预览旁路、Harness 控制快车道与多租户非阻塞流控**。
+本方案旨在不推翻 MySQL 单事务状态权威、不破坏本地单机零依赖模式（`qwen serve --managed --open`）的前提下，基于主干已合入的 `EventTransport` 接缝与 `MQ2b`能力，分三期将 Apache RocketMQ `5.5.0+` LiteTopic 纵深推进至**跨副本中继唤醒、流式输出预览旁路、Harness 控制快车道与多租户非阻塞流控**。
 
 由于 `qwen-code` 主干近期密集落地了大批调度、合并提交与多副本改造，开工前需严格区分**主干已解决基线**与**剩余真实瓶颈**，避免重复建设：
 
 | 演进领域 | 主干已合入基线（无需重复开发） | 主干现存未决瓶颈（本方案直接攻坚目标） |
 | --- | --- | --- |
-| **事件传输与多副本控制面** | `#13909` `publishAfterCommit` 接缝、`#14029` `MQ2b` 跨节点唤醒、`#18594` 延迟主题会话资源 GC 测试、`#18948` 纯拉取调度、`#18955` 无状态多副本 ACP v1、`#19031` Helm 控制面与 Harness 拆分、`#19170` 修复 `#14753` / `#19040` CI 竞态 | 1. `#14249`：`event-transport.enabled=true` 时 Broker 不可达仍会硬阻断控制面启动；<br>2. 单客户端 `2,000` 订阅硬上限（`42902`）在 `#17527` 空闲会话高频挂起/恢复下缺乏分片池保护；<br>3. `#18945` 剩余项：跨副本 `ManagedSideQueryService.cancel` 仍有 `1 s` SQL 对账延迟，`HostedCleanupRetryCoordinator`、`JdbcWakeRecoveryStore`、`ChildResultRelay`、`SessionMessageRelay` 仍按副本重复轮询数据库 |
+| **事件传输与多副本控制面** | `publishAfterCommit` 接缝、`MQ2b` 跨节点唤醒、`#18594` 延迟主题会话资源 GC 测试、`#18948` 纯拉取调度、`#18955` 无状态多副本 ACP v1、`#19031` Helm 控制面与 Harness 拆分 | 1. `#14249`：`event-transport.enabled=true` 时 Broker 不可达仍会硬阻断控制面启动；<br>2. 单客户端 `2,000` 订阅硬上限（`42902`）在 `#17527` 空闲会话高频挂起/恢复下缺乏分片池保护；<br>3. `#18945` 剩余项：跨副本 `ManagedSideQueryService.cancel` 仍有 `1 s` SQL 对账延迟，`HostedCleanupRetryCoordinator`、`JdbcWakeRecoveryStore`、`ChildResultRelay`、`SessionMessageRelay` 仍按副本重复轮询数据库 |
 | **流式摄取与数据库 CPU 瓶颈** | `#19314` 流式文本 `200 ms / 3 KiB` 合并（高密流式单 Turn 日志增量提交从 `1,500` 次降至 `~151` 次）、`#19324` 减少日志事务语句、`#19478` 单事务写文本并续期租约、`#19497` / `#19502` 单查询校验租约与写者 | 1. `#19733`（`main@53d54b743f2` 实测）：同机部署下单个驻留 Turn 消耗 `351 ms` CPU，其中 **MySQL 与 Java 占 `82%`**（仅会话所有权与锁即占 `33.4 ms`），Harness 仅占 `18%`，同机稳态上限卡在 `7 Turns/s`；<br>2. `#19734`：高密流式输出下 Harness Node.js 主线程在 `4 offered Turns/s` 即饱和，新增 MQ 客户端严禁抢占主线程 CPU |
 | **Work-Poll 调度延迟与冷启动容量** | `#19289` 空闲槽位投递、`#19302` 死持有者立即关闭排队请求、`#19355` 截止时间等待修正、`#19367` 纯放置认领立即重轮询、`#19385` `0.5 s` 关闭失主请求、`#19405` 批量加载负载；`#19232` 稀疏流回放 `7,526/7,526` 零探测风暴；`#19188` 单副本单轮询认领准入已合入 | 1. `#19188` Item 1：认领加载期未获写者锁前仍触发 `1,003 ms` 轮询暂停，阻塞同实例其他驻留会话的 Cancel / Approval（超出 `250 ms` P3 预算 `4` 倍）；<br>2. `#19188` Item 5：`QWEN_HOSTED_HARNESS_MAX_SESSIONS` 容量定标待收口；<br>3. `#19732`（延续 `#19580`）：空闲挂起会话批量重开时，单 Harness 冷启动吞吐卡在 `3 cold Turns/s`（`4/s` 时主线程事件循环达 `96%`） |
 | **外部操作与多租户流量治理** | `#19168` 已修复 `#19166` 扩展源码包同步导入忽略调用方截止时间的问题 | 1. `POST /session/:id/recap` 等纯算力消耗端点及多租户并发 Turn 缺乏非阻塞细粒度流控；<br>2. `#18888` 外部工作区执行与长耗时 MCP 工具缺少统一的异步进度与结算通知管道 |

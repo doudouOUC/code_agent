@@ -2,7 +2,7 @@
 
 > - **分析日期**：2026-12-10
 > - **qwen-code 审计范围**：`packages/managed-agent-server/**`（六大 Maven 生产模块与 `verification` 门禁）、`packages/cli/src/serve/**`（Hosted Harness）、`deploy/kubernetes/**`、`docs/design/`
-> - **核心关联 Issue / PR**：[#13200](https://github.com/QwenLM/qwen-code/issues/13200)、[#14029](https://github.com/QwenLM/qwen-code/pull/14029)、[#14249](https://github.com/QwenLM/qwen-code/issues/14249)、[#14753](https://github.com/QwenLM/qwen-code/issues/14753)、[#17542](https://github.com/QwenLM/qwen-code/issues/17542)、[#17727](https://github.com/QwenLM/qwen-code/issues/17727)、[#18594](https://github.com/QwenLM/qwen-code/pull/18594)、[#18833](https://github.com/QwenLM/qwen-code/issues/18833)、[#18873](https://github.com/QwenLM/qwen-code/issues/18873)、[#18888](https://github.com/QwenLM/qwen-code/issues/18888)、[#18945](https://github.com/QwenLM/qwen-code/issues/18945)、[#18948](https://github.com/QwenLM/qwen-code/pull/18948)、[#19031](https://github.com/QwenLM/qwen-code/pull/19031)、[#19166](https://github.com/QwenLM/qwen-code/issues/19166)、[#19188](https://github.com/QwenLM/qwen-code/issues/19188)、[#19232](https://github.com/QwenLM/qwen-code/issues/19232)、[#19314](https://github.com/QwenLM/qwen-code/pull/19314)、[#19367](https://github.com/QwenLM/qwen-code/pull/19367)、[#19478](https://github.com/QwenLM/qwen-code/pull/19478)
+> - **核心关联 Issue / PR**：[#13200](https://github.com/QwenLM/qwen-code/issues/13200)、[#14249](https://github.com/QwenLM/qwen-code/issues/14249)、[#14753](https://github.com/QwenLM/qwen-code/issues/14753)、[#17542](https://github.com/QwenLM/qwen-code/issues/17542)、[#17727](https://github.com/QwenLM/qwen-code/issues/17727)、[#18594](https://github.com/QwenLM/qwen-code/pull/18594)、[#18833](https://github.com/QwenLM/qwen-code/issues/18833)、[#18873](https://github.com/QwenLM/qwen-code/issues/18873)、[#18888](https://github.com/QwenLM/qwen-code/issues/18888)、[#18945](https://github.com/QwenLM/qwen-code/issues/18945)、[#18948](https://github.com/QwenLM/qwen-code/pull/18948)、[#19031](https://github.com/QwenLM/qwen-code/pull/19031)、[#19166](https://github.com/QwenLM/qwen-code/issues/19166)、[#19188](https://github.com/QwenLM/qwen-code/issues/19188)、[#19232](https://github.com/QwenLM/qwen-code/issues/19232)、[#19314](https://github.com/QwenLM/qwen-code/pull/19314)、[#19367](https://github.com/QwenLM/qwen-code/pull/19367)、[#19478](https://github.com/QwenLM/qwen-code/pull/19478)
 > - **对标中间件基线**：Apache RocketMQ `5.5.0+` LiteTopic（RIP-83）及多语言 gRPC SDK（`rocketmq-client-java@5.2.2+`、`rocketmq-client-nodejs@1.1.0+`）
 
 ---
@@ -11,7 +11,7 @@
 
 **核心判断：不仅可行，而且 `qwen-code` 控制面已经在底层完成了初步接入，但真正的吞吐红利与流程简化空间仍未释放。**
 
-代码库审计显示，`packages/managed-agent-server` 并非从零开始评估消息中间件：社区已在架构基线提案（`#13200`）中将 **Apache RocketMQ 5.5.0+ LiteTopic（RIP-83）** 确立为首选 P2 `EventTransport` 后端，随后通过 `#14029`（`MQ2b`）合入了可选的 LiteTopic 日志事件传输实现（由 `qwen.managed-agent.event-transport.enabled` 开关控制，默认关闭），并在 CI 流水线中建立了基于 **RocketMQ 5.5.1 + MySQL 8.4** 的多节点故障门禁。然而，当前已落地的 `MQ2b` 严格局限于 **`ManagedAgentStore.publishAfterCommit` 之后的跨控制面节点唤醒与物化通知**；而在系统负载最重的四条核心链路上——**Hosted Harness 拉取式任务调度（`HarnessWorkPoll`）、高频流式输出写入（`HarnessEventIngest`）、多智能体跨会话异步中继（`ChildResultRelay` / `SessionMessageRelay`）以及多租户细粒度流控**——系统依然高度依赖 MySQL 表轮询、行锁竞争与单进程内存状态。
+代码库审计显示，`packages/managed-agent-server` 并非从零开始评估消息中间件：社区已在架构基线提案（`#13200`）中将 **Apache RocketMQ 5.5.0+ LiteTopic（RIP-83）** 确立为首选 P2 `EventTransport` 后端，随后通过 `MQ2b`合入了可选的 LiteTopic 日志事件传输实现（由 `qwen.managed-agent.event-transport.enabled` 开关控制，默认关闭），并在 CI 流水线中建立了基于 **RocketMQ 5.5.1 + MySQL 8.4** 的多节点故障门禁。然而，当前已落地的 `MQ2b` 严格局限于 **`ManagedAgentStore.publishAfterCommit` 之后的跨控制面节点唤醒与物化通知**；而在系统负载最重的四条核心链路上——**Hosted Harness 拉取式任务调度（`HarnessWorkPoll`）、高频流式输出写入（`HarnessEventIngest`）、多智能体跨会话异步中继（`ChildResultRelay` / `SessionMessageRelay`）以及多租户细粒度流控**——系统依然高度依赖 MySQL 表轮询、行锁竞争与单进程内存状态。
 
 将 RocketMQ LiteTopic 从当前的“提交后通知窄通道”纵深扩展至数据平面与控制信令平面，结合现有代码路径的参数建模、同源生产系统 Qoder Cloud Agents（`qwen-code 1.0 Preview` 已融合 Qoder Harness 能力，其在日均 2,000 万任务规模下深度采用 LiteTopic）与阿里云 RocketMQ-A2A（FSE 2026）基准测试数据，预期可获得以下核心收益：
 
@@ -32,7 +32,7 @@
 
 ### 1.1 已落地基线：局限于提交后通知的控制面唤醒通道
 
-在 `docs/design/2026-09-20-managed-agent-storage-event-architecture.md` 及补充提案 `#13200` 中，维护团队对比了 `rocketmq | redis-streams | sql` 三类传输后端，指出传统普通 Topic 面临“每会话一 Topic 导致元数据与空轮询 CPU 爆炸”或“共享 Topic 导致扇出过滤与队头阻塞”的两难，从而锁定 RocketMQ 5.5.0+ LiteTopic 作为 P2 事件传输标准。随后合入的 `MQ2b`（`#14029`）在 `EventTransportConfiguration` 中落地了三项机制：
+在 `docs/design/2026-09-20-managed-agent-storage-event-architecture.md` 及补充提案 `#13200` 中，维护团队对比了 `rocketmq | redis-streams | sql` 三类传输后端，指出传统普通 Topic 面临“每会话一 Topic 导致元数据与空轮询 CPU 爆炸”或“共享 Topic 导致扇出过滤与队头阻塞”的两难，从而锁定 RocketMQ 5.5.0+ LiteTopic 作为 P2 事件传输标准。随后合入的 `MQ2b`在 `EventTransportConfiguration` 中落地了三项机制：
 
 1. **事务接纳边界严格后置**：Session 事件序列递增、Turn 状态流转、Harness 游标推进均在单个 MySQL 本地事务中原子提交；仅当事务提交后，`ManagedAgentStore.publishAfterCommit` 通过 Spring `TransactionSynchronization.afterCommit()` 触发 `CommittedEventPublisher`，将通知副本发往父主题（如 `qwen-managed-events`，配置 `+message.type=LITE`）下的会话级 LiteTopic。
 2. **写者归属动态对账与跨节点唤醒**：后台定时任务 `eventTransportOwnerReconcileTask`（生产默认 `owner-reconcile-interval=1s`）周期性执行 `OwnerSubscriptions.reconcile()`，检索当前节点挂载的 `attachedSessions` 与写者身份，动态调用 `subscribeLite` 与 `unsubscribeLite`，传递跨节点唤醒（Wakes）与物化通知（Materialization Notices）；`#18594` 还在双 JVM 多节点测试中引入了专用 RocketMQ 延迟主题以验证会话资源 GC。
@@ -48,7 +48,7 @@ flowchart TB
     C_CP -- "1. Work-Poll 轮询争锁 (1s 认领暂停空窗)" --> C_DB[("MySQL 8.4\n权威状态 + 队列轮询 + 250ms 流式落库")]
     C_Harness["Node.js Hosted Harness"] -- "2. 每 200-250ms 流式写库事务" --> C_DB
     C_CP -- "3. 多副本重复分页扫描 Relay/Journal" --> C_DB
-    C_CP -. "afterCommit 窄通道唤醒 (#14029)" .-> C_RMQ[["RocketMQ LiteTopic\n仅 qwen-managed-events"]]
+    C_CP -. "afterCommit 窄通道唤醒 MQ2b" .-> C_RMQ[["RocketMQ LiteTopic\n仅 qwen-managed-events"]]
   end
 
   subgraph Target["深化对接架构（MySQL 坚守事务权威 + LiteTopic 承载流式/信令/流控）"]
@@ -150,7 +150,7 @@ flowchart TB
 
 | 目标子系统与当前实现 | 当前核心痛点与瓶颈 | LiteTopic 对接方案设计 | 预期效率提升 | 流程简化价值 | 改造侵入度 |
 | --- | --- | --- | --- | --- | --- |
-| **跨节点提交后通知**（`MQ2b` `#14029`，`OwnerSubscriptions`） | `enabled=true` 时若 Broker 不可达直接阻断控制面启动（`#14249`） | 保持 `publishAfterCommit` 边界，增加启动降级断路器与订阅配额分片池 | 已具备 `Ready Set` $O(1)$ 合并拉取，基准 P95 `47-81 ms` | 免预建海量通知 Topic，闲置会话通道按 TTL 自动回收 | **极低**（存量加固） |
+| **跨节点提交后通知**（`MQ2b`，`OwnerSubscriptions`） | `enabled=true` 时若 Broker 不可达直接阻断控制面启动（`#14249`） | 保持 `publishAfterCommit` 边界，增加启动降级断路器与订阅配额分片池 | 已具备 `Ready Set` $O(1)$ 合并拉取，基准 P95 `47-81 ms` | 免预建海量通知 Topic，闲置会话通道按 TTL 自动回收 | **极低**（存量加固） |
 | **流式输出与前端 SSE**（`HarnessEventIngest` + `SessionEventHub`） | 每 `200-250 ms` 写一次 MySQL 事务；跨副本重连依赖查库回放 | 新增 `preview/{sessionId}` 直推合并预览帧；仅在内容块闭合时写 MySQL | **削减约 95%（250ms 基线）至 >99%（逐帧基线）流式写库 TPS** | **SSE 网关无状态化**，省去粘性路由，依托 Broker 位点精确断点续推 | **中等**（预览与持久化分离） |
 | **Harness 控制与任务调度**（`HarnessWorkPoll` + `ma_harness_request`） | 认领加载暂停 `1 s` 阻塞同实例取消/审批；多 Poller 抢锁浪费负载；4 线程易饥饿 | Node.js Harness 引入 `rocketmq-client-nodejs@1.1.0+` 订阅控制快车道 | 取消/审批延迟从最高 `1,000 ms` 降至 **`61-122 ms`（达标 `250 ms` P3 预算）** | 消除无效负载预构建与 `30 s` 入队超时引发的状态探测风暴（`#19232`） | **中高**（Java/TS 双端能力协商） |
 | **多智能体与跨会话中继**（`ChildResultRelay` / `SessionMessageRelay` / `#18945`） | 多副本重复全表分页扫描与日志重扫；跨副本侧边查询取消滞后 `1 s` | 事务提交后向 `relay/{sessionId}` 投递排他保序唤醒；SQL 降频为兜底对账 | 消除随副本数倍增的空转轮询；跨副本中断从 `1 s` 收敛至 `26-61 ms` | 单队列排他消费天然保障同会话边顺序交接，扩缩容零消费组重平衡 | **低至中等**（扩展现有 `EventTransport`） |
@@ -218,7 +218,7 @@ flowchart TB
 
 遵循仓库 `AGENTS.md`“简洁优先（Simplicity First）”、核心基础设施双层门禁以及“非琐碎改动先行提交中英双语同步设计文档（`docs/design/*.md` 与 `*.zh-CN.md`）”的工程规范，建议依托已合并的 `MQ2b` 基线分三期推进：
 
-1. **第一阶段（控制面内部低侵入提效）**：保持 Node.js `Hosted Harness` 零改动，直接扩展 Java 侧 `EventTransport`（`#14029`）。将 `ManagedSideQueryService.cancel` 跨副本中断、`ChildResultRelay`（`H4b`/`H4c`）及 `SessionMessageRelay`（`H4d-b`/`H4e-b2`）接入 `afterCommit` 后的目标会话 LiteTopic 排他唤醒，将多副本高频 SQL 扫描降为 `30-60 s` 兜底对账（化解 `#18945`）；同步在 `OwnerSubscriptions` 中落地分片式 `LitePushConsumer` 连接池（规避 `42902` 配额上限）与确定性 `unsubscribeLite()` 清理，并修复 `#14249` 启动硬阻断以支持自动降级（同时清理 `#14753` 指出的 `EventTransportBrokerGate` 共享 Mock 定时对账并发竞态）。
+1. **第一阶段（控制面内部低侵入提效）**：保持 Node.js `Hosted Harness` 零改动，直接扩展 Java 侧 `EventTransport`。将 `ManagedSideQueryService.cancel` 跨副本中断、`ChildResultRelay`（`H4b`/`H4c`）及 `SessionMessageRelay`（`H4d-b`/`H4e-b2`）接入 `afterCommit` 后的目标会话 LiteTopic 排他唤醒，将多副本高频 SQL 扫描降为 `30-60 s` 兜底对账（化解 `#18945`）；同步在 `OwnerSubscriptions` 中落地分片式 `LitePushConsumer` 连接池（规避 `42902` 配额上限）与确定性 `unsubscribeLite()` 清理，并修复 `#14249` 启动硬阻断以支持自动降级（同时清理 `#14753` 指出的 `EventTransportBrokerGate` 共享 Mock 定时对账并发竞态）。
 2. **第二阶段（流式预览旁路与控制快车道）**：提交中英双语设计切片并引入 Harness 能力协商令牌（Capability Token，确保旧版 Harness 安全兼容）。在 Harness 侧引入 `rocketmq-client-nodejs@1.1.0+`，将 `#19314` 合并后的 `200 ms / 3 KiB` 流式预览帧直推 `preview/{sessionId}` LiteTopic，由无状态控制面基于 `OffsetOption` 续推前端 SSE，卸载约 95% 以上的流式 MySQL 写事务；建立 `ctrl/{harnessInstanceId}` 快车道推送取消与审批并补齐 Helm `QWEN_HOSTED_HARNESS_MAX_SESSIONS` 上限，使交互延迟稳定达标 `250 ms` P3 预算；在模型请求与 `/recap` 入口落地按 `{tenantId}` 隔离的 `ConsumeResultSuspend` 非阻塞流控，并将 `#19166` 扩展包准备改造为异步结算释放会话锁。
 3. **第三阶段（云原生 Serverless Harness 终态）**：面向十万至百万级并发长程会话，对标 Qoder Cloud Agents 将会话状态生命周期与 Harness 进程生命周期彻底解耦，演进为按步拉取 LiteTopic 指令的无状态 Worker 池，在等待人工审批、子智能体汇聚或外部沙箱执行期间实现计算容器零占用。
 

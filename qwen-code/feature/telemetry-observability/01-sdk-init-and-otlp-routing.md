@@ -1,5 +1,16 @@
 # OTel SDK 初始化与 OTLP 信号路由（深入）
 
+## 指令固定、热路径降载与临时文本对账，2026-12-12
+
+北京时间12-11新增13个本人PR，均merged；W50累计71个，70 merged / 0 open / 1 closed；main `d55e7fb88be6`。本节替代旧日期中重叠的现状；历史正文/创建周保留，open不作为main承诺。
+
+[#19559](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19559.md)、[#19896](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19896.md)。
+
+MQ sendAsync返回null走失败并结束span，必需tracer不再静默替代；SSH provisioner configureTracer并传播到transport/executor。未改telemetry默认关闭或启动真实collector，Tracing也不充当消息可靠性证明。
+
+本次核对完整PR diff/changed files、固定head与最新main，执行文档/作者/引用/统计及源码静态审计；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、Helm/Kubernetes、provider、浏览器或性能验收。以下仅是复核入口。 复核命令见对应实现页。
+
+
 ## 后台Trace、存储热锁与单次解码边界，2026-12-11
 
 北京时间12-10新增18个本人PR：17 merged / 1 open / 0 closed；W50累计58个，56 merged / 1 open / 1 closed；main `7529f257a007`。本节替代旧日期中重叠的现状；历史正文/创建周保留，open不作为main承诺。
