@@ -1,5 +1,16 @@
 # Managed Agent Server 对接 RocketMQ LiteTopic 分阶段落地方案
 
+## 停靠观测、MQ降级与独立指标导出，2026-12-13
+
+北京时间12-12新增13个本人PR，均merged；W50累计84个，83 merged / 0 open / 1 closed；main `90b3d5dbd67f`。本节替代旧日期中重叠的现状；历史正文/创建周保留，open不作为main承诺。
+
+[#20052](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-20052.md)、[#20067](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-20067.md)。
+
+原阶段计划保留；当前已完成的只是启动不可达降级、重探测与客户端/Helm配置。协议/ACL/TLS拒绝仍失败关闭，MQ不可用时没有durable outbox，不自动交付分片订阅、Runtime控制快车道或多租户限流。
+
+本次核对完整PR diff/changed files、固定head与最新main，执行文档/作者/引用/统计及源码静态审计；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、Helm/Kubernetes、provider、浏览器或性能验收。以下仅是复核入口。 复核命令见对应实现页。
+
+
 > - **制定日期**：2026-12-10
 > - **qwen-code 主干基线**：校准至 `2026-12-07` 至 `2026-12-10` 主干演进（[`e4c0f9105856`](https://github.com/QwenLM/qwen-code/commit/e4c0f9105856) / [`53d54b743f2`](https://github.com/QwenLM/qwen-code/commit/53d54b743f2)）
 > - **前置姊妹篇**：`managed-agent-rocketmq-litetopic-feasibility.md`（可行性与架构增效分析）

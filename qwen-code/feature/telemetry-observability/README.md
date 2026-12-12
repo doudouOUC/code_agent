@@ -1,5 +1,16 @@
 # telemetry 可观测性技术方案
 
+## 停靠观测、MQ降级与独立指标导出，2026-12-13
+
+北京时间12-12新增13个本人PR，均merged；W50累计84个，83 merged / 0 open / 1 closed；main `90b3d5dbd67f`。本节替代旧日期中重叠的现状；历史正文/创建周保留，open不作为main承诺。
+
+[#19559](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19559.md)、[#19835](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19835.md)、[#20048](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-20048.md)、[#20069](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-20069.md)、[#20097](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-20097.md)、[#20180](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-20180.md)。
+
+Managed operational meters与OTLP HTTP metrics已实现，不再只有原Phase1 Trace；导出开关独立默认关闭。Tool span补Prompt/调用/MCP/批准/失败字段，模型attempt新增封闭display-safe reason；都不意味着本轮collector或真实模型验证通过。
+
+本次核对完整PR diff/changed files、固定head与最新main，执行文档/作者/引用/统计及源码静态审计；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、Helm/Kubernetes、provider、浏览器或性能验收。以下仅是复核入口。 复核命令见对应实现页。
+
+
 ## 指令固定、热路径降载与临时文本对账，2026-12-12
 
 北京时间12-11新增13个本人PR，均merged；W50累计71个，70 merged / 0 open / 1 closed；main `d55e7fb88be6`。本节替代旧日期中重叠的现状；历史正文/创建周保留，open不作为main承诺。

@@ -1,5 +1,16 @@
 # 敏感属性 opt-in 与 PII（深入）
 
+## 停靠观测、MQ降级与独立指标导出，2026-12-13
+
+北京时间12-12新增13个本人PR，均merged；W50累计84个，83 merged / 0 open / 1 closed；main `90b3d5dbd67f`。本节替代旧日期中重叠的现状；历史正文/创建周保留，open不作为main承诺。
+
+[#19559](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19559.md)、[#19835](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19835.md)、[#20069](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-20069.md)、[#20097](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-20097.md)、[#20180](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-20180.md)。
+
+model.failure_reason仅输出封闭原因枚举，未知收敛unknown，不回显raw provider错误；既有敏感字段仍须原opt-in策略。Tool Prompt/call/MCP名称是Trace元数据，AK/SK仅existingSecret引用；不承诺全字段脱敏。
+
+本次核对完整PR diff/changed files、固定head与最新main，执行文档/作者/引用/统计及源码静态审计；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、Helm/Kubernetes、provider、浏览器或性能验收。以下仅是复核入口。 复核命令见对应实现页。
+
+
 ## 指令固定、热路径降载与临时文本对账，2026-12-12
 
 北京时间12-11新增13个本人PR，均merged；W50累计71个，70 merged / 0 open / 1 closed；main `d55e7fb88be6`。本节替代旧日期中重叠的现状；历史正文/创建周保留，open不作为main承诺。

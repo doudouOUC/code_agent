@@ -1,5 +1,16 @@
 # 层级 span 树与统一创建（深入）
 
+## 停靠观测、MQ降级与独立指标导出，2026-12-13
+
+北京时间12-12新增13个本人PR，均merged；W50累计84个，83 merged / 0 open / 1 closed；main `90b3d5dbd67f`。本节替代旧日期中重叠的现状；历史正文/创建周保留，open不作为main承诺。
+
+[#20069](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-20069.md)、[#20180](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-20180.md)。
+
+工具三个span层次都可带原Prompt，显式值优先并保调用ID/MCP身份；提前deny/invalid/cancel也生成终态。模型失败attempt仅失败/取消写model.failure_reason，成功不写；新增安全枚举不替代原父子context或证明业务已执行。
+
+本次核对完整PR diff/changed files、固定head与最新main，执行文档/作者/引用/统计及源码静态审计；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、Helm/Kubernetes、provider、浏览器或性能验收。以下仅是复核入口。 复核命令见对应实现页。
+
+
 > telemetry 可观测性技术方案子文档；总览见 [`README.md`](README.md)。
 > 本文 **取代** 总览 §3.2，下沉到 function/line 级。所有 `file:symbol`(+line) 锚点除特别说明外均以 **`main`** 分支为准（读取方式：`git -C <qwen-code 仓库根> show main:<path>`）。代码/路径用英文，正文用中文。
 > 关键文件：`packages/core/src/telemetry/session-tracing.ts`（976 行）、`telemetry/tracer.ts`（271 行）、`telemetry/constants.ts`、`telemetry/session-context.ts`、`core/coreToolScheduler.ts`、`core/client.ts`、`core/loggingContentGenerator/loggingContentGenerator.ts`。

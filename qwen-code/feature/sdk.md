@@ -1,5 +1,16 @@
 # SDK (Python / TypeScript / Java) 技术方案
 
+## 停靠观测、MQ降级与独立指标导出，2026-12-13
+
+北京时间12-12新增13个本人PR，均merged；W50累计84个，83 merged / 0 open / 1 closed；main `90b3d5dbd67f`。本节替代旧日期中重叠的现状；历史正文/创建周保留，open不作为main承诺。
+
+[#20050](../weekly-report/2026-12-07_2026-12-13/implementations/pr-20050.md)。
+
+Python SDK统一正有限timeout与fork组合校验，串行start/close、长stderr有界分段、stdout取消后排空，Query统一终态并防permission callback自等待；异常按接收者克隆。仅源码/测试定义核对，没有发布、真实CLI或跨平台运行。
+
+本次核对完整PR diff/changed files、固定head与最新main，执行文档/作者/引用/统计及源码静态审计；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、Helm/Kubernetes、provider、浏览器或性能验收。以下仅是复核入口。 复核命令见对应实现页。
+
+
 ## 请求预算、Turn槽位与模型轮次，2026-12-07
 
 main `03ee6bfaef7f`；12-06新建本人PR新增7个，W49累计87个：84 merged / 2 open / 1 closed。本节取代旧日期重叠现状，原创建周与历史保留。

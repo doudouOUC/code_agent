@@ -73,5 +73,18 @@
 | [#19959](https://github.com/QwenLM/qwen-code/pull/19959) | merged | perf(managed-agent): pace background materialization for continuing text deltas | [pr-19959.md](pr-19959.md) |
 | [#19963](https://github.com/QwenLM/qwen-code/pull/19963) | merged | perf(cli): wake Hosted event ingest on first text delta and Turn settlement | [pr-19963.md](pr-19963.md) |
 | [#19975](https://github.com/QwenLM/qwen-code/pull/19975) | merged | perf(managed-agent,cli): stream Hosted text deltas ephemerally over event ingest | [pr-19975.md](pr-19975.md) |
+| [#20039](https://github.com/QwenLM/qwen-code/pull/20039) | merged | docs(managed-agent): Sync Action parking CI acceptance and rollout tracking | [pr-20039.md](pr-20039.md) |
+| [#20042](https://github.com/QwenLM/qwen-code/pull/20042) | merged | docs(design): record the cloud J5 results for the Hosted Store transport and parsed append | [pr-20042.md](pr-20042.md) |
+| [#20047](https://github.com/QwenLM/qwen-code/pull/20047) | merged | perf(managed-agent): answer empty user-message claims without a transaction | [pr-20047.md](pr-20047.md) |
+| [#20048](https://github.com/QwenLM/qwen-code/pull/20048) | merged | feat(managed-agent): add Action parking observability and reopen latency split | [pr-20048.md](pr-20048.md) |
+| [#20050](https://github.com/QwenLM/qwen-code/pull/20050) | merged | fix(sdk-python): harden validation, pipe draining, and query lifecycle | [pr-20050.md](pr-20050.md) |
+| [#20052](https://github.com/QwenLM/qwen-code/pull/20052) | merged | fix(managed-agent): soft-degrade EventTransport startup on unreachable broker | [pr-20052.md](pr-20052.md) |
+| [#20053](https://github.com/QwenLM/qwen-code/pull/20053) | merged | perf(managed-agent): insert a journal commit's resource refs in one statement | [pr-20053.md](pr-20053.md) |
+| [#20067](https://github.com/QwenLM/qwen-code/pull/20067) | merged | feat(managed-agent): add RocketMQ EventTransport client config and Helm integration | [pr-20067.md](pr-20067.md) |
+| [#20069](https://github.com/QwenLM/qwen-code/pull/20069) | merged | feat(telemetry): correlate tool spans with prompt IDs and structured metadata | [pr-20069.md](pr-20069.md) |
+| [#20072](https://github.com/QwenLM/qwen-code/pull/20072) | merged | perf(managed-agent): renew a Hosted activation with one head write | [pr-20072.md](pr-20072.md) |
+| [#20097](https://github.com/QwenLM/qwen-code/pull/20097) | merged | feat(managed-agent): add OTLP metrics export and operational meters | [pr-20097.md](pr-20097.md) |
+| [#20126](https://github.com/QwenLM/qwen-code/pull/20126) | merged | feat(managed-agent): Add independent Action parking idle delay | [pr-20126.md](pr-20126.md) |
+| [#20180](https://github.com/QwenLM/qwen-code/pull/20180) | merged | feat(telemetry): expose display-safe failure reason on model attempt traces | [pr-20180.md](pr-20180.md) |
 
-_按个人 PR 口径更新于 2026-12-12_
+_按个人 PR 口径更新于 2026-12-13_

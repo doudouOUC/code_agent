@@ -1,5 +1,16 @@
 # Managed Agent Server 对接 RocketMQ LiteTopic 可行性与架构增效分析
 
+## 停靠观测、MQ降级与独立指标导出，2026-12-13
+
+北京时间12-12新增13个本人PR，均merged；W50累计84个，83 merged / 0 open / 1 closed；main `90b3d5dbd67f`。本节替代旧日期中重叠的现状；历史正文/创建周保留，open不作为main承诺。
+
+[#20052](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-20052.md)、[#20067](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-20067.md)。
+
+本节替代原2026-12-10基线中“Broker不可达硬阻断”与缺客户端/Chart配置的现状：已实现不可达启动降级和统一TLS/namespace/ACL配置。SQL保持权威，degraded publish可drop；分片池、预览旁路、控制快车道等原计划不因此自动完成，需另有实现与验收。
+
+本次核对完整PR diff/changed files、固定head与最新main，执行文档/作者/引用/统计及源码静态审计；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、Helm/Kubernetes、provider、浏览器或性能验收。以下仅是复核入口。 复核命令见对应实现页。
+
+
 > - **分析日期**：2026-12-10
 > - **qwen-code 审计范围**：`packages/managed-agent-server/**`（六大 Maven 生产模块与 `verification` 门禁）、`packages/cli/src/serve/**`（Hosted Harness）、`deploy/kubernetes/**`、`docs/design/`
 > - **核心关联 Issue / PR**：[#13200](https://github.com/QwenLM/qwen-code/issues/13200)、[#14249](https://github.com/QwenLM/qwen-code/issues/14249)、[#14753](https://github.com/QwenLM/qwen-code/issues/14753)、[#17542](https://github.com/QwenLM/qwen-code/issues/17542)、[#17727](https://github.com/QwenLM/qwen-code/issues/17727)、[#18594](https://github.com/QwenLM/qwen-code/pull/18594)、[#18833](https://github.com/QwenLM/qwen-code/issues/18833)、[#18873](https://github.com/QwenLM/qwen-code/issues/18873)、[#18888](https://github.com/QwenLM/qwen-code/issues/18888)、[#18945](https://github.com/QwenLM/qwen-code/issues/18945)、[#18948](https://github.com/QwenLM/qwen-code/pull/18948)、[#19031](https://github.com/QwenLM/qwen-code/pull/19031)、[#19166](https://github.com/QwenLM/qwen-code/issues/19166)、[#19188](https://github.com/QwenLM/qwen-code/issues/19188)、[#19232](https://github.com/QwenLM/qwen-code/issues/19232)、[#19314](https://github.com/QwenLM/qwen-code/pull/19314)、[#19367](https://github.com/QwenLM/qwen-code/pull/19367)、[#19478](https://github.com/QwenLM/qwen-code/pull/19478)

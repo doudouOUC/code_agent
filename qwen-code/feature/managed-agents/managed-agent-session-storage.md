@@ -1,5 +1,16 @@
 # Managed Session：记录格式、提交与协议限额
 
+## 停靠观测、MQ降级与独立指标导出，2026-12-13
+
+北京时间12-12新增13个本人PR，均merged；W50累计84个，83 merged / 0 open / 1 closed；main `90b3d5dbd67f`。本节替代旧日期中重叠的现状；历史正文/创建周保留，open不作为main承诺。
+
+[#19559](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19559.md)、[#19798](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19798.md)、[#19926](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19926.md)、[#19933](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19933.md)、[#19949](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19949.md)、[#20042](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-20042.md)、[#20047](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-20047.md)、[#20048](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-20048.md)、[#20053](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-20053.md)、[#20072](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-20072.md)。
+
+空用户消息claim的单SQL授权快照可免事务返回；非空重新在READ_COMMITTED下锁定授权和claim。journal refs一次多值INSERT、activation续租合并head写都保留原校验/事务，不是整个流程只剩一条SQL。main仍58表，新增本轮无DDL。
+
+本次核对完整PR diff/changed files、固定head与最新main，执行文档/作者/引用/统计及源码静态审计；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、Helm/Kubernetes、provider、浏览器或性能验收。以下仅是复核入口。 复核命令见对应实现页。
+
+
 ## 指令固定、热路径降载与临时文本对账，2026-12-12
 
 北京时间12-11新增13个本人PR，均merged；W50累计71个，70 merged / 0 open / 1 closed；main `d55e7fb88be6`。本节替代旧日期中重叠的现状；历史正文/创建周保留，open不作为main承诺。
