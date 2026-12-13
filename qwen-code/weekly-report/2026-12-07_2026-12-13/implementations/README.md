@@ -86,5 +86,20 @@
 | [#20097](https://github.com/QwenLM/qwen-code/pull/20097) | merged | feat(managed-agent): add OTLP metrics export and operational meters | [pr-20097.md](pr-20097.md) |
 | [#20126](https://github.com/QwenLM/qwen-code/pull/20126) | merged | feat(managed-agent): Add independent Action parking idle delay | [pr-20126.md](pr-20126.md) |
 | [#20180](https://github.com/QwenLM/qwen-code/pull/20180) | merged | feat(telemetry): expose display-safe failure reason on model attempt traces | [pr-20180.md](pr-20180.md) |
+| [#20202](https://github.com/QwenLM/qwen-code/pull/20202) | merged | fix(managed-agent): insert Runtime Sessions first to avoid gap-lock deadlocks | [pr-20202.md](pr-20202.md) |
+| [#20206](https://github.com/QwenLM/qwen-code/pull/20206) | merged | perf(managed-agent): wake only the holder's poll when a request is queued | [pr-20206.md](pr-20206.md) |
+| [#20208](https://github.com/QwenLM/qwen-code/pull/20208) | merged | feat(managed-agent): add async /acp control completion, side-queries, shell, and file extensions (P2-b) | [pr-20208.md](pr-20208.md) |
+| [#20223](https://github.com/QwenLM/qwen-code/pull/20223) | merged | perf(managed-agent): stop scheduled attachment heartbeats over the holder channel | [pr-20223.md](pr-20223.md) |
+| [#20230](https://github.com/QwenLM/qwen-code/pull/20230) | merged | perf(core): stop per-chunk abort-listener churn and closure naming in the model stream | [pr-20230.md](pr-20230.md) |
+| [#20231](https://github.com/QwenLM/qwen-code/pull/20231) | merged | feat(managed-agent): read saved details for every recorded tool call | [pr-20231.md](pr-20231.md) |
+| [#20233](https://github.com/QwenLM/qwen-code/pull/20233) | merged | feat(managed-agent): add browser /acp WS ticket auth, local-files Client-MCP multiplexing, and session _qwen/notify (P2-c) | [pr-20233.md](pr-20233.md) |
+| [#20268](https://github.com/QwenLM/qwen-code/pull/20268) | merged | test(managed-agent): pin the remaining tool-details read branches and bound the input size check | [pr-20268.md](pr-20268.md) |
+| [#20274](https://github.com/QwenLM/qwen-code/pull/20274) | merged | docs(managed-agent): design boot-bounded writer leases for pull Harness | [pr-20274.md](pr-20274.md) |
+| [#20276](https://github.com/QwenLM/qwen-code/pull/20276) | merged | perf(managed-agent): trim idle background scanner round-trips | [pr-20276.md](pr-20276.md) |
+| [#20283](https://github.com/QwenLM/qwen-code/pull/20283) | merged | docs(managed-agent): make boot lapses re-acquire in the boot lease design | [pr-20283.md](pr-20283.md) |
+| [#20285](https://github.com/QwenLM/qwen-code/pull/20285) | merged | refactor(managed-agent): drop the ignored clock argument of findDeliverableOperations | [pr-20285.md](pr-20285.md) |
+| [#20303](https://github.com/QwenLM/qwen-code/pull/20303) | merged | docs(managed-agent): fold the amendment review into the boot lease design | [pr-20303.md](pr-20303.md) |
+| [#20306](https://github.com/QwenLM/qwen-code/pull/20306) | merged | perf(managed-agent): wake the message materializer on local commits | [pr-20306.md](pr-20306.md) |
+| [#20315](https://github.com/QwenLM/qwen-code/pull/20315) | merged | perf(core): skip the per-chunk telemetry context entry when telemetry is off | [pr-20315.md](pr-20315.md) |
 
-_按个人 PR 口径更新于 2026-12-13_
+_按个人 PR 口径更新于 2026-12-14_

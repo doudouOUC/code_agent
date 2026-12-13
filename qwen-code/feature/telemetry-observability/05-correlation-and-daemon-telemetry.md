@@ -1,5 +1,16 @@
 # trace↔日志关联与 daemon 端遥测（深入）
 
+## ACP控制扩展、空闲降载与boot租约提案，2026-12-14
+
+北京时间12-13新增15个本人PR，均merged；W50累计99个，98 merged / 0 open / 1 closed；main `b096fb3f1544`。本节替代旧日期中重叠的现状；历史正文/创建周保留，open不作为main承诺。
+
+[#19559](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19559.md)、[#20315](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-20315.md)。
+
+Core流helper在NOOP路径也清consumer dispatch observer，重试观测仍隔离到对应stream；有传播manager保原请求context。此增量没有新增provider根因证明或指标采样结果。
+
+本次核对完整PR diff/changed files、固定head与最新main，执行文档/作者/引用/统计及源码静态审计；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、Helm/Kubernetes、provider、浏览器或性能验收。以下仅是复核入口。 复核命令见对应实现页。
+
+
 ## 停靠观测、MQ降级与独立指标导出，2026-12-13
 
 北京时间12-12新增13个本人PR，均merged；W50累计84个，83 merged / 0 open / 1 closed；main `90b3d5dbd67f`。本节替代旧日期中重叠的现状；历史正文/创建周保留，open不作为main承诺。
