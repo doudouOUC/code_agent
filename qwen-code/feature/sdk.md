@@ -1,5 +1,16 @@
 # SDK (Python / TypeScript / Java) 技术方案
 
+## Boot租约落地、MQ重试与ACP客户端，2026-12-15
+
+北京时间12-14创建的23个本人PR：19 merged / 4 open / 0 closed，归属W51；对照main `c7a599c700de`。本节替代旧日期中重叠的现状，保留原PR范围与历史设计；open仅为当前diff。
+
+[#20393](../weekly-report/2026-12-14_2026-12-20/implementations/pr-20393.md)、[#20536](../weekly-report/2026-12-14_2026-12-20/implementations/pr-20536.md)。
+
+TypeScript AcpWsTransport新增每次connect的getProtocols和Client-MCP帧入口，保旧构造参数兼容；初始化超时/失败清理旧socket，notify补回Session范围。Managed WebShell有自己的http/ws/auto客户端，不能把此diff当SDK发行；auto仅在可回退建连失败前退HTTP，不在mutation后双发。
+
+本次只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## W50独立周更复核，2026-12-14
 
 北京时间12-14周一上午独立复核12-07至12-13完整创建周：99个 @doudouOUC PR，98 merged / 0 open / 1 closed；main `87934284a4e4`。本节替代较早日期的重叠现状，保留原始PR范围和历史正文。

@@ -1,5 +1,16 @@
 # Managed Agent 存储、事件与会话恢复设计
 
+## Boot租约落地、MQ重试与ACP客户端，2026-12-15
+
+北京时间12-14创建的23个本人PR：19 merged / 4 open / 0 closed，归属W51；对照main `c7a599c700de`。本节替代旧日期中重叠的现状，保留原PR范围与历史设计；open仅为当前diff。
+
+[#20387](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20387.md)、[#20388](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20388.md)、[#20392](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20392.md)、[#20423](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20423.md)、[#20471](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20471.md)、[#20479](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20479.md)、[#20485](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20485.md)、[#20490](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20490.md)、[#20491](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20491.md)、[#20514](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20514.md)、[#20567](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20567.md)。
+
+head有效期是原writer/activation期限与已记录boot epoch存活的交集；旧未绑定writer保旧期限。V1原位增加一表，没有升级迁移链。恢复JSON、ASCII ID快路保原拒绝集合；commit摘要优化仍open。MQ有界队列仅通知加速，SQL仍权威，重启/溢出丢弃不变成持久投递。
+
+本次只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## W50独立周更复核，2026-12-14
 
 北京时间12-14周一上午独立复核12-07至12-13完整创建周：99个 @doudouOUC PR，98 merged / 0 open / 1 closed；main `87934284a4e4`。本节替代较早日期的重叠现状，保留原始PR范围和历史正文。

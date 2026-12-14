@@ -1,5 +1,16 @@
 # GenAI 语义双发 / TTFT / 重试可见性 / 指标与资源属性（深入）
 
+## Boot租约落地、MQ重试与ACP客户端，2026-12-15
+
+北京时间12-14创建的23个本人PR：19 merged / 4 open / 0 closed，归属W51；对照main `c7a599c700de`。本节替代旧日期中重叠的现状，保留原PR范围与历史设计；open仅为当前diff。
+
+[#20544](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20544.md)、[#20554](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20554.md)。
+
+20554当前open diff把原Harness duration优先用SQL持久时间映射到span，fallback仅真实观察点；Worker phase需适配器实际观测。20544另提Druid gauges，不等于已启用metrics-export或测出吞吐改善。
+
+本次只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## 停靠观测、MQ降级与独立指标导出，2026-12-13
 
 北京时间12-12新增13个本人PR，均merged；W50累计84个，83 merged / 0 open / 1 closed；main `90b3d5dbd67f`。本节替代旧日期中重叠的现状；历史正文/创建周保留，open不作为main承诺。

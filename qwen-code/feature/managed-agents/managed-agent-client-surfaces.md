@@ -1,5 +1,16 @@
 # Managed 普通客户端、交互与事件投影
 
+## Boot租约落地、MQ重试与ACP客户端，2026-12-15
+
+北京时间12-14创建的23个本人PR：19 merged / 4 open / 0 closed，归属W51；对照main `c7a599c700de`。本节替代旧日期中重叠的现状，保留原PR范围与历史设计；open仅为当前diff。
+
+[#20386](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20386.md)、[#20393](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20393.md)、[#20467](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20467.md)、[#20486](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20486.md)、[#20536](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20536.md)、[#20544](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20544.md)。
+
+Managed终态工具卡片的通用及内置详情渲染路径可按Session/clientId读原保存详情，标注输入过大/结果缺失/媒体省略；20486再以loader/callId/status/revision缓存成功结果。ACP P2-c-web接ticket WS、模式/问题/附件等能力，20536才把auto设默认并挂上local-files同连接桥；不是通用WS代理或完整Daemon API。
+
+本次只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## W50独立周更复核，2026-12-14
 
 北京时间12-14周一上午独立复核12-07至12-13完整创建周：99个 @doudouOUC PR，98 merged / 0 open / 1 closed；main `87934284a4e4`。本节替代较早日期的重叠现状，保留原始PR范围和历史正文。

@@ -1,5 +1,16 @@
 # Managed 自动任务、Channels 与子任务交付
 
+## Boot租约落地、MQ重试与ACP客户端，2026-12-15
+
+北京时间12-14创建的23个本人PR：19 merged / 4 open / 0 closed，归属W51；对照main `c7a599c700de`。本节替代旧日期中重叠的现状，保留原PR范围与历史设计；open仅为当前diff。
+
+[#20392](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20392.md)、[#20471](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20471.md)、[#20479](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20479.md)、[#20514](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20514.md)、[#20569](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20569.md)。
+
+pull boot的存活期限为60秒，单Java按15秒节拍续写，减少逐Session短租的一部分成本，但仍保原调度/租约围栏；最长writer只在广告和配置允许时采用。丢placement驱逐不发远端monitor stop。20569仍open，仅提议把两个未交付placement拒绝转503并同key重试，不扩大所有409的重试面。
+
+本次只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## ACP控制扩展、空闲降载与boot租约提案，2026-12-14
 
 北京时间12-13新增15个本人PR，均merged；W50累计99个，98 merged / 0 open / 1 closed；main `b096fb3f1544`。本节替代旧日期中重叠的现状；历史正文/创建周保留，open不作为main承诺。

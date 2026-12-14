@@ -1,5 +1,16 @@
 # qwen-code feature 技术方案
 
+## Boot租约落地、MQ重试与ACP客户端，2026-12-15
+
+北京时间12-14创建的23个本人PR：19 merged / 4 open / 0 closed，归属W51；对照main `c7a599c700de`。本节替代旧日期中重叠的现状，保留原PR范围与历史设计；open仅为当前diff。
+
+[#20386](../weekly-report/2026-12-14_2026-12-20/implementations/pr-20386.md)、[#20387](../weekly-report/2026-12-14_2026-12-20/implementations/pr-20387.md)、[#20388](../weekly-report/2026-12-14_2026-12-20/implementations/pr-20388.md)、[#20390](../weekly-report/2026-12-14_2026-12-20/implementations/pr-20390.md)、[#20392](../weekly-report/2026-12-14_2026-12-20/implementations/pr-20392.md)、[#20393](../weekly-report/2026-12-14_2026-12-20/implementations/pr-20393.md)、[#20423](../weekly-report/2026-12-14_2026-12-20/implementations/pr-20423.md)、[#20467](../weekly-report/2026-12-14_2026-12-20/implementations/pr-20467.md)、[#20471](../weekly-report/2026-12-14_2026-12-20/implementations/pr-20471.md)、[#20477](../weekly-report/2026-12-14_2026-12-20/implementations/pr-20477.md)、[#20479](../weekly-report/2026-12-14_2026-12-20/implementations/pr-20479.md)、[#20485](../weekly-report/2026-12-14_2026-12-20/implementations/pr-20485.md)、[#20486](../weekly-report/2026-12-14_2026-12-20/implementations/pr-20486.md)、[#20490](../weekly-report/2026-12-14_2026-12-20/implementations/pr-20490.md)、[#20491](../weekly-report/2026-12-14_2026-12-20/implementations/pr-20491.md)、[#20492](../weekly-report/2026-12-14_2026-12-20/implementations/pr-20492.md)、[#20514](../weekly-report/2026-12-14_2026-12-20/implementations/pr-20514.md)、[#20535](../weekly-report/2026-12-14_2026-12-20/implementations/pr-20535.md)、[#20536](../weekly-report/2026-12-14_2026-12-20/implementations/pr-20536.md)、[#20544](../weekly-report/2026-12-14_2026-12-20/implementations/pr-20544.md)、[#20554](../weekly-report/2026-12-14_2026-12-20/implementations/pr-20554.md)、[#20567](../weekly-report/2026-12-14_2026-12-20/implementations/pr-20567.md)、[#20569](../weekly-report/2026-12-14_2026-12-20/implementations/pr-20569.md)。
+
+W51首日范围按createdAt为23个：19 merged、4 open。boot存活已由设计推进为三个分层实现和驻留清理，不能再沿用旧日期“仅设计”的现状。MQ分片/内存重试、ACP前端与工具详情已合；追踪加固、phase计时、commit摘要和自动任务重试仍候选。通用Core快路及CI不冒充Managed运行时能力。
+
+本次只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## W50独立周更复核，2026-12-14
 
 北京时间12-14周一上午独立复核12-07至12-13完整创建周：99个 @doudouOUC PR，98 merged / 0 open / 1 closed；main `87934284a4e4`。本节替代较早日期的重叠现状，保留原始PR范围和历史正文。

@@ -1,5 +1,16 @@
 # Managed Agent Server 对接 RocketMQ LiteTopic 分阶段落地方案
 
+## Boot租约落地、MQ重试与ACP客户端，2026-12-15
+
+北京时间12-14创建的23个本人PR：19 merged / 4 open / 0 closed，归属W51；对照main `c7a599c700de`。本节替代旧日期中重叠的现状，保留原PR范围与历史设计；open仅为当前diff。
+
+[#20387](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20387.md)、[#20388](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20388.md)、[#20490](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20490.md)。
+
+本节仅把原阶段计划中已落实的wake-bootstrap分片与producer retry标为代码已合，并校准64字符派生名及双线程scheduler。重试probe先行、最大32 retry in-flight、1至15秒退避，健康面报buffered/dropped；不把测试定义视为本轮MQ故障实测，也不整篇改写原计划。
+
+本次只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## 停靠观测、MQ降级与独立指标导出，2026-12-13
 
 北京时间12-12新增13个本人PR，均merged；W50累计84个，83 merged / 0 open / 1 closed；main `90b3d5dbd67f`。本节替代旧日期中重叠的现状；历史正文/创建周保留，open不作为main承诺。
