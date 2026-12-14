@@ -1,5 +1,16 @@
 # SDK (Python / TypeScript / Java) 技术方案
 
+## W50独立周更复核，2026-12-14
+
+北京时间12-14周一上午独立复核12-07至12-13完整创建周：99个 @doudouOUC PR，98 merged / 0 open / 1 closed；main `87934284a4e4`。本节替代较早日期的重叠现状，保留原始PR范围和历史正文。
+
+[#20223](../weekly-report/2026-12-07_2026-12-13/implementations/pr-20223.md)。
+
+当前main的@qwen-code/sdk-protocol为private协议包，SDK daemon/ui/normalizer旧路径为re-export；这是共享定义组织，不是本周PR新增发布。Java attachment heartbeat默认0的既有边界保持：writer/activation、ingest和work-poll未关闭。
+
+本次只复核完整PR inventories/diff、固定heads及最新main并执行文档/源码静态审计；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、Helm/Kubernetes、浏览器、provider或性能验收。
+
+
 ## ACP控制扩展、空闲降载与boot租约提案，2026-12-14
 
 北京时间12-13新增15个本人PR，均merged；W50累计99个，98 merged / 0 open / 1 closed；main `b096fb3f1544`。本节替代旧日期中重叠的现状；历史正文/创建周保留，open不作为main承诺。

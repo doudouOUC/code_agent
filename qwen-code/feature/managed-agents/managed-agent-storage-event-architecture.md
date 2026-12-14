@@ -1,5 +1,16 @@
 # Managed Agent 存储、事件与会话恢复设计
 
+## W50独立周更复核，2026-12-14
+
+北京时间12-14周一上午独立复核12-07至12-13完整创建周：99个 @doudouOUC PR，98 merged / 0 open / 1 closed；main `87934284a4e4`。本节替代较早日期的重叠现状，保留原始PR范围和历史正文。
+
+[#20206](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-20206.md)、[#20230](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-20230.md)、[#20306](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-20306.md)、[#20315](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-20315.md)。
+
+最新主干把中立事件/轨迹类型与normalizer移至私有@qwen-code/sdk-protocol，原TypeScript SDK路径保留re-export，WebShell不需要借Daemon transport读取Managed数据。该主干演进不改本周各PR原始diff归属，也不是SDK发行或公共API兼容验收。
+
+本次只复核完整PR inventories/diff、固定heads及最新main并执行文档/源码静态审计；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、Helm/Kubernetes、浏览器、provider或性能验收。
+
+
 ## ACP控制扩展、空闲降载与boot租约提案，2026-12-14
 
 北京时间12-13新增15个本人PR，均merged；W50累计99个，98 merged / 0 open / 1 closed；main `b096fb3f1544`。本节替代旧日期中重叠的现状；历史正文/创建周保留，open不作为main承诺。

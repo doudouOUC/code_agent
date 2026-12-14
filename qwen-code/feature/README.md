@@ -1,5 +1,16 @@
 # qwen-code feature 技术方案
 
+## W50独立周更复核，2026-12-14
+
+北京时间12-14周一上午独立复核12-07至12-13完整创建周：99个 @doudouOUC PR，98 merged / 0 open / 1 closed；main `87934284a4e4`。本节替代较早日期的重叠现状，保留原始PR范围和历史正文。
+
+[#19391](../weekly-report/2026-12-07_2026-12-13/implementations/pr-19391.md)、[#19396](../weekly-report/2026-12-07_2026-12-13/implementations/pr-19396.md)、[#19543](../weekly-report/2026-12-07_2026-12-13/implementations/pr-19543.md)、[#19647](../weekly-report/2026-12-07_2026-12-13/implementations/pr-19647.md)、[#20231](../weekly-report/2026-12-07_2026-12-13/implementations/pr-20231.md)、[#20233](../weekly-report/2026-12-07_2026-12-13/implementations/pr-20233.md)、[#20274](../weekly-report/2026-12-07_2026-12-13/implementations/pr-20274.md)、[#20283](../weekly-report/2026-12-07_2026-12-13/implementations/pr-20283.md)、[#20303](../weekly-report/2026-12-07_2026-12-13/implementations/pr-20303.md)。
+
+完整创建周复核仍为99个本人PR，状态和规模与凌晨日更一致；97个merge commit为main祖先，20233先合P2-b分支，其ticket/桥接/认证处理实现已随20208进入main并逐文件核对。19647关闭未合入；boot lease三项仅设计，不因merged措辞变为运行时实现。仅补最新main演进，不增列周外PR。
+
+本次只复核完整PR inventories/diff、固定heads及最新main并执行文档/源码静态审计；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、Helm/Kubernetes、浏览器、provider或性能验收。
+
+
 ## ACP控制扩展、空闲降载与boot租约提案，2026-12-14
 
 北京时间12-13新增15个本人PR，均merged；W50累计99个，98 merged / 0 open / 1 closed；main `b096fb3f1544`。本节替代旧日期中重叠的现状；历史正文/创建周保留，open不作为main承诺。

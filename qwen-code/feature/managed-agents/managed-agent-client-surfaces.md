@@ -1,5 +1,16 @@
 # Managed 普通客户端、交互与事件投影
 
+## W50独立周更复核，2026-12-14
+
+北京时间12-14周一上午独立复核12-07至12-13完整创建周：99个 @doudouOUC PR，98 merged / 0 open / 1 closed；main `87934284a4e4`。本节替代较早日期的重叠现状，保留原始PR范围和历史正文。
+
+[#19391](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19391.md)、[#19396](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19396.md)、[#19543](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19543.md)、[#20231](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-20231.md)、[#20233](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-20233.md)、[#20268](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-20268.md)。
+
+当前WebShell由ManagedTrajectoryView把Managed transcript、事件和executor diagnostics适配到共用TrajectoryPanel；按provider.storageKey/sessionId隔离并传clientId。没有记录的历史model timing/每轮tokens保持缺失，不推导为0；cursor失效/stream gap走重同步。原saved tool details仍是有界读取。审批config options复用服务端实际profile能力，而非固定展示全部模式。
+
+本次只复核完整PR inventories/diff、固定heads及最新main并执行文档/源码静态审计；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、Helm/Kubernetes、浏览器、provider或性能验收。
+
+
 ## ACP控制扩展、空闲降载与boot租约提案，2026-12-14
 
 北京时间12-13新增15个本人PR，均merged；W50累计99个，98 merged / 0 open / 1 closed；main `b096fb3f1544`。本节替代旧日期中重叠的现状；历史正文/创建周保留，open不作为main承诺。

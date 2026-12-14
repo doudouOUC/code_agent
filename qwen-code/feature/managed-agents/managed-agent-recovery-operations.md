@@ -1,5 +1,16 @@
 # Managed Runtime：持久回执、平台与运行验收
 
+## W50独立周更复核，2026-12-14
+
+北京时间12-14周一上午独立复核12-07至12-13完整创建周：99个 @doudouOUC PR，98 merged / 0 open / 1 closed；main `87934284a4e4`。本节替代较早日期的重叠现状，保留原始PR范围和历史正文。
+
+[#19396](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19396.md)、[#20202](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-20202.md)、[#20233](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-20233.md)、[#20274](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-20274.md)、[#20283](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-20283.md)、[#20303](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-20303.md)、[#20306](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-20306.md)。
+
+审批能力读回保留已有auto，只保证当前状态可表示，不承诺降级后还能切回auto。轨迹bootstrap固定事件水位后接续选中Session事件，断流/过期cursor保守重同步；不从缺失计量拼造执行证据。boot-bounded lease仍未实现，原stall/存储租约/代次围栏未被设计文档替换。干净空闲挂起的SEALED/READY、released会话可在原审批入口变更策略，但须journal/activation及wake或seal证明匹配，且无活动Turn、待决Action、后台/parked持有、未结operation、保留Runtime、排队消息或清理债务；不唤醒Harness，不把head改成ACTIVE，原授权、revision CAS及通知保留。
+
+本次只复核完整PR inventories/diff、固定heads及最新main并执行文档/源码静态审计；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、Helm/Kubernetes、浏览器、provider或性能验收。
+
+
 ## ACP控制扩展、空闲降载与boot租约提案，2026-12-14
 
 北京时间12-13新增15个本人PR，均merged；W50累计99个，98 merged / 0 open / 1 closed；main `b096fb3f1544`。本节替代旧日期中重叠的现状；历史正文/创建周保留，open不作为main承诺。

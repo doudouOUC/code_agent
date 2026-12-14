@@ -1,5 +1,16 @@
 # Managed Agent：有效配置、初始化、Skills、MCP 与 Hooks
 
+## W50独立周更复核，2026-12-14
+
+北京时间12-14周一上午独立复核12-07至12-13完整创建周：99个 @doudouOUC PR，98 merged / 0 open / 1 closed；main `87934284a4e4`。本节替代较早日期的重叠现状，保留原始PR范围和历史正文。
+
+[#19391](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19391.md)、[#19396](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19396.md)、[#19543](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-19543.md)、[#20223](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-20223.md)、[#20274](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-20274.md)、[#20283](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-20283.md)、[#20303](../../weekly-report/2026-12-07_2026-12-13/implementations/pr-20303.md)。
+
+创建、变更与读回的审批模式不能混为一张列表：pinned AgentDefinition创建仅编译模式；public Shell的创建yolo依赖approval-selection；external Shell仅default/auto-edit。变更校验selectableApprovalModes；不支持变更时只读回当前模式，已有auto在支持降级后仍可展示，但不能因此重新切入auto。拒绝带unsupported_approval_mode及availableApprovalModes。原tenant/actor、revision CAS和Workspace门槛不变。干净空闲挂起的SEALED/READY、released会话可在原审批入口变更策略，但须journal/activation及wake或seal证明匹配，且无活动Turn、待决Action、后台/parked持有、未结operation、保留Runtime、排队消息或清理债务；不唤醒Harness，不把head改成ACTIVE，原授权、revision CAS及通知保留。
+
+本次只复核完整PR inventories/diff、固定heads及最新main并执行文档/源码静态审计；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、Helm/Kubernetes、浏览器、provider或性能验收。
+
+
 ## ACP控制扩展、空闲降载与boot租约提案，2026-12-14
 
 北京时间12-13新增15个本人PR，均merged；W50累计99个，98 merged / 0 open / 1 closed；main `b096fb3f1544`。本节替代旧日期中重叠的现状；历史正文/创建周保留，open不作为main承诺。

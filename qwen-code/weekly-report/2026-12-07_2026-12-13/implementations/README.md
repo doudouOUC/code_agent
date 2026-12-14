@@ -1,5 +1,7 @@
 # 2026-12-07 ~ 2026-12-13 PR 实现文档
 
+> W50周更：独立复核北京时间12-07至12-13完整创建集合，99个本人PR，98 merged / 0 open / 1 closed；状态与规模未变。实现页对照main `87934284a4e4`，保留各PR原始范围与后续演进。
+
 | PR | 状态 | 标题 | 实现文档 |
 |---|---|---|---|
 | [#19313](https://github.com/QwenLM/qwen-code/pull/19313) | merged | fix(managed-agent): keep default Hosted delivery in id order and count undriven recovered Turns | [pr-19313.md](pr-19313.md) |
