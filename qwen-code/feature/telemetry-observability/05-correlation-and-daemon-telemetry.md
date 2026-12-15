@@ -1,5 +1,16 @@
 # trace↔日志关联与 daemon 端遥测（深入）
 
+## 恢复镜像、流式收尾与Boot验收边界，2026-12-16
+
+北京时间12-15新增14个本人PR均merged，W51累计37 merged / 0 open / 0 closed；对照main `cab776b00ca8`。本节替代旧日期重叠现状，保留原PR范围；四个原候选已合，历史候选措辞只记录旧快照。
+
+[#20544](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20544.md)。
+
+TraceIdResponseFilter、错误模型及WebShell关联已合，异步MDC保存/恢复requestId、traceId与spanId。最终cwd/dispatch结果分类避免错误关联为成功；客户端拿到traceId不等于获准查询底层日志。
+
+本次只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## Boot租约落地、MQ重试与ACP客户端，2026-12-15
 
 北京时间12-14创建的23个本人PR：19 merged / 4 open / 0 closed，归属W51；对照main `c7a599c700de`。本节替代旧日期中重叠的现状，保留原PR范围与历史设计；open仅为当前diff。

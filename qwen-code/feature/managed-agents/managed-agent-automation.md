@@ -1,5 +1,16 @@
 # Managed 自动任务、Channels 与子任务交付
 
+## 恢复镜像、流式收尾与Boot验收边界，2026-12-16
+
+北京时间12-15新增14个本人PR均merged，W51累计37 merged / 0 open / 0 closed；对照main `cab776b00ca8`。本节替代旧日期重叠现状，保留原PR范围；四个原候选已合，历史候选措辞只记录旧快照。
+
+[#20569](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20569.md)、[#20578](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20578.md)、[#20582](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20582.md)、[#20647](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20647.md)、[#20668](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20668.md)、[#20681](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20681.md)、[#20724](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20724.md)。
+
+fresh poll防旧等待者占claim，boot门禁覆盖故障恢复，设计只记录第一阶段且第二阶段未开始。恢复镜像不保存全部进程状态；final output同事务快路排除Hooks和待处理tool results，保留guidance顺序。自动任务只对两种未交付placement错误返回可同key重试503，不证明mutation已成功。
+
+本次只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## Boot租约落地、MQ重试与ACP客户端，2026-12-15
 
 北京时间12-14创建的23个本人PR：19 merged / 4 open / 0 closed，归属W51；对照main `c7a599c700de`。本节替代旧日期中重叠的现状，保留原PR范围与历史设计；open仅为当前diff。

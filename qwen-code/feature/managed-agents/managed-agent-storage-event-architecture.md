@@ -1,5 +1,16 @@
 # Managed Agent 存储、事件与会话恢复设计
 
+## 恢复镜像、流式收尾与Boot验收边界，2026-12-16
+
+北京时间12-15新增14个本人PR均merged，W51累计37 merged / 0 open / 0 closed；对照main `cab776b00ca8`。本节替代旧日期重叠现状，保留原PR范围；四个原候选已合，历史候选措辞只记录旧快照。
+
+[#20567](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20567.md)、[#20578](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20578.md)、[#20582](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20582.md)、[#20647](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20647.md)、[#20668](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20668.md)、[#20669](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20669.md)、[#20681](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20681.md)、[#20690](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20690.md)、[#20703](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20703.md)、[#20724](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20724.md)。
+
+原恢复镜像增量新增ma_recovery_image使当前V1为61表，保存逐出后的scan和tail anchors而不删除journal。镜像校验失败/缺失可同head完整回放；认证或传输失败不可静默回退。当前ManagedSchema已按FROZEN_V1_SHA256冻结V1，未来需有序V2+脚本；目录尚仅V1。此现行规则覆盖旧日期“V1可原位更新/无升级链”的现状描述，不把冻结引擎误归于文档PR。final output快路将assistant与marker同事务，旧Hook/tool路径保留。
+
+本次只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## Boot租约落地、MQ重试与ACP客户端，2026-12-15
 
 北京时间12-14创建的23个本人PR：19 merged / 4 open / 0 closed，归属W51；对照main `c7a599c700de`。本节替代旧日期中重叠的现状，保留原PR范围与历史设计；open仅为当前diff。

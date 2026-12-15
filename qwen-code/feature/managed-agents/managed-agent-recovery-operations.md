@@ -1,5 +1,16 @@
 # Managed Runtime：持久回执、平台与运行验收
 
+## 恢复镜像、流式收尾与Boot验收边界，2026-12-16
+
+北京时间12-15新增14个本人PR均merged，W51累计37 merged / 0 open / 0 closed；对照main `cab776b00ca8`。本节替代旧日期重叠现状，保留原PR范围；四个原候选已合，历史候选措辞只记录旧快照。
+
+[#20544](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20544.md)、[#20567](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20567.md)、[#20569](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20569.md)、[#20578](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20578.md)、[#20582](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20582.md)、[#20647](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20647.md)、[#20668](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20668.md)、[#20669](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20669.md)、[#20681](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20681.md)、[#20690](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20690.md)、[#20703](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20703.md)、[#20724](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20724.md)。
+
+恢复镜像publish走完整重放，shadow双路比较仍采用完整结果，read才读镜像加tail；未设QWEN_HOSTED_RECOVERY_IMAGE为关闭。seal至少64个tail事务best-effort发布，坏镜像不丢原journal，tracker不连续停止发布。boot故障定义的70秒/15秒界限、设计记录的一次三Session结果与本轮静态核对严格分开；删feature模拟不等于旧二进制验收。V1现冻结，未来V2+；schema引擎不是文档修改的产物。
+
+本次只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## Boot租约落地、MQ重试与ACP客户端，2026-12-15
 
 北京时间12-14创建的23个本人PR：19 merged / 4 open / 0 closed，归属W51；对照main `c7a599c700de`。本节替代旧日期中重叠的现状，保留原PR范围与历史设计；open仅为当前diff。

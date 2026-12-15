@@ -21,9 +21,23 @@
 | [#20514](https://github.com/QwenLM/qwen-code/pull/20514) | merged | fix(serve): evict superseded placement residents after boot-lease outage | [pr-20514.md](pr-20514.md) |
 | [#20535](https://github.com/QwenLM/qwen-code/pull/20535) | merged | ci: reduce redundant PR jobs and Managed Agent test setup | [pr-20535.md](pr-20535.md) |
 | [#20536](https://github.com/QwenLM/qwen-code/pull/20536) | merged | feat(web-shell): enable Managed ACP auto-WS, local-files Client-MCP wiring, and #20393 follow-ups | [pr-20536.md](pr-20536.md) |
-| [#20544](https://github.com/QwenLM/qwen-code/pull/20544) | open | fix(managed-agent): harden end-to-end OpenTelemetry tracing and correlation | [pr-20544.md](pr-20544.md) |
-| [#20554](https://github.com/QwenLM/qwen-code/pull/20554) | open | feat(managed-agent): add phase timings to Worker and Harness traces | [pr-20554.md](pr-20554.md) |
-| [#20567](https://github.com/QwenLM/qwen-code/pull/20567) | open | perf(core): compute restored Hosted commit digests with less CPU | [pr-20567.md](pr-20567.md) |
-| [#20569](https://github.com/QwenLM/qwen-code/pull/20569) | open | fix(managed-agent): answer an undelivered automation operation as retryable | [pr-20569.md](pr-20569.md) |
+| [#20544](https://github.com/QwenLM/qwen-code/pull/20544) | merged | fix(managed-agent): harden end-to-end OpenTelemetry tracing and correlation | [pr-20544.md](pr-20544.md) |
+| [#20554](https://github.com/QwenLM/qwen-code/pull/20554) | merged | feat(managed-agent): add phase timings to Worker and Harness traces | [pr-20554.md](pr-20554.md) |
+| [#20567](https://github.com/QwenLM/qwen-code/pull/20567) | merged | perf(core): compute restored Hosted commit digests with less CPU | [pr-20567.md](pr-20567.md) |
+| [#20569](https://github.com/QwenLM/qwen-code/pull/20569) | merged | fix(managed-agent): answer an undelivered automation operation as retryable | [pr-20569.md](pr-20569.md) |
+| [#20578](https://github.com/QwenLM/qwen-code/pull/20578) | merged | fix(managed-agent): reserve Harness claims only on fresh polls | [pr-20578.md](pr-20578.md) |
+| [#20580](https://github.com/QwenLM/qwen-code/pull/20580) | merged | perf(core): arm the stream timeout timers once per stream instead of once per chunk | [pr-20580.md](pr-20580.md) |
+| [#20582](https://github.com/QwenLM/qwen-code/pull/20582) | merged | test(managed-agent): pin the boot-lease grant and renewal window deferred from #20471 | [pr-20582.md](pr-20582.md) |
+| [#20632](https://github.com/QwenLM/qwen-code/pull/20632) | merged | ci: shorten Web Shell smoke tests and shrink build downloads | [pr-20632.md](pr-20632.md) |
+| [#20643](https://github.com/QwenLM/qwen-code/pull/20643) | merged | fix(review): Read GitHub PR author association via REST | [pr-20643.md](pr-20643.md) |
+| [#20647](https://github.com/QwenLM/qwen-code/pull/20647) | merged | test(managed-agent): run the boot-lease fault cases in the Hosted fault gates | [pr-20647.md](pr-20647.md) |
+| [#20649](https://github.com/QwenLM/qwen-code/pull/20649) | merged | test(cli): reduce core module loading in 21 test files | [pr-20649.md](pr-20649.md) |
+| [#20668](https://github.com/QwenLM/qwen-code/pull/20668) | merged | feat(core,managed-agent): restore Hosted Sessions from a recovery image and journal tail | [pr-20668.md](pr-20668.md) |
+| [#20669](https://github.com/QwenLM/qwen-code/pull/20669) | merged | docs(managed-agent): refresh module agent instructions and reference docs | [pr-20669.md](pr-20669.md) |
+| [#20681](https://github.com/QwenLM/qwen-code/pull/20681) | merged | docs(managed-agent): record boot-lease phase 1 acceptance | [pr-20681.md](pr-20681.md) |
+| [#20688](https://github.com/QwenLM/qwen-code/pull/20688) | merged | docs(web-shell): correct the Managed tool details designs after #20386 | [pr-20688.md](pr-20688.md) |
+| [#20690](https://github.com/QwenLM/qwen-code/pull/20690) | merged | fix(managed-agent): stream Hosted text when Stop hooks are registered | [pr-20690.md](pr-20690.md) |
+| [#20703](https://github.com/QwenLM/qwen-code/pull/20703) | merged | feat(managed-agent): stream Hosted Thought deltas over ephemeral event ingest | [pr-20703.md](pr-20703.md) |
+| [#20724](https://github.com/QwenLM/qwen-code/pull/20724) | merged | perf(managed-agent): commit final Hosted output with its assistant message | [pr-20724.md](pr-20724.md) |
 
-_按个人 PR 口径更新于 2026-12-15_
+_按个人 PR 口径更新于 2026-12-16_

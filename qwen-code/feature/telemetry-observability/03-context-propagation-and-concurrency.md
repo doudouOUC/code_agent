@@ -1,5 +1,16 @@
 # 上下文传播与并发隔离（深入）
 
+## 恢复镜像、流式收尾与Boot验收边界，2026-12-16
+
+北京时间12-15新增14个本人PR均merged，W51累计37 merged / 0 open / 0 closed；对照main `cab776b00ca8`。本节替代旧日期重叠现状，保留原PR范围；四个原候选已合，历史候选措辞只记录旧快照。
+
+[#20544](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20544.md)、[#20554](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20554.md)。
+
+最终异步包装恢复原MDC和context，Worker adapter准备/发送处于span scope，null future/Error也关span，避免悬挂或串parent。TraceId回显有效活动trace；Trace不是身份。协议显式配置无效拒绝，OTEL环境协议仅作可解析回退。
+
+本次只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## Boot租约落地、MQ重试与ACP客户端，2026-12-15
 
 北京时间12-14创建的23个本人PR：19 merged / 4 open / 0 closed，归属W51；对照main `c7a599c700de`。本节替代旧日期中重叠的现状，保留原PR范围与历史设计；open仅为当前diff。
