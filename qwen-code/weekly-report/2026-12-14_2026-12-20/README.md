@@ -1,14 +1,14 @@
-# qwen-code PRs · 2026-12-14 ~ 2026-12-20 (W51 日更至 12-15)
+# qwen-code PRs · 2026-12-14 ~ 2026-12-20 (W51 日更至 12-16)
 
-> 仅收录 @doudouOUC 在北京时间W51当前累计窗口创建的个人PR，UTC半开窗口 `[2026-12-13T16:00:00Z, 2026-12-15T16:00:00Z)`；本日日更窗口 `[2026-12-14T16:00:00Z, 2026-12-15T16:00:00Z)` 新增14个，均merged。按createdAt降序分页400候选越过下界后独立过滤作者/创建时间，累计37个；不因更新、关闭或合入时间补收、不移动旧周。对照main `cab776b00ca8`，37个merge commit均为main祖先；原四个open均已合，状态、规模来自同一快照。
+> 仅收录 @doudouOUC 在北京时间W51当前累计窗口创建的个人PR，UTC半开窗口 `[2026-12-13T16:00:00Z, 2026-12-16T16:00:00Z)`；本日日更窗口 `[2026-12-15T16:00:00Z, 2026-12-16T16:00:00Z)` 新增10个，7 merged / 3 open。按createdAt降序分页500候选越过下界后独立过滤作者/创建时间，累计47个；不因更新、关闭或合入时间补收、不移动旧周。对照main `609b4b916fda`，43个merge commit为main祖先，#20856仅合dev/managed-agent、非main祖先；其余3个open按当前head记录，状态、规模来自同一快照。
 
-**主题**: 恢复镜像、Boot租约验证、流式收尾与Trace最终范围
+**主题**: seal发布预算、cursor-only推送与事务锁优化
 
-**PR 统计**: 37 PRs - 37 merged / 0 open / 0 closed
-**当前已合并 PR 代码量**: +29,832 / -4,243，594 个文件变更
-**全量代码量**: +29,832 / -4,243，594 个文件变更
-**类型分布**: feat ×10, fix ×10, perf ×7, test ×4, chore ×1, ci ×2, docs ×3
-**范围 (scope)**: web-shell ×4, managed-agent ×19, core ×7, serve,core ×1, serve ×1, unscoped ×2, review ×1, cli ×1, core,managed-agent ×1
+**PR 统计**: 47 PRs - 44 merged / 3 open / 0 closed
+**当前已合并 PR 代码量**: +32,357 / -4,393，629 个文件变更
+**全量代码量**: +34,155 / -4,545，655 个文件变更
+**类型分布**: feat ×10, fix ×11, perf ×14, test ×5, chore ×1, ci ×2, docs ×4
+**范围 (scope)**: web-shell ×4, managed-agent ×25, core ×7, serve,core ×1, serve ×1, unscoped ×2, review ×1, cli ×4, core,managed-agent ×2
 
 ---
 
@@ -53,6 +53,16 @@
 | [#20690](https://github.com/QwenLM/qwen-code/pull/20690) | merged | @doudouOUC | fix(managed-agent): stream Hosted text when Stop hooks are registered | +525/-17 | 5 | 2026-12-15 07:35:59 | 2026-12-15 08:23:01 |
 | [#20703](https://github.com/QwenLM/qwen-code/pull/20703) | merged | @doudouOUC | feat(managed-agent): stream Hosted Thought deltas over ephemeral event ingest | +650/-34 | 10 | 2026-12-15 07:55:14 | 2026-12-15 09:11:37 |
 | [#20724](https://github.com/QwenLM/qwen-code/pull/20724) | merged | @doudouOUC | perf(managed-agent): commit final Hosted output with its assistant message | +441/-111 | 6 | 2026-12-15 09:02:22 | 2026-12-15 13:50:30 |
+| [#20842](https://github.com/QwenLM/qwen-code/pull/20842) | merged | @doudouOUC | fix(core,managed-agent): bound how long a Hosted seal waits for recovery-image publication | +131/-5 | 6 | 2026-12-16 03:30:34 | 2026-12-16 04:08:41 |
+| [#20844](https://github.com/QwenLM/qwen-code/pull/20844) | merged | @doudouOUC | test(managed-agent): ignore local context-window probes in Hosted model fixtures | +11/-1 | 2 | 2026-12-16 03:39:26 | 2026-12-16 04:19:22 |
+| [#20854](https://github.com/QwenLM/qwen-code/pull/20854) | merged | @doudouOUC | docs(managed-agent): design deferring cursor-only event ingest pushes | +402/-0 | 2 | 2026-12-16 06:03:01 | 2026-12-16 08:28:27 |
+| [#20856](https://github.com/QwenLM/qwen-code/pull/20856) | merged | @doudouOUC | perf(cli): answer an async Hook command once its process owner starts | +253/-11 | 3 | 2026-12-16 06:05:37 | 2026-12-16 06:14:44 |
+| [#20863](https://github.com/QwenLM/qwen-code/pull/20863) | merged | @doudouOUC | perf(managed-agent): trim pool round trips on the Hosted dispatch path | +19/-3 | 4 | 2026-12-16 06:48:01 | 2026-12-16 07:11:10 |
+| [#20874](https://github.com/QwenLM/qwen-code/pull/20874) | open | @doudouOUC | perf(cli): proceed on cgroup membership at once and time Hook stages | +249/-27 | 5 | 2026-12-16 07:16:42 | - |
+| [#20889](https://github.com/QwenLM/qwen-code/pull/20889) | merged | @doudouOUC | perf(cli): defer cursor-only Hosted event ingest pushes | +1003/-29 | 5 | 2026-12-16 08:35:30 | 2026-12-16 11:44:39 |
+| [#20927](https://github.com/QwenLM/qwen-code/pull/20927) | merged | @doudouOUC | perf(managed-agent): reduce redundant and read-only FOR UPDATE locks | +706/-101 | 13 | 2026-12-16 11:29:56 | 2026-12-16 12:26:12 |
+| [#20934](https://github.com/QwenLM/qwen-code/pull/20934) | open | @doudouOUC | perf(managed-agent): shorten cross-instance poll ticks and add JDBC tracing spans | +838/-34 | 13 | 2026-12-16 11:56:21 | - |
+| [#20953](https://github.com/QwenLM/qwen-code/pull/20953) | open | @doudouOUC | perf(managed-agent): avoid unnecessary transactions and locks in side-query and client-files stores | +711/-91 | 8 | 2026-12-16 15:14:24 | - |
 
 ---
 
@@ -97,26 +107,36 @@
 | [#20690](https://github.com/QwenLM/qwen-code/pull/20690) | 仅注册Stop Hook就完全缓冲文本，导致无需抑制的回复也等到模型结束才显示。 | 已合入：仅存在enabled、trusted且Session/agent scope匹配的MessageDisplay Hook才缓冲。 | 更新Feature总览、Managed总览、客户端与投影、恢复与验证、存储与事件架构、敏感字段边界；完整实现见 [implementations/pr-20690.md](implementations/pr-20690.md)。 |
 | [#20703](https://github.com/QwenLM/qwen-code/pull/20703) | Hosted模型已产生Thought事件，但临时增量仅送可见文本，推理展示要等后续结果。 | 已合入：缓冲条目新增text/thought kind，共用delta序号、因果anchor及有界队列，分别映射agent_message_chunk和agent_thought_chunk。 | 更新Feature总览、Managed总览、存储与事件架构、恢复与验证、客户端与投影、敏感字段边界、可观测性总览；完整实现见 [implementations/pr-20703.md](implementations/pr-20703.md)。 |
 | [#20724](https://github.com/QwenLM/qwen-code/pull/20724) | 普通最终回复的usage/output marker与assistant消息分开提交，会额外写journal并留下仅marker已提交的恢复窗口。 | 已合入：executeHostedTurn提供completeFinalOutput，先await deltas.takeMessageId刷新并复用已流消息UUID，再让completeAttempt把最终assistant和output marker放同一次authority事务。 | 更新Feature总览、Managed总览、存储与事件架构、恢复与验证、自动任务与交付、客户端与投影；完整实现见 [implementations/pr-20724.md](implementations/pr-20724.md)。 |
+| [#20842](https://github.com/QwenLM/qwen-code/pull/20842) | seal等待best-effort恢复镜像时可能耗尽通用Store请求超时，拖延原writer关闭。 | 已合入：RecoveryImageTracker发布时传入2秒加ceil(imageBytes/2048)毫秒的预算，8MiB约6.096秒；HTTP withRetry再与原requestTimeout取最小值，并让该次调用的竞争/可重试请求共用deadline。 | 更新Feature总览、Managed总览、存储与事件架构、恢复与验证、配置与扩展、自动任务与交付；完整实现见 [implementations/pr-20842.md](implementations/pr-20842.md)。 |
+| [#20844](https://github.com/QwenLM/qwen-code/pull/20844) | 本地模型上下文窗口GET探针被当作chat completion计时或回复，污染fixture统计和断言。 | 已合入：hosted-latency-driver仅对POST /model/v1/chat/completions计模型请求；其余/model/请求返回404和空JSON，不计时。 | 更新Feature总览、Managed总览、恢复与验证、自动任务与交付；完整实现见 [implementations/pr-20844.md](implementations/pr-20844.md)。 |
+| [#20854](https://github.com/QwenLM/qwen-code/pull/20854) | 只推进journal cursor、没有公开更新的批次仍触发HTTP和数据库工作，增加连接池压力。 | 已合入：此PR只新增中英两份设计，提议按managed_journal_event无data.update且无_meta分类；未到心跳、未满批且无结束标记时延后，公开事件仍原节奏，满64及flush/park排空。 | 更新Feature总览、Managed总览、存储与事件架构、恢复与验证、自动任务与交付；完整实现见 [implementations/pr-20854.md](implementations/pr-20854.md)。 |
+| [#20856](https://github.com/QwenLM/qwen-code/pull/20856) | 异步扩展命令已经由process owner启动，控制请求仍可能等到250ms窗口才返回running，阻塞调用者继续。 | 仅dev分支合入：本PR只合入dev/managed-agent，merge commit非main祖先；executeManagedExtensionCommandHook在owners.start完成后调用onStarted；ManagedHookRuntime只给async命令传入提前answer回调，完成也answer，保留250ms上限及快速命令同RTT结算。 | 更新Feature总览、Managed总览、配置与扩展、恢复与验证、自动任务与交付、客户端与投影；完整实现见 [implementations/pr-20856.md](implementations/pr-20856.md)。 |
+| [#20863](https://github.com/QwenLM/qwen-code/pull/20863) | submit已读取Session并检查Shell审批，却又重复授权读取；等待SQL请求结果的单次读还创建独立事务。 | 已合入：doSubmit在requireReadyForNewWork后使用checkedAttachment，复用已完成的Session/Shell检查，其他attachment入口仍自行检查。 | 更新Feature总览、Managed总览、存储与事件架构、恢复与验证、自动任务与交付；完整实现见 [implementations/pr-20863.md](implementations/pr-20863.md)。 |
+| [#20874](https://github.com/QwenLM/qwen-code/pull/20874) | 轮询等待cgroup membership每次最多多等50ms，Hook启动与应答各阶段缺少可归因时间。 | 当前open diff：目标dev/managed-agent，新增waitForManagedExtensionMembership监听fd3的joined/unavailable，2秒沉默超时；exit延到setImmediate再核对同一轮到达的证明。 | 更新Feature总览、Managed总览、配置与扩展、恢复与验证、自动任务与交付、可观测性总览、日志关联、指标与计时；完整当前观察见 [implementations/pr-20874.md](implementations/pr-20874.md)。 |
+| [#20889](https://github.com/QwenLM/qwen-code/pull/20889) | 无公开内容的journal批次频繁push；简单延后却会每250ms重复读取正文并重建信封。 | 已合入：仅type=managed_journal_event、无data.update及_meta的信封视作cursor-only，其余含未知类型均公开。 | 更新Feature总览、Managed总览、存储与事件架构、恢复与验证、自动任务与交付、客户端与投影；完整实现见 [implementations/pr-20889.md](implementations/pr-20889.md)。 |
+| [#20927](https://github.com/QwenLM/qwen-code/pull/20927) | 已锁Session仍重复读policy；只为确认状态而取FOR UPDATE扩大锁冲突。 | 已合入：AgentStoreRows返回LockedSessionPolicy（Session、Plan、有效approval及revision），MCP/扩展和子agent准入复用原root锁的字段。 | 更新Feature总览、Managed总览、存储与事件架构、恢复与验证、配置与扩展；完整实现见 [implementations/pr-20927.md](implementations/pr-20927.md)。 |
+| [#20934](https://github.com/QwenLM/qwen-code/pull/20934) | 异实例答案只能等poll tick被发现，现有trace又难拆连接等待、语句和commit。 | 当前open diff：目标dev/managed-agent；当前分支基线的HolderWaits为50ms、HarnessWorkPoll为250ms，候选均改10ms。 | 更新Feature总览、Managed总览、存储与事件架构、恢复与验证、配置与扩展、可观测性总览、Span树、上下文传播、敏感字段边界、指标与计时；完整当前观察见 [implementations/pr-20934.md](implementations/pr-20934.md)。 |
+| [#20953](https://github.com/QwenLM/qwen-code/pull/20953) | 侧查询context读和client-files轮询反复开启事务；空过期扫描和跨Session写入又占过长事务。 | 当前open diff：令context先SUPPORTS授权读，head revision/digest与投影一致则无锁fast prefix；投影缺失/落后走TransactionTemplate、重授权、SHARE head并更新原投影；head缺失则返回history unavailable。 | 更新Feature总览、Managed总览、存储与事件架构、恢复与验证、客户端与投影；完整当前观察见 [implementations/pr-20953.md](implementations/pr-20953.md)。 |
 
 ## PR 对应 feature 覆盖
 
 | feature 文档 | 本周新增/复核 PR | 文档动作 |
 |---|---|---|
-| [Feature总览](../../feature/README.md) | #20386(merged), #20387(merged), #20388(merged), #20390(merged), #20392(merged), #20393(merged), #20423(merged), #20467(merged), #20471(merged), #20477(merged), #20479(merged), #20485(merged), #20486(merged), #20490(merged), #20491(merged), #20492(merged), #20514(merged), #20535(merged), #20536(merged), #20544(merged), #20554(merged), #20567(merged), #20569(merged), #20578(merged), #20580(merged), #20582(merged), #20632(merged), #20643(merged), #20647(merged), #20649(merged), #20668(merged), #20669(merged), #20681(merged), #20688(merged), #20690(merged), #20703(merged), #20724(merged) | 最小增量更新，保留原范围和历史。 |
-| [Managed总览](../../feature/managed-agents/README.md) | #20386(merged), #20387(merged), #20388(merged), #20392(merged), #20393(merged), #20423(merged), #20467(merged), #20471(merged), #20479(merged), #20485(merged), #20486(merged), #20490(merged), #20491(merged), #20514(merged), #20535(merged), #20536(merged), #20544(merged), #20554(merged), #20567(merged), #20569(merged), #20578(merged), #20582(merged), #20647(merged), #20668(merged), #20669(merged), #20681(merged), #20688(merged), #20690(merged), #20703(merged), #20724(merged) | 最小增量更新，保留原范围和历史。 |
-| [存储与事件架构](../../feature/managed-agents/managed-agent-storage-event-architecture.md) | #20387(merged), #20388(merged), #20392(merged), #20423(merged), #20471(merged), #20479(merged), #20485(merged), #20490(merged), #20491(merged), #20514(merged), #20567(merged), #20578(merged), #20582(merged), #20647(merged), #20668(merged), #20669(merged), #20681(merged), #20690(merged), #20703(merged), #20724(merged) | 最小增量更新，保留原范围和历史。 |
-| [恢复与验证](../../feature/managed-agents/managed-agent-recovery-operations.md) | #20387(merged), #20388(merged), #20392(merged), #20423(merged), #20471(merged), #20479(merged), #20485(merged), #20490(merged), #20491(merged), #20514(merged), #20535(merged), #20544(merged), #20567(merged), #20569(merged), #20578(merged), #20582(merged), #20647(merged), #20668(merged), #20669(merged), #20681(merged), #20690(merged), #20703(merged), #20724(merged) | 最小增量更新，保留原范围和历史。 |
-| [配置与扩展](../../feature/managed-agents/managed-agent-config-extensions.md) | #20387(merged), #20388(merged), #20393(merged), #20467(merged), #20471(merged), #20479(merged), #20490(merged), #20536(merged), #20578(merged), #20668(merged), #20669(merged) | 最小增量更新，保留原范围和历史。 |
-| [自动任务与交付](../../feature/managed-agents/managed-agent-automation.md) | #20392(merged), #20471(merged), #20479(merged), #20514(merged), #20569(merged), #20578(merged), #20582(merged), #20647(merged), #20668(merged), #20681(merged), #20724(merged) | 最小增量更新，保留原范围和历史。 |
-| [客户端与投影](../../feature/managed-agents/managed-agent-client-surfaces.md) | #20386(merged), #20393(merged), #20467(merged), #20486(merged), #20536(merged), #20544(merged), #20688(merged), #20690(merged), #20703(merged), #20724(merged) | 最小增量更新，保留原范围和历史。 |
-| [SDK](../../feature/sdk.md) | #20393(merged), #20536(merged), #20669(merged) | 最小增量更新，保留原范围和历史。 |
-| [LiteTopic可行性](../../feature/managed-agents/managed-agent-rocketmq-litetopic-feasibility.md) | #20387(merged), #20388(merged), #20490(merged) | 沿用本周已有专题入口，本日不改历史正文。 |
-| [LiteTopic阶段计划](../../feature/managed-agents/managed-agent-rocketmq-litetopic-implementation-plan.md) | #20387(merged), #20388(merged), #20490(merged) | 沿用本周已有专题入口，本日不改历史正文。 |
-| [可观测性总览](../../feature/telemetry-observability/README.md) | #20544(merged), #20554(merged), #20580(merged), #20703(merged) | 最小增量更新，保留原范围和历史。 |
-| [Span树](../../feature/telemetry-observability/02-span-tree-and-creation.md) | #20544(merged), #20554(merged) | 最小增量更新，保留原范围和历史。 |
-| [上下文传播](../../feature/telemetry-observability/03-context-propagation-and-concurrency.md) | #20544(merged), #20554(merged) | 最小增量更新，保留原范围和历史。 |
-| [敏感字段边界](../../feature/telemetry-observability/04-sensitive-attributes-and-pii.md) | #20544(merged), #20690(merged), #20703(merged) | 最小增量更新，保留原范围和历史。 |
-| [日志关联](../../feature/telemetry-observability/05-correlation-and-daemon-telemetry.md) | #20544(merged) | 最小增量更新，保留原范围和历史。 |
-| [指标与计时](../../feature/telemetry-observability/06-genai-ttft-retry-and-metrics.md) | #20544(merged), #20554(merged), #20580(merged) | 最小增量更新，保留原范围和历史。 |
+| [Feature总览](../../feature/README.md) | #20386(merged), #20387(merged), #20388(merged), #20390(merged), #20392(merged), #20393(merged), #20423(merged), #20467(merged), #20471(merged), #20477(merged), #20479(merged), #20485(merged), #20486(merged), #20490(merged), #20491(merged), #20492(merged), #20514(merged), #20535(merged), #20536(merged), #20544(merged), #20554(merged), #20567(merged), #20569(merged), #20578(merged), #20580(merged), #20582(merged), #20632(merged), #20643(merged), #20647(merged), #20649(merged), #20668(merged), #20669(merged), #20681(merged), #20688(merged), #20690(merged), #20703(merged), #20724(merged), #20842(merged), #20844(merged), #20854(merged), #20856(merged), #20863(merged), #20874(open), #20889(merged), #20927(merged), #20934(open), #20953(open) | 最小增量区分main、开发分支与候选，保留历史。 |
+| [Managed总览](../../feature/managed-agents/README.md) | #20386(merged), #20387(merged), #20388(merged), #20392(merged), #20393(merged), #20423(merged), #20467(merged), #20471(merged), #20479(merged), #20485(merged), #20486(merged), #20490(merged), #20491(merged), #20514(merged), #20535(merged), #20536(merged), #20544(merged), #20554(merged), #20567(merged), #20569(merged), #20578(merged), #20582(merged), #20647(merged), #20668(merged), #20669(merged), #20681(merged), #20688(merged), #20690(merged), #20703(merged), #20724(merged), #20842(merged), #20844(merged), #20854(merged), #20856(merged), #20863(merged), #20874(open), #20889(merged), #20927(merged), #20934(open), #20953(open) | 最小增量区分main、开发分支与候选，保留历史。 |
+| [存储与事件架构](../../feature/managed-agents/managed-agent-storage-event-architecture.md) | #20387(merged), #20388(merged), #20392(merged), #20423(merged), #20471(merged), #20479(merged), #20485(merged), #20490(merged), #20491(merged), #20514(merged), #20567(merged), #20578(merged), #20582(merged), #20647(merged), #20668(merged), #20669(merged), #20681(merged), #20690(merged), #20703(merged), #20724(merged), #20842(merged), #20854(merged), #20863(merged), #20889(merged), #20927(merged), #20934(open), #20953(open) | 最小增量区分main、开发分支与候选，保留历史。 |
+| [恢复与验证](../../feature/managed-agents/managed-agent-recovery-operations.md) | #20387(merged), #20388(merged), #20392(merged), #20423(merged), #20471(merged), #20479(merged), #20485(merged), #20490(merged), #20491(merged), #20514(merged), #20535(merged), #20544(merged), #20567(merged), #20569(merged), #20578(merged), #20582(merged), #20647(merged), #20668(merged), #20669(merged), #20681(merged), #20690(merged), #20703(merged), #20724(merged), #20842(merged), #20844(merged), #20854(merged), #20856(merged), #20863(merged), #20874(open), #20889(merged), #20927(merged), #20934(open), #20953(open) | 最小增量区分main、开发分支与候选，保留历史。 |
+| [配置与扩展](../../feature/managed-agents/managed-agent-config-extensions.md) | #20387(merged), #20388(merged), #20393(merged), #20467(merged), #20471(merged), #20479(merged), #20490(merged), #20536(merged), #20578(merged), #20668(merged), #20669(merged), #20842(merged), #20856(merged), #20874(open), #20927(merged), #20934(open) | 最小增量区分main、开发分支与候选，保留历史。 |
+| [自动任务与交付](../../feature/managed-agents/managed-agent-automation.md) | #20392(merged), #20471(merged), #20479(merged), #20514(merged), #20569(merged), #20578(merged), #20582(merged), #20647(merged), #20668(merged), #20681(merged), #20724(merged), #20842(merged), #20844(merged), #20854(merged), #20856(merged), #20863(merged), #20874(open), #20889(merged) | 最小增量区分main、开发分支与候选，保留历史。 |
+| [客户端与投影](../../feature/managed-agents/managed-agent-client-surfaces.md) | #20386(merged), #20393(merged), #20467(merged), #20486(merged), #20536(merged), #20544(merged), #20688(merged), #20690(merged), #20703(merged), #20724(merged), #20856(merged), #20889(merged), #20953(open) | 最小增量区分main、开发分支与候选，保留历史。 |
+| [SDK](../../feature/sdk.md) | #20393(merged), #20536(merged), #20669(merged) | 沿用已有专题入口，本日不改历史正文。 |
+| [LiteTopic可行性](../../feature/managed-agents/managed-agent-rocketmq-litetopic-feasibility.md) | #20387(merged), #20388(merged), #20490(merged) | 沿用已有专题入口，本日不改历史正文。 |
+| [LiteTopic阶段计划](../../feature/managed-agents/managed-agent-rocketmq-litetopic-implementation-plan.md) | #20387(merged), #20388(merged), #20490(merged) | 沿用已有专题入口，本日不改历史正文。 |
+| [可观测性总览](../../feature/telemetry-observability/README.md) | #20544(merged), #20554(merged), #20580(merged), #20703(merged), #20874(open), #20934(open) | 最小增量区分main、开发分支与候选，保留历史。 |
+| [Span树](../../feature/telemetry-observability/02-span-tree-and-creation.md) | #20544(merged), #20554(merged), #20934(open) | 最小增量区分main、开发分支与候选，保留历史。 |
+| [上下文传播](../../feature/telemetry-observability/03-context-propagation-and-concurrency.md) | #20544(merged), #20554(merged), #20934(open) | 最小增量区分main、开发分支与候选，保留历史。 |
+| [敏感字段边界](../../feature/telemetry-observability/04-sensitive-attributes-and-pii.md) | #20544(merged), #20690(merged), #20703(merged), #20934(open) | 最小增量区分main、开发分支与候选，保留历史。 |
+| [日志关联](../../feature/telemetry-observability/05-correlation-and-daemon-telemetry.md) | #20544(merged), #20874(open) | 最小增量区分main、开发分支与候选，保留历史。 |
+| [指标与计时](../../feature/telemetry-observability/06-genai-ttft-retry-and-metrics.md) | #20544(merged), #20554(merged), #20580(merged), #20874(open), #20934(open) | 最小增量区分main、开发分支与候选，保留历史。 |
 
-_按个人 PR 口径更新于 2026-12-16_
+_按个人 PR 口径更新于 2026-12-17_

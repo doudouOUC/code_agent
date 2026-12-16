@@ -1,5 +1,16 @@
 # GenAI 语义双发 / TTFT / 重试可见性 / 指标与资源属性（深入）
 
+## seal预算、游标推送与锁优化候选，2026-12-17
+
+北京时间12-16新增10个本人PR，7 merged / 3 open；W51累计44 merged / 3 open / 0 closed，对照main `609b4b916fda`。merged中43个在main，1个仅dev分支；具体归属见实现页。本节替代重叠旧现状，保留原范围和历史正文。
+
+[#20544](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20544.md)、[#20554](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20554.md)、[#20874](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20874.md)、[#20934](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20934.md)。
+
+20874候选stage计时用performance.now；20934当前候选将dev的work-poll 250ms及HolderWaits 50ms降至10ms，但demand/包准备每25 tick保持250ms。main两处仍50ms，不能混用分支基线。既有500ms liveness和5秒safety不变。候选增加pending SQL频率，未实测负载或尾延迟；设计记录的A/B目标不是本轮结果。
+
+本轮只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## 恢复镜像、流式收尾与Boot验收边界，2026-12-16
 
 北京时间12-15新增14个本人PR均merged，W51累计37 merged / 0 open / 0 closed；对照main `cab776b00ca8`。本节替代旧日期重叠现状，保留原PR范围；四个原候选已合，历史候选措辞只记录旧快照。

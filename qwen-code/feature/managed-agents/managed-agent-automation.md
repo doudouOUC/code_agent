@@ -1,5 +1,16 @@
 # Managed 自动任务、Channels 与子任务交付
 
+## seal预算、游标推送与锁优化候选，2026-12-17
+
+北京时间12-16新增10个本人PR，7 merged / 3 open；W51累计44 merged / 3 open / 0 closed，对照main `609b4b916fda`。merged中43个在main，1个仅dev分支；具体归属见实现页。本节替代重叠旧现状，保留原范围和历史正文。
+
+[#20668](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20668.md)、[#20842](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20842.md)、[#20844](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20844.md)、[#20854](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20854.md)、[#20856](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20856.md)、[#20863](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20863.md)、[#20874](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20874.md)、[#20889](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20889.md)。
+
+cursor-only延后不拖公开事件、结算或park/flush，满批成功且cursor有进展才0延时续批。dev分支async命令running不等于结果成功；owner失败和sync路径仍原处理，不能作为main交付。模型fixture只测chat endpoint、忽略context GET，不是生产模型变更或负载验收。
+
+本轮只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## 恢复镜像、流式收尾与Boot验收边界，2026-12-16
 
 北京时间12-15新增14个本人PR均merged，W51累计37 merged / 0 open / 0 closed；对照main `cab776b00ca8`。本节替代旧日期重叠现状，保留原PR范围；四个原候选已合，历史候选措辞只记录旧快照。

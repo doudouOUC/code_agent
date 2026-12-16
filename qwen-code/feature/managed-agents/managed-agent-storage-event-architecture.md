@@ -1,5 +1,16 @@
 # Managed Agent 存储、事件与会话恢复设计
 
+## seal预算、游标推送与锁优化候选，2026-12-17
+
+北京时间12-16新增10个本人PR，7 merged / 3 open；W51累计44 merged / 3 open / 0 closed，对照main `609b4b916fda`。merged中43个在main，1个仅dev分支；具体归属见实现页。本节替代重叠旧现状，保留原范围和历史正文。
+
+[#20668](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20668.md)、[#20703](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20703.md)、[#20842](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20842.md)、[#20854](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20854.md)、[#20863](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20863.md)、[#20889](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20889.md)、[#20927](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20927.md)、[#20934](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20934.md)、[#20953](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20953.md)。
+
+20889仅延后无公开更新信封，缓存按序号保留、ack prune，buffer/abandon/能力变更及cursor_mismatch失效，满64不等心跳。20927复用LockedSessionPolicy、只读SHARE和唯一键后的冲突核对，真正写入仍锁/CAS。20953候选才引入context投影快路与逐项过期事务，20934候选才加JDBC spans；main未交付。当前仍冻结V1的61表，无本日新迁移。
+
+本轮只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## 恢复镜像、流式收尾与Boot验收边界，2026-12-16
 
 北京时间12-15新增14个本人PR均merged，W51累计37 merged / 0 open / 0 closed；对照main `cab776b00ca8`。本节替代旧日期重叠现状，保留原PR范围；四个原候选已合，历史候选措辞只记录旧快照。

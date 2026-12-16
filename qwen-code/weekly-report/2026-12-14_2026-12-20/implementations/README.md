@@ -39,5 +39,15 @@
 | [#20690](https://github.com/QwenLM/qwen-code/pull/20690) | merged | fix(managed-agent): stream Hosted text when Stop hooks are registered | [pr-20690.md](pr-20690.md) |
 | [#20703](https://github.com/QwenLM/qwen-code/pull/20703) | merged | feat(managed-agent): stream Hosted Thought deltas over ephemeral event ingest | [pr-20703.md](pr-20703.md) |
 | [#20724](https://github.com/QwenLM/qwen-code/pull/20724) | merged | perf(managed-agent): commit final Hosted output with its assistant message | [pr-20724.md](pr-20724.md) |
+| [#20842](https://github.com/QwenLM/qwen-code/pull/20842) | merged | fix(core,managed-agent): bound how long a Hosted seal waits for recovery-image publication | [pr-20842.md](pr-20842.md) |
+| [#20844](https://github.com/QwenLM/qwen-code/pull/20844) | merged | test(managed-agent): ignore local context-window probes in Hosted model fixtures | [pr-20844.md](pr-20844.md) |
+| [#20854](https://github.com/QwenLM/qwen-code/pull/20854) | merged | docs(managed-agent): design deferring cursor-only event ingest pushes | [pr-20854.md](pr-20854.md) |
+| [#20856](https://github.com/QwenLM/qwen-code/pull/20856) | merged | perf(cli): answer an async Hook command once its process owner starts | [pr-20856.md](pr-20856.md) |
+| [#20863](https://github.com/QwenLM/qwen-code/pull/20863) | merged | perf(managed-agent): trim pool round trips on the Hosted dispatch path | [pr-20863.md](pr-20863.md) |
+| [#20874](https://github.com/QwenLM/qwen-code/pull/20874) | open | perf(cli): proceed on cgroup membership at once and time Hook stages | [pr-20874.md](pr-20874.md) |
+| [#20889](https://github.com/QwenLM/qwen-code/pull/20889) | merged | perf(cli): defer cursor-only Hosted event ingest pushes | [pr-20889.md](pr-20889.md) |
+| [#20927](https://github.com/QwenLM/qwen-code/pull/20927) | merged | perf(managed-agent): reduce redundant and read-only FOR UPDATE locks | [pr-20927.md](pr-20927.md) |
+| [#20934](https://github.com/QwenLM/qwen-code/pull/20934) | open | perf(managed-agent): shorten cross-instance poll ticks and add JDBC tracing spans | [pr-20934.md](pr-20934.md) |
+| [#20953](https://github.com/QwenLM/qwen-code/pull/20953) | open | perf(managed-agent): avoid unnecessary transactions and locks in side-query and client-files stores | [pr-20953.md](pr-20953.md) |
 
-_按个人 PR 口径更新于 2026-12-16_
+_按个人 PR 口径更新于 2026-12-17_

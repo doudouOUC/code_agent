@@ -1,5 +1,16 @@
 # 上下文传播与并发隔离（深入）
 
+## seal预算、游标推送与锁优化候选，2026-12-17
+
+北京时间12-16新增10个本人PR，7 merged / 3 open；W51累计44 merged / 3 open / 0 closed，对照main `609b4b916fda`。merged中43个在main，1个仅dev分支；具体归属见实现页。本节替代重叠旧现状，保留原范围和历史正文。
+
+[#20544](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20544.md)、[#20554](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20554.md)、[#20934](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20934.md)。
+
+JDBC候选用原ManagedTracer active context，在Statement属性中存span并于完成/错误移除；BeanPostProcessor仅装Managed pool、受telemetry开关控制，未追踪batch不构造batch SQL。不是全DataSource自动代理，也不改变auth上下文。
+
+本轮只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## 恢复镜像、流式收尾与Boot验收边界，2026-12-16
 
 北京时间12-15新增14个本人PR均merged，W51累计37 merged / 0 open / 0 closed；对照main `cab776b00ca8`。本节替代旧日期重叠现状，保留原PR范围；四个原候选已合，历史候选措辞只记录旧快照。
