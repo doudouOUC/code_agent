@@ -48,6 +48,14 @@
 | [#20889](https://github.com/QwenLM/qwen-code/pull/20889) | merged | perf(cli): defer cursor-only Hosted event ingest pushes | [pr-20889.md](pr-20889.md) |
 | [#20927](https://github.com/QwenLM/qwen-code/pull/20927) | merged | perf(managed-agent): reduce redundant and read-only FOR UPDATE locks | [pr-20927.md](pr-20927.md) |
 | [#20934](https://github.com/QwenLM/qwen-code/pull/20934) | open | perf(managed-agent): shorten cross-instance poll ticks and add JDBC tracing spans | [pr-20934.md](pr-20934.md) |
-| [#20953](https://github.com/QwenLM/qwen-code/pull/20953) | open | perf(managed-agent): avoid unnecessary transactions and locks in side-query and client-files stores | [pr-20953.md](pr-20953.md) |
+| [#20953](https://github.com/QwenLM/qwen-code/pull/20953) | merged | perf(managed-agent): avoid unnecessary transactions and locks in side-query and client-files stores | [pr-20953.md](pr-20953.md) |
+| [#20960](https://github.com/QwenLM/qwen-code/pull/20960) | merged | perf(managed-agent): skip Harness recovery probes on ACP Session reads (#20931) | [pr-20960.md](pr-20960.md) |
+| [#20967](https://github.com/QwenLM/qwen-code/pull/20967) | merged | perf(managed-agent): drop transactions and repeated reads that only add statements | [pr-20967.md](pr-20967.md) |
+| [#21030](https://github.com/QwenLM/qwen-code/pull/21030) | merged | fix(managed-agent): stop re-inserting existing rows when acquiring a writer | [pr-21030.md](pr-21030.md) |
+| [#21064](https://github.com/QwenLM/qwen-code/pull/21064) | merged | fix(managed-agent): run tool publication receipt commits at READ COMMITTED | [pr-21064.md](pr-21064.md) |
+| [#21069](https://github.com/QwenLM/qwen-code/pull/21069) | merged | fix(managed-agent): let concurrent tool publication admission attempts replay | [pr-21069.md](pr-21069.md) |
+| [#21079](https://github.com/QwenLM/qwen-code/pull/21079) | merged | fix(managed-agent): Migrate output capture timestamps | [pr-21079.md](pr-21079.md) |
+| [#21081](https://github.com/QwenLM/qwen-code/pull/21081) | merged | perf(managed-agent): ingest Harness event batches without the Session row lock | [pr-21081.md](pr-21081.md) |
+| [#21148](https://github.com/QwenLM/qwen-code/pull/21148) | open | test(core): make the MCP OAuth lock contention peer-token test deterministic | [pr-21148.md](pr-21148.md) |
 
-_按个人 PR 口径更新于 2026-12-17_
+_按个人 PR 口径更新于 2026-12-18_

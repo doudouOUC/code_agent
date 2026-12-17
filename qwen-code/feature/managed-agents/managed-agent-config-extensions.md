@@ -1,5 +1,16 @@
 # Managed Agent：有效配置、初始化、Skills、MCP 与 Hooks
 
+## 元数据快读、事件锁域与分支迁移，2026-12-18
+
+北京时间12-17新增8个本人PR，7 merged / 1 open；W51累计52 merged / 3 open / 0 closed，对照main `a644f4695a81`。merged中50个在main，2个仅dev分支；具体归属见实现页。本节替代重叠旧现状，保留原范围和历史正文。
+
+[#20934](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20934.md)、[#21079](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-21079.md)、[#21148](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-21148.md)。
+
+V4是dev分支迁移，当前main只含冻结V1；不要依候选/分支文档修改主干库。OAuth当前open diff只用持锁后await保存peer token与显式旧credentials消除测试计时竞态，没有生产认证行为改变。20934仍open，新增attempt executor接线不改变其JDBC开关和active-context前提。
+
+本轮只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## seal预算、游标推送与锁优化候选，2026-12-17
 
 北京时间12-16新增10个本人PR，7 merged / 3 open；W51累计44 merged / 3 open / 0 closed，对照main `609b4b916fda`。merged中43个在main，1个仅dev分支；具体归属见实现页。本节替代重叠旧现状，保留原范围和历史正文。

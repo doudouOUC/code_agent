@@ -1,5 +1,16 @@
 # GenAI 语义双发 / TTFT / 重试可见性 / 指标与资源属性（深入）
 
+## 元数据快读、事件锁域与分支迁移，2026-12-18
+
+北京时间12-17新增8个本人PR，7 merged / 1 open；W51累计52 merged / 3 open / 0 closed，对照main `a644f4695a81`。merged中50个在main，2个仅dev分支；具体归属见实现页。本节替代重叠旧现状，保留原范围和历史正文。
+
+[#20934](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20934.md)。
+
+20934候选10ms pending tick，demand/包准备每25 tick仍250ms；500ms liveness和5秒safety未改。新blocked-store测试定义检查首次attempt阻塞时tick仍推进，不是实测P99或任意数据库阻塞下的保障。main并未交付这项节拍/JDBC候选。
+
+本轮只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## seal预算、游标推送与锁优化候选，2026-12-17
 
 北京时间12-16新增10个本人PR，7 merged / 3 open；W51累计44 merged / 3 open / 0 closed，对照main `609b4b916fda`。merged中43个在main，1个仅dev分支；具体归属见实现页。本节替代重叠旧现状，保留原范围和历史正文。
