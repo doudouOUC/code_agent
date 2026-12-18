@@ -1,5 +1,16 @@
 # trace↔日志关联与 daemon 端遥测（深入）
 
+## guard锁序、分组Hooks与JDBC最终范围，2026-12-19
+
+北京时间12-18新增7个本人PR，6 merged / 1 open；W51累计61 merged / 1 open / 0 closed，对照main `a13497a89386`。61个merge commit均在main ancestry内，原dev两项也已进入main；具体归属见实现页。本节替代重叠旧现状，保留原范围和历史正文。
+
+[#20544](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20544.md)、[#20874](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20874.md)。
+
+20874最终合main，fd3 membership监听在await saveOwner之前安装，防快launcher证明丢失；2秒静默拒绝、同loop exit后复查和原owner清理保留。Session debug以performance.now记阶段offset，按发生顺序输出；started只为async提前回答，running不等于完成。
+
+本轮只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## seal预算、游标推送与锁优化候选，2026-12-17
 
 北京时间12-16新增10个本人PR，7 merged / 3 open；W51累计44 merged / 3 open / 0 closed，对照main `609b4b916fda`。merged中43个在main，1个仅dev分支；具体归属见实现页。本节替代重叠旧现状，保留原范围和历史正文。

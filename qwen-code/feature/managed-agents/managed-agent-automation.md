@@ -1,5 +1,16 @@
 # Managed 自动任务、Channels 与子任务交付
 
+## guard锁序、分组Hooks与JDBC最终范围，2026-12-19
+
+北京时间12-18新增7个本人PR，6 merged / 1 open；W51累计61 merged / 1 open / 0 closed，对照main `a13497a89386`。61个merge commit均在main ancestry内，原dev两项也已进入main；具体归属见实现页。本节替代重叠旧现状，保留原范围和历史正文。
+
+[#20392](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20392.md)、[#20668](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20668.md)、[#20856](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20856.md)、[#20874](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20874.md)、[#21245](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-21245.md)、[#21287](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-21287.md)。
+
+sequential:true只串行声明组，不同组/parallel/async可同时执行；输入只组内链，结果仍声明序聚合。Hosted取消阻止组内后续派发，恢复只读取已结算child，原once和owner协议不变。21245省去已被后台联合检查覆盖的安全重复读，不能以此跳过过期/死亡holder围栏。
+
+本轮只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## 元数据快读、事件锁域与分支迁移，2026-12-18
 
 北京时间12-17新增8个本人PR，7 merged / 1 open；W51累计52 merged / 3 open / 0 closed，对照main `a644f4695a81`。merged中50个在main，2个仅dev分支；具体归属见实现页。本节替代重叠旧现状，保留原范围和历史正文。

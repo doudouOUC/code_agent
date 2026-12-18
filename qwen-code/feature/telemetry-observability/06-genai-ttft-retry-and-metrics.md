@@ -1,5 +1,16 @@
 # GenAI 语义双发 / TTFT / 重试可见性 / 指标与资源属性（深入）
 
+## guard锁序、分组Hooks与JDBC最终范围，2026-12-19
+
+北京时间12-18新增7个本人PR，6 merged / 1 open；W51累计61 merged / 1 open / 0 closed，对照main `a13497a89386`。61个merge commit均在main ancestry内，原dev两项也已进入main；具体归属见实现页。本节替代重叠旧现状，保留原范围和历史正文。
+
+[#20544](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20544.md)、[#20554](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20554.md)、[#20874](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20874.md)、[#20934](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20934.md)。
+
+main的HolderWaits/HarnessWorkPoll为10ms，demand/无Session准备每25 tick；pending交付失败按250ms退避。tick及检查的SQL仍可能阻塞，不能据10ms配置承诺端到端延迟。无本轮SQL数量、P99或collector测量，设计中的既有记录不当作本轮结果。
+
+本轮只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## 元数据快读、事件锁域与分支迁移，2026-12-18
 
 北京时间12-17新增8个本人PR，7 merged / 1 open；W51累计52 merged / 3 open / 0 closed，对照main `a644f4695a81`。merged中50个在main，2个仅dev分支；具体归属见实现页。本节替代重叠旧现状，保留原范围和历史正文。

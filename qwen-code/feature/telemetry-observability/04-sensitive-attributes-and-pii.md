@@ -1,5 +1,16 @@
 # 敏感属性 opt-in 与 PII（深入）
 
+## guard锁序、分组Hooks与JDBC最终范围，2026-12-19
+
+北京时间12-18新增7个本人PR，6 merged / 1 open；W51累计61 merged / 1 open / 0 closed，对照main `a13497a89386`。61个merge commit均在main ancestry内，原dev两项也已进入main；具体归属见实现页。本节替代重叠旧现状，保留原范围和历史正文。
+
+[#20544](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20544.md)、[#20934](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20934.md)。
+
+JDBC最终仅记录db.operation.name/db.collection.name/db.system.name，不带SQL正文或参数；AST取表名不等于所有字段无敏感性。异常仍recordSafeError，旧日志/输入风险独立。Hook debug阶段含operation/hook身份，仍需原日志访问控制。
+
+本轮只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## seal预算、游标推送与锁优化候选，2026-12-17
 
 北京时间12-16新增10个本人PR，7 merged / 3 open；W51累计44 merged / 3 open / 0 closed，对照main `609b4b916fda`。merged中43个在main，1个仅dev分支；具体归属见实现页。本节替代重叠旧现状，保留原范围和历史正文。

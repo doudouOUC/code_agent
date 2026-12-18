@@ -44,10 +44,10 @@
 | [#20854](https://github.com/QwenLM/qwen-code/pull/20854) | merged | docs(managed-agent): design deferring cursor-only event ingest pushes | [pr-20854.md](pr-20854.md) |
 | [#20856](https://github.com/QwenLM/qwen-code/pull/20856) | merged | perf(cli): answer an async Hook command once its process owner starts | [pr-20856.md](pr-20856.md) |
 | [#20863](https://github.com/QwenLM/qwen-code/pull/20863) | merged | perf(managed-agent): trim pool round trips on the Hosted dispatch path | [pr-20863.md](pr-20863.md) |
-| [#20874](https://github.com/QwenLM/qwen-code/pull/20874) | open | perf(cli): proceed on cgroup membership at once and time Hook stages | [pr-20874.md](pr-20874.md) |
+| [#20874](https://github.com/QwenLM/qwen-code/pull/20874) | merged | perf(cli): proceed on cgroup membership at once and time Hook stages | [pr-20874.md](pr-20874.md) |
 | [#20889](https://github.com/QwenLM/qwen-code/pull/20889) | merged | perf(cli): defer cursor-only Hosted event ingest pushes | [pr-20889.md](pr-20889.md) |
 | [#20927](https://github.com/QwenLM/qwen-code/pull/20927) | merged | perf(managed-agent): reduce redundant and read-only FOR UPDATE locks | [pr-20927.md](pr-20927.md) |
-| [#20934](https://github.com/QwenLM/qwen-code/pull/20934) | open | perf(managed-agent): shorten cross-instance poll ticks and add JDBC tracing spans | [pr-20934.md](pr-20934.md) |
+| [#20934](https://github.com/QwenLM/qwen-code/pull/20934) | merged | perf(managed-agent): shorten cross-instance poll ticks and add JDBC tracing spans | [pr-20934.md](pr-20934.md) |
 | [#20953](https://github.com/QwenLM/qwen-code/pull/20953) | merged | perf(managed-agent): avoid unnecessary transactions and locks in side-query and client-files stores | [pr-20953.md](pr-20953.md) |
 | [#20960](https://github.com/QwenLM/qwen-code/pull/20960) | merged | perf(managed-agent): skip Harness recovery probes on ACP Session reads (#20931) | [pr-20960.md](pr-20960.md) |
 | [#20967](https://github.com/QwenLM/qwen-code/pull/20967) | merged | perf(managed-agent): drop transactions and repeated reads that only add statements | [pr-20967.md](pr-20967.md) |
@@ -56,6 +56,13 @@
 | [#21069](https://github.com/QwenLM/qwen-code/pull/21069) | merged | fix(managed-agent): let concurrent tool publication admission attempts replay | [pr-21069.md](pr-21069.md) |
 | [#21079](https://github.com/QwenLM/qwen-code/pull/21079) | merged | fix(managed-agent): Migrate output capture timestamps | [pr-21079.md](pr-21079.md) |
 | [#21081](https://github.com/QwenLM/qwen-code/pull/21081) | merged | perf(managed-agent): ingest Harness event batches without the Session row lock | [pr-21081.md](pr-21081.md) |
-| [#21148](https://github.com/QwenLM/qwen-code/pull/21148) | open | test(core): make the MCP OAuth lock contention peer-token test deterministic | [pr-21148.md](pr-21148.md) |
+| [#21148](https://github.com/QwenLM/qwen-code/pull/21148) | merged | test(core): make the MCP OAuth lock contention peer-token test deterministic | [pr-21148.md](pr-21148.md) |
+| [#21160](https://github.com/QwenLM/qwen-code/pull/21160) | merged | refactor(managed-agent): lock tenant guards and Session roots before creating them | [pr-21160.md](pr-21160.md) |
+| [#21182](https://github.com/QwenLM/qwen-code/pull/21182) | merged | refactor(managed-agent): move ma_session and ma_tenant_guard to id primary keys | [pr-21182.md](pr-21182.md) |
+| [#21245](https://github.com/QwenLM/qwen-code/pull/21245) | merged | perf(managed-agent): skip holder-wait reads the background check already made | [pr-21245.md](pr-21245.md) |
+| [#21259](https://github.com/QwenLM/qwen-code/pull/21259) | merged | fix(managed-agent): order ma_tenant_guard unique business key by guard_domain DESC | [pr-21259.md](pr-21259.md) |
+| [#21270](https://github.com/QwenLM/qwen-code/pull/21270) | merged | refactor(managed-agent): use ascending guard_domain values to drop DESC index | [pr-21270.md](pr-21270.md) |
+| [#21287](https://github.com/QwenLM/qwen-code/pull/21287) | merged | perf(hooks): scope sequential: true to its declaring group | [pr-21287.md](pr-21287.md) |
+| [#21306](https://github.com/QwenLM/qwen-code/pull/21306) | open | fix(managed-agent): Allow missing CHECK constraints during startup validation | [pr-21306.md](pr-21306.md) |
 
-_按个人 PR 口径更新于 2026-12-18_
+_按个人 PR 口径更新于 2026-12-19_

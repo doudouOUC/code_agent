@@ -1,5 +1,16 @@
 # telemetry 可观测性技术方案
 
+## guard锁序、分组Hooks与JDBC最终范围，2026-12-19
+
+北京时间12-18新增7个本人PR，6 merged / 1 open；W51累计61 merged / 1 open / 0 closed，对照main `a13497a89386`。61个merge commit均在main ancestry内，原dev两项也已进入main；具体归属见实现页。本节替代重叠旧现状，保留原范围和历史正文。
+
+[#20544](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20544.md)、[#20554](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20554.md)、[#20874](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20874.md)、[#20934](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20934.md)。
+
+20934最终已合，Managed Druid在telemetry启用且已有active context时记录connection acquire/statement/commit/rollback CLIENT spans。最终版本用Druid AST提取operation及首个实际表，CTE/subquery按树解析；解析失败或混合operation不发SQL正文。20874阶段计时是Session debug日志，不是新增独立Hook OTel span。
+
+本轮只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## 元数据快读、事件锁域与分支迁移，2026-12-18
 
 北京时间12-17新增8个本人PR，7 merged / 1 open；W51累计52 merged / 3 open / 0 closed，对照main `a644f4695a81`。merged中50个在main，2个仅dev分支；具体归属见实现页。本节替代重叠旧现状，保留原范围和历史正文。

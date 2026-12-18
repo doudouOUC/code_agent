@@ -1,5 +1,16 @@
 # Hooks / submitted prompt provenance 与命令进程生命周期
 
+## guard锁序、分组Hooks与JDBC最终范围，2026-12-19
+
+北京时间12-18新增7个本人PR，6 merged / 1 open；W51累计61 merged / 1 open / 0 closed，对照main `a13497a89386`。61个merge commit均在main ancestry内，原dev两项也已进入main；具体归属见实现页。本节替代重叠旧现状，保留原范围和历史正文。
+
+[#21287](../weekly-report/2026-12-14_2026-12-20/implementations/pr-21287.md)。
+
+sequential:true已从事件全局开关改为声明组内顺序；Core Registry/Planner保每Hook组身份，同组输入链，独立组并发，输出按原声明序聚合，portable在native后见最终输入。Hosted新plan记group scope；旧无scope plan恢复继续旧事件级语义，无label的旧descriptor在新plan归legacy组。原once、取消及进程owner证明继续适用，无本轮真实Hook进程/跨版本或性能验收。
+
+本轮只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 > 适用范围：`UserPromptSubmit` hook 的 submitted prompt provenance，以及 command hook 的进程树回收。
 > 关键 PR：[#7762](https://github.com/QwenLM/qwen-code/pull/7762)、[#7877](https://github.com/QwenLM/qwen-code/pull/7877)、[#10100](https://github.com/QwenLM/qwen-code/pull/10100)（merged）、[#10288](https://github.com/QwenLM/qwen-code/pull/10288)（merged）、[#10512](https://github.com/QwenLM/qwen-code/pull/10512)（closed）、[#11455](https://github.com/QwenLM/qwen-code/pull/11455)（merged）。
 > 说明：本文只按 @doudouOUC 个人 PR 记录已合入能力；字段是 optional additive surface，旧 hook consumer 不应假定它总存在。

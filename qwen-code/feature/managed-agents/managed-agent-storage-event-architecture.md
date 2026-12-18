@@ -1,5 +1,16 @@
 # Managed Agent 存储、事件与会话恢复设计
 
+## guard锁序、分组Hooks与JDBC最终范围，2026-12-19
+
+北京时间12-18新增7个本人PR，6 merged / 1 open；W51累计61 merged / 1 open / 0 closed，对照main `a13497a89386`。61个merge commit均在main ancestry内，原dev两项也已进入main；具体归属见实现页。本节替代重叠旧现状，保留原范围和历史正文。
+
+[#20392](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20392.md)、[#20668](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20668.md)、[#20669](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20669.md)、[#20934](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20934.md)、[#21030](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-21030.md)、[#21079](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-21079.md)、[#21160](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-21160.md)、[#21182](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-21182.md)、[#21245](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-21245.md)、[#21259](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-21259.md)、[#21270](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-21270.md)、[#21287](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-21287.md)、[#21306](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-21306.md)。
+
+ma_session/ma_tenant_guard改id主键，保tenant业务唯一键；guard_domain最终为placement/publication自然升序，DESC中间方案已撤回。RC连接准入读真实SESSION变量，writer RC而分页RR。V1本身61表，保留V2–V6折叠63表；发布前改V1须同次重pin并重建旧开发库。21306仅候选：缺失CHECK放行，但同名错误/disabled/unreadable仍拒绝；当前main仍严格要求期望CHECK。
+
+本轮只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## 元数据快读、事件锁域与分支迁移，2026-12-18
 
 北京时间12-17新增8个本人PR，7 merged / 1 open；W51累计52 merged / 3 open / 0 closed，对照main `a644f4695a81`。merged中50个在main，2个仅dev分支；具体归属见实现页。本节替代重叠旧现状，保留原范围和历史正文。
