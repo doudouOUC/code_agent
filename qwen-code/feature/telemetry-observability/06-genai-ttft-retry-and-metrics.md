@@ -1,5 +1,16 @@
 # GenAI 语义双发 / TTFT / 重试可见性 / 指标与资源属性（深入）
 
+## 本地配置复用、消息重试与guidance计时，2026-12-20
+
+北京时间12-19新增7个本人PR，5 merged / 2 open；W51累计67 merged / 2 open / 0 closed，对照main `5d9c367ca847`。67个merge commit均在main ancestry内，原dev两项也已进入main；具体归属见实现页。本节替代重叠旧现状，保留原范围和历史正文。
+
+[#20554](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20554.md)、[#21335](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-21335.md)。
+
+guidance的receivedAt是claim开始，Store ms只到响应headers，loopBusy/utilization是同进程所有Session，不可归因成单Session CPU。探针缓存和工具跳过只核代码/测试定义，没有本轮命中率、耗时或吞吐结果。
+
+本轮只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## guard锁序、分组Hooks与JDBC最终范围，2026-12-19
 
 北京时间12-18新增7个本人PR，6 merged / 1 open；W51累计61 merged / 1 open / 0 closed，对照main `a13497a89386`。61个merge commit均在main ancestry内，原dev两项也已进入main；具体归属见实现页。本节替代重叠旧现状，保留原范围和历史正文。

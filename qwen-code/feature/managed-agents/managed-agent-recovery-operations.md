@@ -1,5 +1,16 @@
 # Managed Runtime：持久回执、平台与运行验收
 
+## 本地配置复用、消息重试与guidance计时，2026-12-20
+
+北京时间12-19新增7个本人PR，5 merged / 2 open；W51累计67 merged / 2 open / 0 closed，对照main `5d9c367ca847`。67个merge commit均在main ancestry内，原dev两项也已进入main；具体归属见实现页。本节替代重叠旧现状，保留原范围和历史正文。
+
+[#20392](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20392.md)、[#20668](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20668.md)、[#20669](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20669.md)、[#21079](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-21079.md)、[#21287](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-21287.md)、[#21306](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-21306.md)、[#21313](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-21313.md)、[#21317](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-21317.md)、[#21475](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-21475.md)。
+
+claim响应丢失后按同prompt重取已认领未消费消息，transport及指定5xx保原3次额度和总预算；业务writer_conflict拒绝不重试，tenant_guard_contended保独立shared budget。21313仅让read-view测试显式RR，不把生产RC回退。候选exit2规范旧blocking receipt，不改变分组Hook恢复或重派策略。
+
+本轮只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## guard锁序、分组Hooks与JDBC最终范围，2026-12-19
 
 北京时间12-18新增7个本人PR，6 merged / 1 open；W51累计61 merged / 1 open / 0 closed，对照main `a13497a89386`。61个merge commit均在main ancestry内，原dev两项也已进入main；具体归属见实现页。本节替代重叠旧现状，保留原范围和历史正文。

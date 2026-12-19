@@ -1,5 +1,16 @@
 # auth / provider 技术方案
 
+## 本地配置复用、消息重试与guidance计时，2026-12-20
+
+北京时间12-19新增7个本人PR，5 merged / 2 open；W51累计67 merged / 2 open / 0 closed，对照main `5d9c367ca847`。67个merge commit均在main ancestry内，原dev两项也已进入main；具体归属见实现页。本节替代重叠旧现状，保留原范围和历史正文。
+
+[#21312](../weekly-report/2026-12-14_2026-12-20/implementations/pr-21312.md)。
+
+21312仅在applyLocalServerContextWindowProbe使用进程级60秒/64项Promise缓存，协议、trim URL、modelId和key指纹精确分区。原显式窗口配置与local endpoint策略优先，网络/解析失败和429/5xx不保留；可重用的无metadata答案也可能缓存。直接probe接口仍不缓存；服务器重启后可能短时旧值，无真实provider验收。
+
+本轮只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## 最终恢复、模型接入与设计边界，2026-11-18
 
 main `b3291cb932b9`：[#17513](../weekly-report/2026-11-16_2026-11-22/implementations/pr-17513.md) 已合入：原生 effort 与预算、qwen4 DashScope TTL、image detail；真实 provider 未验收。 `packages/core/src/core/openaiContentGenerator/pipeline.ts` 将 qwen4-max 档位映射 low/high/xhigh（默认 high），thinking 预算 4096/131072/262144；最终禁用形状 cap 131072。`packages/core/src/core/openaiContentGenerator/provider/dashscope.ts` 仅 qwen4 + cacheRetention=1h 发 ttl，`packages/core/src/core/openaiContentGenerator/converter.ts` 仅设置时发 image_url.detail。其他 qwen4 不套新 ladder/预算，未测真实配额、命中或成本。

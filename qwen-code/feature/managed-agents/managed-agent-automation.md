@@ -1,5 +1,16 @@
 # Managed 自动任务、Channels 与子任务交付
 
+## 本地配置复用、消息重试与guidance计时，2026-12-20
+
+北京时间12-19新增7个本人PR，5 merged / 2 open；W51累计67 merged / 2 open / 0 closed，对照main `5d9c367ca847`。67个merge commit均在main ancestry内，原dev两项也已进入main；具体归属见实现页。本节替代重叠旧现状，保留原范围和历史正文。
+
+[#20392](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20392.md)、[#20668](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20668.md)、[#21287](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-21287.md)、[#21312](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-21312.md)、[#21317](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-21317.md)、[#21335](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-21335.md)、[#21342](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-21342.md)、[#21475](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-21475.md)。
+
+claim重试保同prompt/body与未消费语义，非所有POST重放。Hosted不再构造最终不用的本地工具，仍由Turn供应Workspace工具并保invocation guard。UserPromptSubmit exit2空stderr的输出归一只是候选，不把所有Hook失败或async都改成拒绝。
+
+本轮只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## guard锁序、分组Hooks与JDBC最终范围，2026-12-19
 
 北京时间12-18新增7个本人PR，6 merged / 1 open；W51累计61 merged / 1 open / 0 closed，对照main `a13497a89386`。61个merge commit均在main ancestry内，原dev两项也已进入main；具体归属见实现页。本节替代重叠旧现状，保留原范围和历史正文。

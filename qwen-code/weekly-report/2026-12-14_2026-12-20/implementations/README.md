@@ -63,6 +63,13 @@
 | [#21259](https://github.com/QwenLM/qwen-code/pull/21259) | merged | fix(managed-agent): order ma_tenant_guard unique business key by guard_domain DESC | [pr-21259.md](pr-21259.md) |
 | [#21270](https://github.com/QwenLM/qwen-code/pull/21270) | merged | refactor(managed-agent): use ascending guard_domain values to drop DESC index | [pr-21270.md](pr-21270.md) |
 | [#21287](https://github.com/QwenLM/qwen-code/pull/21287) | merged | perf(hooks): scope sequential: true to its declaring group | [pr-21287.md](pr-21287.md) |
-| [#21306](https://github.com/QwenLM/qwen-code/pull/21306) | open | fix(managed-agent): Allow missing CHECK constraints during startup validation | [pr-21306.md](pr-21306.md) |
+| [#21306](https://github.com/QwenLM/qwen-code/pull/21306) | merged | fix(managed-agent): Allow missing CHECK constraints during startup validation | [pr-21306.md](pr-21306.md) |
+| [#21312](https://github.com/QwenLM/qwen-code/pull/21312) | merged | perf(core): reuse local context-window probe answers across Config builds | [pr-21312.md](pr-21312.md) |
+| [#21313](https://github.com/QwenLM/qwen-code/pull/21313) | merged | test(managed-agent): pin REPEATABLE READ for the admission read-view test | [pr-21313.md](pr-21313.md) |
+| [#21317](https://github.com/QwenLM/qwen-code/pull/21317) | merged | fix(managed-agent): retry a dropped user-message claim instead of failing the Turn | [pr-21317.md](pr-21317.md) |
+| [#21335](https://github.com/QwenLM/qwen-code/pull/21335) | merged | feat(serve): time queued input joining a Hosted Turn in debug mode | [pr-21335.md](pr-21335.md) |
+| [#21342](https://github.com/QwenLM/qwen-code/pull/21342) | merged | perf(core,cli): stop building local tools for every Hosted Turn | [pr-21342.md](pr-21342.md) |
+| [#21475](https://github.com/QwenLM/qwen-code/pull/21475) | open | fix(hooks): block UserPromptSubmit when command exits 2 with empty stderr | [pr-21475.md](pr-21475.md) |
+| [#21492](https://github.com/QwenLM/qwen-code/pull/21492) | open | perf(core): format the context date without an Intl formatter | [pr-21492.md](pr-21492.md) |
 
-_按个人 PR 口径更新于 2026-12-19_
+_按个人 PR 口径更新于 2026-12-20_
