@@ -1,5 +1,16 @@
 # Hooks / submitted prompt provenance 与命令进程生命周期
 
+## 压缩历史投影、诊断写入与大消息候选，2026-12-21
+
+北京时间12-20新增10个本人PR，8 merged / 2 open；W51累计77 merged / 2 open / 0 closed，对照main `9d26a8cc75d1`。77个merge commit均在main ancestry内，原dev两项也已进入main；具体归属见实现页。本节替代重叠旧现状，保留原范围和历史正文。
+
+[#21287](../weekly-report/2026-12-14_2026-12-20/implementations/pr-21287.md)、[#21475](../weekly-report/2026-12-14_2026-12-20/implementations/pr-21475.md)。
+
+21475以原head合入main：Core/Hosted同步UserPromptSubmit command的exit2/blocking结果在无output时也补拒绝；明确block/deny保留，async与其它错误不泛化。原组内串行/跨组并发、receipt恢复和owner证明不改变。本轮没有真实Hook命令验收。
+
+本轮只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## 本地配置复用、消息重试与guidance计时，2026-12-20
 
 北京时间12-19新增7个本人PR，5 merged / 2 open；W51累计67 merged / 2 open / 0 closed，对照main `5d9c367ca847`。67个merge commit均在main ancestry内，原dev两项也已进入main；具体归属见实现页。本节替代重叠旧现状，保留原范围和历史正文。

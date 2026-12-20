@@ -69,7 +69,17 @@
 | [#21317](https://github.com/QwenLM/qwen-code/pull/21317) | merged | fix(managed-agent): retry a dropped user-message claim instead of failing the Turn | [pr-21317.md](pr-21317.md) |
 | [#21335](https://github.com/QwenLM/qwen-code/pull/21335) | merged | feat(serve): time queued input joining a Hosted Turn in debug mode | [pr-21335.md](pr-21335.md) |
 | [#21342](https://github.com/QwenLM/qwen-code/pull/21342) | merged | perf(core,cli): stop building local tools for every Hosted Turn | [pr-21342.md](pr-21342.md) |
-| [#21475](https://github.com/QwenLM/qwen-code/pull/21475) | open | fix(hooks): block UserPromptSubmit when command exits 2 with empty stderr | [pr-21475.md](pr-21475.md) |
-| [#21492](https://github.com/QwenLM/qwen-code/pull/21492) | open | perf(core): format the context date without an Intl formatter | [pr-21492.md](pr-21492.md) |
+| [#21475](https://github.com/QwenLM/qwen-code/pull/21475) | merged | fix(hooks): block UserPromptSubmit when command exits 2 with empty stderr | [pr-21475.md](pr-21475.md) |
+| [#21492](https://github.com/QwenLM/qwen-code/pull/21492) | merged | perf(core): format the context date without an Intl formatter | [pr-21492.md](pr-21492.md) |
+| [#21504](https://github.com/QwenLM/qwen-code/pull/21504) | merged | perf(core): stop copying model statistics that are only checked | [pr-21504.md](pr-21504.md) |
+| [#21505](https://github.com/QwenLM/qwen-code/pull/21505) | merged | fix(serve): settle inflated manual hosted compression as noop | [pr-21505.md](pr-21505.md) |
+| [#21507](https://github.com/QwenLM/qwen-code/pull/21507) | merged | perf(core): skip repeated checks when the authority digests a commit | [pr-21507.md](pr-21507.md) |
+| [#21508](https://github.com/QwenLM/qwen-code/pull/21508) | merged | perf(managed-agent): write Turn phase timings with one conditional UPDATE | [pr-21508.md](pr-21508.md) |
+| [#21516](https://github.com/QwenLM/qwen-code/pull/21516) | merged | perf(serve): drop two Store calls when queued input joins a Hosted Turn | [pr-21516.md](pr-21516.md) |
+| [#21530](https://github.com/QwenLM/qwen-code/pull/21530) | merged | docs(design): add cloud managed agent native JSONL session import design | [pr-21530.md](pr-21530.md) |
+| [#21544](https://github.com/QwenLM/qwen-code/pull/21544) | merged | fix(core): keep cached Hosted resources out of the shared Buffer pool | [pr-21544.md](pr-21544.md) |
+| [#21545](https://github.com/QwenLM/qwen-code/pull/21545) | merged | perf(core,serve): skip pre-compaction message reads in managed model history projection | [pr-21545.md](pr-21545.md) |
+| [#21562](https://github.com/QwenLM/qwen-code/pull/21562) | open | perf(managed-agent): reduce session/load latency and repeated reads during active streaming | [pr-21562.md](pr-21562.md) |
+| [#21563](https://github.com/QwenLM/qwen-code/pull/21563) | open | perf(managed-agent): externalize oversized managed messages directly to OSS | [pr-21563.md](pr-21563.md) |
 
-_按个人 PR 口径更新于 2026-12-20_
+_按个人 PR 口径更新于 2026-12-21_

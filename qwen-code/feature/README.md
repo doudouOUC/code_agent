@@ -1,5 +1,16 @@
 # qwen-code feature 技术方案
 
+## 压缩历史投影、诊断写入与大消息候选，2026-12-21
+
+北京时间12-20新增10个本人PR，8 merged / 2 open；W51累计77 merged / 2 open / 0 closed，对照main `9d26a8cc75d1`。77个merge commit均在main ancestry内，原dev两项也已进入main；具体归属见实现页。本节替代重叠旧现状，保留原范围和历史正文。
+
+[#20554](../weekly-report/2026-12-14_2026-12-20/implementations/pr-20554.md)、[#20668](../weekly-report/2026-12-14_2026-12-20/implementations/pr-20668.md)、[#21287](../weekly-report/2026-12-14_2026-12-20/implementations/pr-21287.md)、[#21335](../weekly-report/2026-12-14_2026-12-20/implementations/pr-21335.md)、[#21475](../weekly-report/2026-12-14_2026-12-20/implementations/pr-21475.md)、[#21492](../weekly-report/2026-12-14_2026-12-20/implementations/pr-21492.md)、[#21504](../weekly-report/2026-12-14_2026-12-20/implementations/pr-21504.md)、[#21505](../weekly-report/2026-12-14_2026-12-20/implementations/pr-21505.md)、[#21507](../weekly-report/2026-12-14_2026-12-20/implementations/pr-21507.md)、[#21508](../weekly-report/2026-12-14_2026-12-20/implementations/pr-21508.md)、[#21516](../weekly-report/2026-12-14_2026-12-20/implementations/pr-21516.md)、[#21530](../weekly-report/2026-12-14_2026-12-20/implementations/pr-21530.md)、[#21544](../weekly-report/2026-12-14_2026-12-20/implementations/pr-21544.md)、[#21545](../weekly-report/2026-12-14_2026-12-20/implementations/pr-21545.md)、[#21562](../weekly-report/2026-12-14_2026-12-20/implementations/pr-21562.md)、[#21563](../weekly-report/2026-12-14_2026-12-20/implementations/pr-21563.md)。
+
+当天10个本人PR，8 merged/2 open；W51累计77 merged/2 open。模型历史跳过、手动压缩noop、统计校验/Buffer缓存和阶段计时写入已合；历史接流与OSS消息外置仍候选。JSONL项只有设计，未交付导入路由或1GiB验收。此前Hook exit2及日期优化以原head合入。
+
+本轮只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## 本地配置复用、消息重试与guidance计时，2026-12-20
 
 北京时间12-19新增7个本人PR，5 merged / 2 open；W51累计67 merged / 2 open / 0 closed，对照main `5d9c367ca847`。67个merge commit均在main ancestry内，原dev两项也已进入main；具体归属见实现页。本节替代重叠旧现状，保留原范围和历史正文。

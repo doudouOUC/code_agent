@@ -1,5 +1,16 @@
 # Managed Agent：有效配置、初始化、Skills、MCP 与 Hooks
 
+## 压缩历史投影、诊断写入与大消息候选，2026-12-21
+
+北京时间12-20新增10个本人PR，8 merged / 2 open；W51累计77 merged / 2 open / 0 closed，对照main `9d26a8cc75d1`。77个merge commit均在main ancestry内，原dev两项也已进入main；具体归属见实现页。本节替代重叠旧现状，保留原范围和历史正文。
+
+[#20668](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20668.md)、[#21287](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-21287.md)、[#21475](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-21475.md)、[#21530](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-21530.md)、[#21563](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-21563.md)。
+
+21530只设计云端JSONL异步导入、OSS直传、Harness解析与hot/cold分离，1GiB及V8均未交付。21563候选WriterGrant仅在配置与对象store齐备时广告sessionResourceObjects，64KiB以上至32MiB直接外置，其它保旧分块；不是公开投影全部外置。21475已合，仍限同步command UserPromptSubmit的exit2/旧blocking结果，不泛化所有Hook错误。
+
+本轮只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## 本地配置复用、消息重试与guidance计时，2026-12-20
 
 北京时间12-19新增7个本人PR，5 merged / 2 open；W51累计67 merged / 2 open / 0 closed，对照main `5d9c367ca847`。67个merge commit均在main ancestry内，原dev两项也已进入main；具体归属见实现页。本节替代重叠旧现状，保留原范围和历史正文。

@@ -1,5 +1,16 @@
 # Managed 自动任务、Channels 与子任务交付
 
+## 压缩历史投影、诊断写入与大消息候选，2026-12-21
+
+北京时间12-20新增10个本人PR，8 merged / 2 open；W51累计77 merged / 2 open / 0 closed，对照main `9d26a8cc75d1`。77个merge commit均在main ancestry内，原dev两项也已进入main；具体归属见实现页。本节替代重叠旧现状，保留原范围和历史正文。
+
+[#20668](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20668.md)、[#21287](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-21287.md)、[#21335](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-21335.md)、[#21475](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-21475.md)、[#21505](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-21505.md)、[#21516](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-21516.md)、[#21530](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-21530.md)、[#21545](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-21545.md)。
+
+21516保同prompt、assistant先提交再guidance接续，轮首不重复claim；21505膨胀摘要不安装，只把该手动结果settled/noop。21545保parentUuid事件回退和模型轮次/恢复身份。优化只核实现与测试定义，无实际吞吐/端到端延迟结果。
+
+本轮只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## 本地配置复用、消息重试与guidance计时，2026-12-20
 
 北京时间12-19新增7个本人PR，5 merged / 2 open；W51累计67 merged / 2 open / 0 closed，对照main `5d9c367ca847`。67个merge commit均在main ancestry内，原dev两项也已进入main；具体归属见实现页。本节替代重叠旧现状，保留原范围和历史正文。

@@ -1,5 +1,16 @@
 # Managed Agent 存储、事件与会话恢复设计
 
+## 压缩历史投影、诊断写入与大消息候选，2026-12-21
+
+北京时间12-20新增10个本人PR，8 merged / 2 open；W51累计77 merged / 2 open / 0 closed，对照main `9d26a8cc75d1`。77个merge commit均在main ancestry内，原dev两项也已进入main；具体归属见实现页。本节替代重叠旧现状，保留原范围和历史正文。
+
+[#20668](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-20668.md)、[#21287](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-21287.md)、[#21504](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-21504.md)、[#21507](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-21507.md)、[#21508](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-21508.md)、[#21516](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-21516.md)、[#21530](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-21530.md)、[#21544](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-21544.md)、[#21545](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-21545.md)、[#21562](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-21562.md)、[#21563](../../weekly-report/2026-12-14_2026-12-20/implementations/pr-21563.md)。
+
+21562是独立history-to-stream候选，RR固定cut、tail门禁和有界rewind不改变旧export。21563是私有消息对象路径候选，能力协商、事务外预读与锁内digest/状态复核分开，非公开投影全面外置。21530的导入coordinator/新路由/GC和1GiB门禁只是设计，当前主干并未因这些PR获得完整导入能力。21504只校验入口不复制，parse仍完整校验后返回隔离副本；21507复用已解析记录摘要，保原通用外部校验及hash格式。21544非池化Buffer完整覆盖后缓存，原身份/容量/淘汰不变。21508首写一条条件UPDATE，冲突才读并最多3轮CAS。当前main仍V1–V7、V1本身61表/折叠目标63表，本日无DDL；设计V8非已实施迁移。
+
+本轮只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## 本地配置复用、消息重试与guidance计时，2026-12-20
 
 北京时间12-19新增7个本人PR，5 merged / 2 open；W51累计67 merged / 2 open / 0 closed，对照main `5d9c367ca847`。67个merge commit均在main ancestry内，原dev两项也已进入main；具体归属见实现页。本节替代重叠旧现状，保留原范围和历史正文。
