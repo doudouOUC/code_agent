@@ -1,5 +1,16 @@
 # Managed 普通客户端、交互与事件投影
 
+## Journal合批、writer再准入与可选诊断候选，2026-12-22
+
+北京时间12-21新增12个本人PR，归W52；9 merged / 3 open / 0 closed，对照main `932f68e11bf2`。9个merge commit均在main ancestry内；本节替代较早日期的重叠现状，不改变各PR原始范围和创建周。
+
+[#21694](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21694.md)、[#21702](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21702.md)、[#21739](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21739.md)、[#21748](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21748.md)、[#21800](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21800.md)。
+
+21694只在附件拒绝或审批变化确需时读active Turn，external/不支持附件仍拒绝。21702响应走Turn command专用operation读取。21800候选公开投影支持双存储，页字节上限不变，不构成无限大历史页面或JSONL导入交付。21739候选缺失计时返回null而非0，traceId规则独立。
+
+本轮只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## 压缩历史投影、诊断写入与大消息候选，2026-12-21
 
 北京时间12-20新增10个本人PR，8 merged / 2 open；W51累计77 merged / 2 open / 0 closed，对照main `9d26a8cc75d1`。77个merge commit均在main ancestry内，原dev两项也已进入main；具体归属见实现页。本节替代重叠旧现状，保留原范围和历史正文。

@@ -1,5 +1,16 @@
 # Hooks / submitted prompt provenance 与命令进程生命周期
 
+## Journal合批、writer再准入与可选诊断候选，2026-12-22
+
+北京时间12-21新增12个本人PR，归W52；9 merged / 3 open / 0 closed，对照main `932f68e11bf2`。9个merge commit均在main ancestry内；本节替代较早日期的重叠现状，不改变各PR原始范围和创建周。
+
+[#21724](../weekly-report/2026-12-21_2026-12-27/implementations/pr-21724.md)、[#21748](../weekly-report/2026-12-21_2026-12-27/implementations/pr-21748.md)。
+
+21724已合：async且由extension process owner执行的command，首次和status/replay/cancel答复都等started，不再由250ms窗口提前回答running；非owner路径保原窗口。21748的Hook成功输出可参与指定相邻提交合批，但外部依赖边界仍需flush，不承诺Hook副作用exactly-once。
+
+本轮只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## 压缩历史投影、诊断写入与大消息候选，2026-12-21
 
 北京时间12-20新增10个本人PR，8 merged / 2 open；W51累计77 merged / 2 open / 0 closed，对照main `9d26a8cc75d1`。77个merge commit均在main ancestry内，原dev两项也已进入main；具体归属见实现页。本节替代重叠旧现状，保留原范围和历史正文。

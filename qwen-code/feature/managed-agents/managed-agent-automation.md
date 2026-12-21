@@ -1,5 +1,16 @@
 # Managed 自动任务、Channels 与子任务交付
 
+## Journal合批、writer再准入与可选诊断候选，2026-12-22
+
+北京时间12-21新增12个本人PR，归W52；9 merged / 3 open / 0 closed，对照main `932f68e11bf2`。9个merge commit均在main ancestry内；本节替代较早日期的重叠现状，不改变各PR原始范围和创建周。
+
+[#21702](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21702.md)、[#21724](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21724.md)、[#21731](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21731.md)、[#21748](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21748.md)。
+
+21702非replayed admission复用刚完成worktree检查，21731首次run复用claim检查、recovery重入再查；Session锁序与取消例外保留。21748仅指定message/model/batch-plan可合批，cleanup、activation与lifecycle authority不混入，不把执行副作用改成可盲重试。
+
+本轮只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## 压缩历史投影、诊断写入与大消息候选，2026-12-21
 
 北京时间12-20新增10个本人PR，8 merged / 2 open；W51累计77 merged / 2 open / 0 closed，对照main `9d26a8cc75d1`。77个merge commit均在main ancestry内，原dev两项也已进入main；具体归属见实现页。本节替代重叠旧现状，保留原范围和历史正文。
