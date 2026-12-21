@@ -1,5 +1,7 @@
 # 2026-12-14 ~ 2026-12-20 PR 实现文档
 
+> W51独立周更核验（2026-12-21）：完整北京时间12-14至12-20创建集合79个本人PR，77 merged / 2 open / 0 closed；对照main `a4ec243455c6`。各PR原始范围、固定head、状态与规模保持独立记录。
+
 | PR | 状态 | 标题 | 实现文档 |
 |---|---|---|---|
 | [#20386](https://github.com/QwenLM/qwen-code/pull/20386) | merged | feat(web-shell): load saved details for every Managed tool card | [pr-20386.md](pr-20386.md) |
