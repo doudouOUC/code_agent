@@ -1,5 +1,16 @@
 # Managed 自动任务、Channels 与子任务交付
 
+## 合批恢复、增量schema与Session配置，2026-12-23
+
+北京时间12-22新增17个本人PR；W52累计29个，28 merged / 0 open / 1 closed，对照main `82fca851cb9e`。28个merge commit均在main ancestry内；本节替代较早日期的重叠现状，不改变原PR范围与创建周。
+
+[#21702](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21702.md)、[#21724](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21724.md)、[#21731](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21731.md)、[#21748](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21748.md)、[#21806](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21806.md)、[#21858](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21858.md)、[#21904](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21904.md)、[#21913](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21913.md)、[#21935](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21935.md)、[#21937](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21937.md)。
+
+已有claim/read优化保租约与tenant边界；等待holder/request改tenant分组IN不扩大集合。Turn input合批只限无Hook/workflow，运行副作用前仍flush；后续tool result hold只在紧邻model attempt且无checkpoint/Hook时。history热路取末条且两类写后不用正文不再缓存，durable恢复仍按需读取。
+
+本轮只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## Journal合批、writer再准入与可选诊断候选，2026-12-22
 
 北京时间12-21新增12个本人PR，归W52；9 merged / 3 open / 0 closed，对照main `932f68e11bf2`。9个merge commit均在main ancestry内；本节替代较早日期的重叠现状，不改变各PR原始范围和创建周。

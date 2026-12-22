@@ -1,5 +1,16 @@
 # SDK (Python / TypeScript / Java) 技术方案
 
+## 合批恢复、增量schema与Session配置，2026-12-23
+
+北京时间12-22新增17个本人PR；W52累计29个，28 merged / 0 open / 1 closed，对照main `82fca851cb9e`。28个merge commit均在main ancestry内；本节替代较早日期的重叠现状，不改变原PR范围与创建周。
+
+[#21876](../weekly-report/2026-12-21_2026-12-27/implementations/pr-21876.md)、[#21891](../weekly-report/2026-12-21_2026-12-27/implementations/pr-21891.md)。
+
+SDK的HostedPermissionRules和Core共享64 allow/32 ask/32 deny、总64且8192UTF8 JSON预算。SubmitHarnessTurn模型selection新增可选reasoningEffort，老重载保留；缺Harness能力必须拒绝显式要求，变更不代表SDK已发布。
+
+本轮只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## 恢复镜像、流式收尾与Boot验收边界，2026-12-16
 
 北京时间12-15新增14个本人PR均merged，W51累计37 merged / 0 open / 0 closed；对照main `cab776b00ca8`。本节替代旧日期重叠现状，保留原PR范围；四个原候选已合，历史候选措辞只记录旧快照。

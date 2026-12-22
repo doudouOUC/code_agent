@@ -1,5 +1,16 @@
 # 权限系统技术方案
 
+## 合批恢复、增量schema与Session配置，2026-12-23
+
+北京时间12-22新增17个本人PR；W52累计29个，28 merged / 0 open / 1 closed，对照main `82fca851cb9e`。28个merge commit均在main ancestry内；本节替代较早日期的重叠现状，不改变原PR范围与创建周。
+
+[#21875](../weekly-report/2026-12-21_2026-12-27/implementations/pr-21875.md)、[#21891](../weekly-report/2026-12-21_2026-12-27/implementations/pr-21891.md)。
+
+allow单类提高至64，ask/deny各32、总64及8192bytes不变，原语法/敏感工具/deny与ask优先规则不变。external已发布Agent仅在root、version0及原能力/owner门禁下获得审批选择，external shell不接受非default/auto-edit模式。
+
+本轮只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 > 适用范围：`QwenLM/qwen-code` 的工具调用权限子系统。
 > 代码基线：规则解析器 / 权限管理器位于 `main`；多客户端权限协调器（mediator，PR #4335）早期位于 `daemon_mode_b_main`，已随 #4490 进入 `main`；subagent plan lifecycle 阻断（#6087）、plan-required teammate leader approval（#6138）、main-session `exit_plan_mode` 显式用户批准（#6967）、shell safety 三态事实层（#7053）、Plan-mode shell safety routing（#7172）、`enter_plan_mode` 执行边界（#7248）、ACP permission cancel stopReason 保留（#7295）、手动退出 Plan 后的 per-conversation notice delivery（#7744）、read-file 默认权限 symlink canonicalization（#8636）与 ACP permission/AUQ 默认 timeout disabled（#9933）已在 `main`。
 

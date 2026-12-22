@@ -1,5 +1,16 @@
 # Managed Runtime：持久回执、平台与运行验收
 
+## 合批恢复、增量schema与Session配置，2026-12-23
+
+北京时间12-22新增17个本人PR；W52累计29个，28 merged / 0 open / 1 closed，对照main `82fca851cb9e`。28个merge commit均在main ancestry内；本节替代较早日期的重叠现状，不改变原PR范围与创建周。
+
+[#21696](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21696.md)、[#21724](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21724.md)、[#21731](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21731.md)、[#21737](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21737.md)、[#21738](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21738.md)、[#21739](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21739.md)、[#21748](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21748.md)、[#21764](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21764.md)、[#21800](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21800.md)、[#21806](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21806.md)、[#21841](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21841.md)、[#21858](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21858.md)、[#21872](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21872.md)、[#21873](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21873.md)、[#21875](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21875.md)、[#21876](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21876.md)、[#21888](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21888.md)、[#21891](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21891.md)、[#21897](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21897.md)、[#21899](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21899.md)、[#21904](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21904.md)、[#21913](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21913.md)、[#21935](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21935.md)、[#21937](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21937.md)、[#21971](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21971.md)。
+
+activation renew不与batch并发，未知前驱先结算；仅当前append确在pending batch内才能以landed结束本次调用。Hook/checkpoint前禁hold，初始input本地标记不当durable。OSS回滚清理best-effort，保护read lease/recovery与引用；退役GC按原claim确认。没有真实故障或跨副本验收。
+
+本轮只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## Journal合批、writer再准入与可选诊断候选，2026-12-22
 
 北京时间12-21新增12个本人PR，归W52；9 merged / 3 open / 0 closed，对照main `932f68e11bf2`。9个merge commit均在main ancestry内；本节替代较早日期的重叠现状，不改变各PR原始范围和创建周。

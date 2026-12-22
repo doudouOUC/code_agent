@@ -1,5 +1,16 @@
 # telemetry 可观测性技术方案
 
+## 合批恢复、增量schema与Session配置，2026-12-23
+
+北京时间12-22新增17个本人PR；W52累计29个，28 merged / 0 open / 1 closed，对照main `82fca851cb9e`。28个merge commit均在main ancestry内；本节替代较早日期的重叠现状，不改变原PR范围与创建周。
+
+[#21693](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21693.md)、[#21739](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21739.md)。
+
+阶段计时最终开关已合入但只控制Turn/Tool计时merge写入，未保留候选中可缺列、强制null或availability改写。旧计时照常读，OTel spans/metrics/traceparent独立，false不表示可观测性总关闭。
+
+本轮只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## Journal合批、writer再准入与可选诊断候选，2026-12-22
 
 北京时间12-21新增12个本人PR，归W52；9 merged / 3 open / 0 closed，对照main `932f68e11bf2`。9个merge commit均在main ancestry内；本节替代较早日期的重叠现状，不改变各PR原始范围和创建周。

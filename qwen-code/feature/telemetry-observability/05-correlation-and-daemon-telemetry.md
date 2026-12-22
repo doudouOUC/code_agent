@@ -1,5 +1,16 @@
 # trace↔日志关联与 daemon 端遥测（深入）
 
+## 合批恢复、增量schema与Session配置，2026-12-23
+
+北京时间12-22新增17个本人PR；W52累计29个，28 merged / 0 open / 1 closed，对照main `82fca851cb9e`。28个merge commit均在main ancestry内；本节替代较早日期的重叠现状，不改变原PR范围与创建周。
+
+[#21739](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21739.md)。
+
+计时持久化开关不关traceparent传播或expose-trace-id；当前readback与availability按原逻辑。batch未知结果仍以journal revision和逐笔digest结算，trace与本地计时都不是业务归属证明。
+
+本轮只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## Journal合批、writer再准入与可选诊断候选，2026-12-22
 
 北京时间12-21新增12个本人PR，归W52；9 merged / 3 open / 0 closed，对照main `932f68e11bf2`。9个merge commit均在main ancestry内；本节替代较早日期的重叠现状，不改变各PR原始范围和创建周。

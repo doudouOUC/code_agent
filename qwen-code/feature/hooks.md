@@ -1,5 +1,16 @@
 # Hooks / submitted prompt provenance 与命令进程生命周期
 
+## 合批恢复、增量schema与Session配置，2026-12-23
+
+北京时间12-22新增17个本人PR；W52累计29个，28 merged / 0 open / 1 closed，对照main `82fca851cb9e`。28个merge commit均在main ancestry内；本节替代较早日期的重叠现状，不改变原PR范围与创建周。
+
+[#21724](../weekly-report/2026-12-21_2026-12-27/implementations/pr-21724.md)、[#21748](../weekly-report/2026-12-21_2026-12-27/implementations/pr-21748.md)、[#21858](../weekly-report/2026-12-21_2026-12-27/implementations/pr-21858.md)、[#21904](../weekly-report/2026-12-21_2026-12-27/implementations/pr-21904.md)、[#21937](../weekly-report/2026-12-21_2026-12-27/implementations/pr-21937.md)。
+
+Hook先读Store的路径不能hold tool_result，初始Hook Session input也不hold；保持持久化先于依赖读取。async owner started门禁仍保留。无需把合批能力解释为Hook副作用exactly-once；本轮未运行真实Hook进程。
+
+本轮只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## Journal合批、writer再准入与可选诊断候选，2026-12-22
 
 北京时间12-21新增12个本人PR，归W52；9 merged / 3 open / 0 closed，对照main `932f68e11bf2`。9个merge commit均在main ancestry内；本节替代较早日期的重叠现状，不改变各PR原始范围和创建周。
