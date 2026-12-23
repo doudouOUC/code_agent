@@ -1,5 +1,7 @@
 # Managed Agent 组件依赖与升级兼容
 
+[English](managed-agent-upgrade-compatibility.en.md)
+
 状态：分析文档，2026-12-23。源码基线为 QwenLM/qwen-code `main` 的 [`834dadae08`](https://github.com/QwenLM/qwen-code/commit/834dadae08b890537ce680d326c7cae36951a398)。本文说明各组件如何依赖、升级一个组件会影响谁、怎样保持兼容。
 
 范围：MySQL、Java 控制面、Hosted Harness、External worker、External provider 和 WebShell。worker 以“多个 Session 共享一个 worker、使用持久存储”的形态为主。本地 worker、SSH worker、消息队列和对象存储不在范围内。
