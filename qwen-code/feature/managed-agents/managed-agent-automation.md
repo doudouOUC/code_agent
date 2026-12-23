@@ -1,5 +1,16 @@
 # Managed 自动任务、Channels 与子任务交付
 
+## 数据库时钟、流式降载与常驻事件，2026-12-24
+
+北京时间12-23新增27个本人PR；W52累计56个，53 merged / 2 open / 1 closed，对照main `b9013c266de4`。53个merge commit均在main ancestry内；open按各自固定head，不作main承诺。本节替代较早日期的重叠现状，不改变原PR范围与创建周。
+
+[#21702](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21702.md)、[#21724](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21724.md)、[#21731](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21731.md)、[#21748](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21748.md)、[#21806](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21806.md)、[#21858](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21858.md)、[#21904](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21904.md)、[#21913](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21913.md)、[#21935](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21935.md)、[#21937](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21937.md)、[#21991](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-21991.md)、[#22001](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22001.md)、[#22010](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22010.md)、[#22011](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22011.md)、[#22017](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22017.md)、[#22027](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22027.md)、[#22044](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22044.md)、[#22047](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22047.md)、[#22053](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22053.md)、[#22063](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22063.md)、[#22072](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22072.md)、[#22074](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22074.md)、[#22089](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22089.md)、[#22091](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22091.md)、[#22095](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22095.md)、[#22103](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22103.md)、[#22106](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22106.md)、[#22124](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22124.md)、[#22140](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22140.md)。
+
+后台claim due/lease/retry使用DB NOW与相对duration，业务日程now和gmt_modified不因此全迁移。消息按tenant+root树、child按tenant+parent各用4平台线程，组内保序、queue非空不重复加页；running step续租不等于能自动取消外部未知I/O。Action claim等待仅虚拟线程且live/未过期条件内不消耗失败attempt。
+
+本轮只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## 合批恢复、增量schema与Session配置，2026-12-23
 
 北京时间12-22新增17个本人PR；W52累计29个，28 merged / 0 open / 1 closed，对照main `82fca851cb9e`。28个merge commit均在main ancestry内；本节替代较早日期的重叠现状，不改变原PR范围与创建周。

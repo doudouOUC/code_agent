@@ -31,5 +31,32 @@
 | [#21935](https://github.com/QwenLM/qwen-code/pull/21935) | merged | perf(core,cli): trim Hosted Turn costs that grow with Session history | [pr-21935.md](pr-21935.md) |
 | [#21937](https://github.com/QwenLM/qwen-code/pull/21937) | merged | perf(serve): commit a Hosted Turn's input record with its first model attempt | [pr-21937.md](pr-21937.md) |
 | [#21971](https://github.com/QwenLM/qwen-code/pull/21971) | merged | test(managed-agent): align retention schema assertions with the V9 index drop | [pr-21971.md](pr-21971.md) |
+| [#21991](https://github.com/QwenLM/qwen-code/pull/21991) | merged | feat(managed-agent): take turns between tenants for cold Session claims | [pr-21991.md](pr-21991.md) |
+| [#21999](https://github.com/QwenLM/qwen-code/pull/21999) | merged | perf(cli): remember a missing package manifest lookup | [pr-21999.md](pr-21999.md) |
+| [#22001](https://github.com/QwenLM/qwen-code/pull/22001) | merged | perf(core,serve): stop copying the prepared model request before saving it | [pr-22001.md](pr-22001.md) |
+| [#22003](https://github.com/QwenLM/qwen-code/pull/22003) | open | feat(core): add streaming JSONL session import engine for managed runtime | [pr-22003.md](pr-22003.md) |
+| [#22010](https://github.com/QwenLM/qwen-code/pull/22010) | merged | feat(managed-agent): take turns between tenants for queued user messages | [pr-22010.md](pr-22010.md) |
+| [#22011](https://github.com/QwenLM/qwen-code/pull/22011) | merged | perf(serve): refresh long Hosted answers less often after two seconds | [pr-22011.md](pr-22011.md) |
+| [#22017](https://github.com/QwenLM/qwen-code/pull/22017) | merged | fix(managed-agent): keep a live lease when one renewal fails | [pr-22017.md](pr-22017.md) |
+| [#22018](https://github.com/QwenLM/qwen-code/pull/22018) | merged | perf(core): stop re-checking parsed events on every history projection | [pr-22018.md](pr-22018.md) |
+| [#22027](https://github.com/QwenLM/qwen-code/pull/22027) | merged | perf(serve): stop re-reading finished cleanup records on every tool Turn | [pr-22027.md](pr-22027.md) |
+| [#22044](https://github.com/QwenLM/qwen-code/pull/22044) | merged | fix(managed-agent): judge background claims by the database clock | [pr-22044.md](pr-22044.md) |
+| [#22047](https://github.com/QwenLM/qwen-code/pull/22047) | merged | fix(managed-agent): free cold-open slots held by ended Turns and finished opens | [pr-22047.md](pr-22047.md) |
+| [#22053](https://github.com/QwenLM/qwen-code/pull/22053) | merged | perf(core,serve): stop copying the Hosted history for read-only checks | [pr-22053.md](pr-22053.md) |
+| [#22063](https://github.com/QwenLM/qwen-code/pull/22063) | merged | perf(serve): read dense Hosted model streams in batches | [pr-22063.md](pr-22063.md) |
+| [#22069](https://github.com/QwenLM/qwen-code/pull/22069) | merged | perf(core): halve the per-Session resource cache and make it configurable | [pr-22069.md](pr-22069.md) |
+| [#22072](https://github.com/QwenLM/qwen-code/pull/22072) | merged | fix(managed-agent): find claim candidates' heads by their unique key | [pr-22072.md](pr-22072.md) |
+| [#22074](https://github.com/QwenLM/qwen-code/pull/22074) | merged | perf(managed-agent): work relay rows of different Sessions in parallel | [pr-22074.md](pr-22074.md) |
+| [#22089](https://github.com/QwenLM/qwen-code/pull/22089) | merged | perf(managed-agent): renew a relay's claim while its step runs | [pr-22089.md](pr-22089.md) |
+| [#22091](https://github.com/QwenLM/qwen-code/pull/22091) | merged | fix(managed-agent): keep a decision waiting until a Harness claims its Session | [pr-22091.md](pr-22091.md) |
+| [#22095](https://github.com/QwenLM/qwen-code/pull/22095) | merged | perf(core): join decoded text in Hosted model streams | [pr-22095.md](pr-22095.md) |
+| [#22096](https://github.com/QwenLM/qwen-code/pull/22096) | merged | perf(managed-agent): batch resource reads when loading a Session | [pr-22096.md](pr-22096.md) |
+| [#22103](https://github.com/QwenLM/qwen-code/pull/22103) | merged | fix(serve): recover a Hosted Turn whose Harness died before its first model attempt | [pr-22103.md](pr-22103.md) |
+| [#22104](https://github.com/QwenLM/qwen-code/pull/22104) | merged | perf(serve): skip settled Turns' model requests when loading a Session | [pr-22104.md](pr-22104.md) |
+| [#22106](https://github.com/QwenLM/qwen-code/pull/22106) | merged | test(managed-agent): cover the last two claims on the database clock | [pr-22106.md](pr-22106.md) |
+| [#22124](https://github.com/QwenLM/qwen-code/pull/22124) | merged | perf(core): compress old events of resident Hosted Sessions | [pr-22124.md](pr-22124.md) |
+| [#22125](https://github.com/QwenLM/qwen-code/pull/22125) | merged | perf(serve): store the history once in a saved model request | [pr-22125.md](pr-22125.md) |
+| [#22140](https://github.com/QwenLM/qwen-code/pull/22140) | merged | refactor(managed-agent): remove unused control-plane-to-harness SSE stream path | [pr-22140.md](pr-22140.md) |
+| [#22144](https://github.com/QwenLM/qwen-code/pull/22144) | open | feat(managed-agent): support hierarchical workspace instructions per working directory | [pr-22144.md](pr-22144.md) |
 
-_按个人 PR 口径更新于 2026-12-23_
+_按个人 PR 口径更新于 2026-12-24_
