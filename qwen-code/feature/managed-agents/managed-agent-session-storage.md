@@ -1,5 +1,16 @@
 # Managed Session：记录格式、提交与协议限额
 
+## External恢复、Drain交接与历史读优化，2026-12-25
+
+北京时间12-24新增16个本人PR；W52累计72个，69 merged / 2 open / 1 closed，对照main `dbc335a20804`。69个merge commit均在main ancestry内；open按各自固定head，不作main承诺。本节替代较早日期的重叠现状，不改变原PR范围与创建周。
+
+[#22003](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22003.md)、[#22018](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22018.md)、[#22069](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22069.md)、[#22096](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22096.md)、[#22104](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22104.md)、[#22124](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22124.md)、[#22125](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22125.md)、[#22144](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22144.md)、[#22194](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22194.md)、[#22202](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22202.md)、[#22264](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22264.md)。
+
+反复热读用outline，只在需要input正文时按sequence读完整event；工具intent从本assistant提交处扫描。资源读回cache不为新正文驱逐旧正文，进程级body cache只向至少5分钟空闲store取空间；缺项仍回读durable。模型请求复用原message ID，保内嵌兼容与严格part匹配，并非压缩或省掉持久历史。
+
+本轮只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## 数据库时钟、流式降载与常驻事件，2026-12-24
 
 北京时间12-23新增27个本人PR；W52累计56个，53 merged / 2 open / 1 closed，对照main `b9013c266de4`。53个merge commit均在main ancestry内；open按各自固定head，不作main承诺。本节替代较早日期的重叠现状，不改变原PR范围与创建周。

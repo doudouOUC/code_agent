@@ -57,6 +57,22 @@
 | [#22124](https://github.com/QwenLM/qwen-code/pull/22124) | merged | perf(core): compress old events of resident Hosted Sessions | [pr-22124.md](pr-22124.md) |
 | [#22125](https://github.com/QwenLM/qwen-code/pull/22125) | merged | perf(serve): store the history once in a saved model request | [pr-22125.md](pr-22125.md) |
 | [#22140](https://github.com/QwenLM/qwen-code/pull/22140) | merged | refactor(managed-agent): remove unused control-plane-to-harness SSE stream path | [pr-22140.md](pr-22140.md) |
-| [#22144](https://github.com/QwenLM/qwen-code/pull/22144) | open | feat(managed-agent): support hierarchical workspace instructions per working directory | [pr-22144.md](pr-22144.md) |
+| [#22144](https://github.com/QwenLM/qwen-code/pull/22144) | merged | feat(managed-agent): support hierarchical workspace instructions per working directory | [pr-22144.md](pr-22144.md) |
+| [#22165](https://github.com/QwenLM/qwen-code/pull/22165) | merged | test(managed-agent): stream the latency preamble only as the client sees it | [pr-22165.md](pr-22165.md) |
+| [#22185](https://github.com/QwenLM/qwen-code/pull/22185) | merged | fix(managed-agent): resume MCP and Hook Sessions after an External worker restart | [pr-22185.md](pr-22185.md) |
+| [#22194](https://github.com/QwenLM/qwen-code/pull/22194) | merged | perf(serve): stop repeated Hosted reads from decoding the whole history | [pr-22194.md](pr-22194.md) |
+| [#22202](https://github.com/QwenLM/qwen-code/pull/22202) | merged | perf(core): stop re-reading the whole history once message caches are full | [pr-22202.md](pr-22202.md) |
+| [#22210](https://github.com/QwenLM/qwen-code/pull/22210) | merged | test(managed-agent): allow trailing compatible migrations in H2 upgrade smoke test | [pr-22210.md](pr-22210.md) |
+| [#22213](https://github.com/QwenLM/qwen-code/pull/22213) | merged | fix(managed-agent): refuse a claim whose Turn already ended | [pr-22213.md](pr-22213.md) |
+| [#22249](https://github.com/QwenLM/qwen-code/pull/22249) | merged | test(managed-agent): start the restarted External worker on a reserved port | [pr-22249.md](pr-22249.md) |
+| [#22252](https://github.com/QwenLM/qwen-code/pull/22252) | merged | fix(managed-agent): continue a Turn whose External worker restarted during an approval | [pr-22252.md](pr-22252.md) |
+| [#22257](https://github.com/QwenLM/qwen-code/pull/22257) | merged | fix(serve): keep extensions working when an External worker moves to another host | [pr-22257.md](pr-22257.md) |
+| [#22258](https://github.com/QwenLM/qwen-code/pull/22258) | merged | perf(managed-agent): deliver up to 100 requests per Harness work poll | [pr-22258.md](pr-22258.md) |
+| [#22260](https://github.com/QwenLM/qwen-code/pull/22260) | merged | fix(serve): hand over idle Hook and MCP Sessions when a Harness drains | [pr-22260.md](pr-22260.md) |
+| [#22264](https://github.com/QwenLM/qwen-code/pull/22264) | merged | perf(serve): save message IDs instead of history in a model request | [pr-22264.md](pr-22264.md) |
+| [#22266](https://github.com/QwenLM/qwen-code/pull/22266) | merged | fix(serve): keep an exiting Harness from taking a Session with it | [pr-22266.md](pr-22266.md) |
+| [#22268](https://github.com/QwenLM/qwen-code/pull/22268) | merged | feat(kubernetes): expose the Harness drain limit in the chart | [pr-22268.md](pr-22268.md) |
+| [#22273](https://github.com/QwenLM/qwen-code/pull/22273) | merged | test(managed-agent): let user message commands start their own transaction in the MySQL tests | [pr-22273.md](pr-22273.md) |
+| [#22303](https://github.com/QwenLM/qwen-code/pull/22303) | open | feat(managed-agent): free a shared External worker that restarted during a tool call | [pr-22303.md](pr-22303.md) |
 
-_按个人 PR 口径更新于 2026-12-24_
+_按个人 PR 口径更新于 2026-12-25_
