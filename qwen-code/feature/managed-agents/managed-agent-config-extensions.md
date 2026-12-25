@@ -1,5 +1,16 @@
 # Managed Agent：有效配置、初始化、Skills、MCP 与 Hooks
 
+## Hook恢复、步骤交接与私有导入worker，2026-12-26
+
+北京时间12-25新增27个本人PR；W52累计99个，97 merged / 1 open / 1 closed，对照main `e6b407567514`。97个merge commit均在main ancestry内；open按固定head，不作main承诺。本节替代较早日期的重叠现状，不改变原PR范围与创建周。
+
+[#22003](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22003.md)、[#22361](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22361.md)、[#22406](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22406.md)、[#22428](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22428.md)、[#22436](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22436.md)、[#22440](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22440.md)、[#22478](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22478.md)。
+
+初始固定扩展按创建receipt允许首Turn先admit，真正submission仍等安装settled；同operation配置后续阶段可继续，不放宽不同operation或执行中任意配置。删除无效harness.heartbeat-interval不影响实际SQL续租；候选Chart actionParking同时控制Action/MCP但未合。
+
+本轮只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## External恢复、Drain交接与历史读优化，2026-12-25
 
 北京时间12-24新增16个本人PR；W52累计72个，69 merged / 2 open / 1 closed，对照main `dbc335a20804`。69个merge commit均在main ancestry内；open按各自固定head，不作main承诺。本节替代较早日期的重叠现状，不改变原PR范围与创建周。

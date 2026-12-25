@@ -1,5 +1,16 @@
 # Managed 普通客户端、交互与事件投影
 
+## Hook恢复、步骤交接与私有导入worker，2026-12-26
+
+北京时间12-25新增27个本人PR；W52累计99个，97 merged / 1 open / 1 closed，对照main `e6b407567514`。97个merge commit均在main ancestry内；open按固定head，不作main承诺。本节替代较早日期的重叠现状，不改变原PR范围与创建周。
+
+[#22003](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22003.md)、[#22303](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22303.md)、[#22347](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22347.md)、[#22348](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22348.md)、[#22361](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22361.md)、[#22454](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22454.md)。
+
+ACP/WebShell展示原提交轮次usage与毫秒duration；缺input/output历史不填零，取消无回复用取消行elapsedMs。内部events/push精确允许无client identity，原writer/Session fence不删。私有JSONL start不是公开上传UI；Event Inbox标签仅测试断言调整。
+
+本轮只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## External恢复、Drain交接与历史读优化，2026-12-25
 
 北京时间12-24新增16个本人PR；W52累计72个，69 merged / 2 open / 1 closed，对照main `dbc335a20804`。69个merge commit均在main ancestry内；open按各自固定head，不作main承诺。本节替代较早日期的重叠现状，不改变原PR范围与创建周。

@@ -1,5 +1,16 @@
 # Managed Session：记录格式、提交与协议限额
 
+## Hook恢复、步骤交接与私有导入worker，2026-12-26
+
+北京时间12-25新增27个本人PR；W52累计99个，97 merged / 1 open / 1 closed，对照main `e6b407567514`。97个merge commit均在main ancestry内；open按固定head，不作main承诺。本节替代较早日期的重叠现状，不改变原PR范围与创建周。
+
+[#22003](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22003.md)、[#22348](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22348.md)、[#22361](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22361.md)、[#22404](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22404.md)。
+
+Core JSONL双遍引擎已合，Harness私有worker按源SHA/Range、generation与分阶段checkpoint写public/hot数据。源最多1GiB、hot32MiB、批次500 Turns/16MiB；Java仍无导入SQL任务和回调编排，内存tombstone不提供跨进程持久恢复authority。UUID索引新增最长簇诊断，不是新导入协议。
+
+本轮只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## External恢复、Drain交接与历史读优化，2026-12-25
 
 北京时间12-24新增16个本人PR；W52累计72个，69 merged / 2 open / 1 closed，对照main `dbc335a20804`。69个merge commit均在main ancestry内；open按各自固定head，不作main承诺。本节替代较早日期的重叠现状，不改变原PR范围与创建周。

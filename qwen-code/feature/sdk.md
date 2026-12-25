@@ -1,5 +1,16 @@
 # SDK (Python / TypeScript / Java) 技术方案
 
+## Hook恢复、步骤交接与私有导入worker，2026-12-26
+
+北京时间12-25新增27个本人PR；W52累计99个，97 merged / 1 open / 1 closed，对照main `e6b407567514`。97个merge commit均在main ancestry内；open按固定head，不作main承诺。本节替代较早日期的重叠现状，不改变原PR范围与创建周。
+
+[#22367](../weekly-report/2026-12-21_2026-12-27/implementations/pr-22367.md)、[#22406](../weekly-report/2026-12-21_2026-12-27/implementations/pr-22406.md)。
+
+Broker新增原Harness Session下execution owner查询，返回ID双校验，旧Broker404不当作成功证明。删除activateForWake/runContextCompression死契约，保实际prepared compression/recoverForWake；未宣称SDK发行或实际升级验收。
+
+本轮只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## 合批恢复、增量schema与Session配置，2026-12-23
 
 北京时间12-22新增17个本人PR；W52累计29个，28 merged / 0 open / 1 closed，对照main `82fca851cb9e`。28个merge commit均在main ancestry内；本节替代较早日期的重叠现状，不改变原PR范围与创建周。

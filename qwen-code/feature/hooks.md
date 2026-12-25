@@ -1,5 +1,16 @@
 # Hooks / submitted prompt provenance 与命令进程生命周期
 
+## Hook恢复、步骤交接与私有导入worker，2026-12-26
+
+北京时间12-25新增27个本人PR；W52累计99个，97 merged / 1 open / 1 closed，对照main `e6b407567514`。97个merge commit均在main ancestry内；open按固定head，不作main承诺。本节替代较早日期的重叠现状，不改变原PR范围与创建周。
+
+[#22354](../weekly-report/2026-12-21_2026-12-27/implementations/pr-22354.md)、[#22362](../weekly-report/2026-12-21_2026-12-27/implementations/pr-22362.md)、[#22366](../weekly-report/2026-12-21_2026-12-27/implementations/pr-22366.md)、[#22367](../weekly-report/2026-12-21_2026-12-27/implementations/pr-22367.md)、[#22384](../weekly-report/2026-12-21_2026-12-27/implementations/pr-22384.md)、[#22409](../weekly-report/2026-12-21_2026-12-27/implementations/pr-22409.md)、[#22414](../weekly-report/2026-12-21_2026-12-27/implementations/pr-22414.md)、[#22426](../weekly-report/2026-12-21_2026-12-27/implementations/pr-22426.md)、[#22428](../weekly-report/2026-12-21_2026-12-27/implementations/pr-22428.md)、[#22445](../weekly-report/2026-12-21_2026-12-27/implementations/pr-22445.md)、[#22450](../weekly-report/2026-12-21_2026-12-27/implementations/pr-22450.md)、[#22478](../weekly-report/2026-12-21_2026-12-27/implementations/pr-22478.md)。
+
+取消与恢复按原Action/RuntimeSession/execution ID推进。明确refused不代表Worker收到，unanswered不代表未执行；running刷新答复窗口，控制等待180秒、总660秒，原工具恢复630秒仍受Turn截止。drain/evict把观察交给后继，不误发工具cancel；真实cancel/deadline才中断等待。
+
+本轮只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## 合批恢复、增量schema与Session配置，2026-12-23
 
 北京时间12-22新增17个本人PR；W52累计29个，28 merged / 0 open / 1 closed，对照main `82fca851cb9e`。28个merge commit均在main ancestry内；本节替代较早日期的重叠现状，不改变原PR范围与创建周。

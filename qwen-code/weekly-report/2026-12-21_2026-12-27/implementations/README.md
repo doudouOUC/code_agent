@@ -34,7 +34,7 @@
 | [#21991](https://github.com/QwenLM/qwen-code/pull/21991) | merged | feat(managed-agent): take turns between tenants for cold Session claims | [pr-21991.md](pr-21991.md) |
 | [#21999](https://github.com/QwenLM/qwen-code/pull/21999) | merged | perf(cli): remember a missing package manifest lookup | [pr-21999.md](pr-21999.md) |
 | [#22001](https://github.com/QwenLM/qwen-code/pull/22001) | merged | perf(core,serve): stop copying the prepared model request before saving it | [pr-22001.md](pr-22001.md) |
-| [#22003](https://github.com/QwenLM/qwen-code/pull/22003) | open | feat(core): add streaming JSONL session import engine for managed runtime | [pr-22003.md](pr-22003.md) |
+| [#22003](https://github.com/QwenLM/qwen-code/pull/22003) | merged | feat(core): add streaming JSONL session import engine for managed runtime | [pr-22003.md](pr-22003.md) |
 | [#22010](https://github.com/QwenLM/qwen-code/pull/22010) | merged | feat(managed-agent): take turns between tenants for queued user messages | [pr-22010.md](pr-22010.md) |
 | [#22011](https://github.com/QwenLM/qwen-code/pull/22011) | merged | perf(serve): refresh long Hosted answers less often after two seconds | [pr-22011.md](pr-22011.md) |
 | [#22017](https://github.com/QwenLM/qwen-code/pull/22017) | merged | fix(managed-agent): keep a live lease when one renewal fails | [pr-22017.md](pr-22017.md) |
@@ -73,6 +73,33 @@
 | [#22266](https://github.com/QwenLM/qwen-code/pull/22266) | merged | fix(serve): keep an exiting Harness from taking a Session with it | [pr-22266.md](pr-22266.md) |
 | [#22268](https://github.com/QwenLM/qwen-code/pull/22268) | merged | feat(kubernetes): expose the Harness drain limit in the chart | [pr-22268.md](pr-22268.md) |
 | [#22273](https://github.com/QwenLM/qwen-code/pull/22273) | merged | test(managed-agent): let user message commands start their own transaction in the MySQL tests | [pr-22273.md](pr-22273.md) |
-| [#22303](https://github.com/QwenLM/qwen-code/pull/22303) | open | feat(managed-agent): free a shared External worker that restarted during a tool call | [pr-22303.md](pr-22303.md) |
+| [#22303](https://github.com/QwenLM/qwen-code/pull/22303) | merged | feat(managed-agent): free a shared External worker that restarted during a tool call | [pr-22303.md](pr-22303.md) |
+| [#22342](https://github.com/QwenLM/qwen-code/pull/22342) | merged | fix(serve): follow up on the Harness drain reviews | [pr-22342.md](pr-22342.md) |
+| [#22345](https://github.com/QwenLM/qwen-code/pull/22345) | merged | revert(managed-agent): deliver up to 32 requests per Harness work poll again | [pr-22345.md](pr-22345.md) |
+| [#22346](https://github.com/QwenLM/qwen-code/pull/22346) | merged | fix(managed-agent): bound the retries of a refused event push | [pr-22346.md](pr-22346.md) |
+| [#22347](https://github.com/QwenLM/qwen-code/pull/22347) | merged | fix(serve): accept event pushes without a client ID | [pr-22347.md](pr-22347.md) |
+| [#22348](https://github.com/QwenLM/qwen-code/pull/22348) | merged | feat(managed-agent): show per-Turn usage and duration | [pr-22348.md](pr-22348.md) |
+| [#22354](https://github.com/QwenLM/qwen-code/pull/22354) | merged | fix(serve): repeat a Broker request refused during Runtime recovery | [pr-22354.md](pr-22354.md) |
+| [#22360](https://github.com/QwenLM/qwen-code/pull/22360) | merged | fix(managed-agent): keep a Session's Worker usable while another Broker re-attests it | [pr-22360.md](pr-22360.md) |
+| [#22361](https://github.com/QwenLM/qwen-code/pull/22361) | merged | feat(serve): add Hosted Harness pull-only JSONL session import worker | [pr-22361.md](pr-22361.md) |
+| [#22362](https://github.com/QwenLM/qwen-code/pull/22362) | merged | fix(serve): let a cancel end a Hook Turn of a lost Harness | [pr-22362.md](pr-22362.md) |
+| [#22366](https://github.com/QwenLM/qwen-code/pull/22366) | merged | fix(serve): stop repeating the dispatch of a cancelled Hook | [pr-22366.md](pr-22366.md) |
+| [#22367](https://github.com/QwenLM/qwen-code/pull/22367) | merged | fix(managed-agent): stop a running Shell when a lost Hook Turn is cancelled | [pr-22367.md](pr-22367.md) |
+| [#22375](https://github.com/QwenLM/qwen-code/pull/22375) | merged | fix(managed-agent): let a new Harness take over a recovery-blocked Turn | [pr-22375.md](pr-22375.md) |
+| [#22384](https://github.com/QwenLM/qwen-code/pull/22384) | merged | fix(serve): outlast a lost Broker's claim when a Hook waits | [pr-22384.md](pr-22384.md) |
+| [#22388](https://github.com/QwenLM/qwen-code/pull/22388) | merged | fix(managed-agent): clear the old block when the same Harness continues a Turn | [pr-22388.md](pr-22388.md) |
+| [#22391](https://github.com/QwenLM/qwen-code/pull/22391) | merged | fix(managed-agent): free a recovery claim when its Broker closes | [pr-22391.md](pr-22391.md) |
+| [#22404](https://github.com/QwenLM/qwen-code/pull/22404) | merged | test(core,managed-agent): fix four main CI test failures | [pr-22404.md](pr-22404.md) |
+| [#22406](https://github.com/QwenLM/qwen-code/pull/22406) | merged | refactor(managed-agent): remove dead harness contracts, no-op heartbeat setting, and stale SSE comments | [pr-22406.md](pr-22406.md) |
+| [#22409](https://github.com/QwenLM/qwen-code/pull/22409) | merged | fix(serve): send a Hook cancel at once during a Runtime recovery | [pr-22409.md](pr-22409.md) |
+| [#22414](https://github.com/QwenLM/qwen-code/pull/22414) | merged | fix(managed-agent): look for new evidence when a blocked Turn is rechecked | [pr-22414.md](pr-22414.md) |
+| [#22426](https://github.com/QwenLM/qwen-code/pull/22426) | merged | fix(serve): keep the result of a Shell command that outlives its Harness | [pr-22426.md](pr-22426.md) |
+| [#22428](https://github.com/QwenLM/qwen-code/pull/22428) | merged | feat(managed-agent): hand a running Turn over between two steps | [pr-22428.md](pr-22428.md) |
+| [#22436](https://github.com/QwenLM/qwen-code/pull/22436) | merged | fix(managed-agent): Admit the first Turn while pinned extensions activate | [pr-22436.md](pr-22436.md) |
+| [#22440](https://github.com/QwenLM/qwen-code/pull/22440) | merged | fix(managed-agent): Let pinned Sessions be reconfigured after creation | [pr-22440.md](pr-22440.md) |
+| [#22445](https://github.com/QwenLM/qwen-code/pull/22445) | merged | feat(serve): continue a Hook Turn whose tool outlived its Harness | [pr-22445.md](pr-22445.md) |
+| [#22450](https://github.com/QwenLM/qwen-code/pull/22450) | merged | fix(serve): keep asking for a Hook after a failed status read | [pr-22450.md](pr-22450.md) |
+| [#22454](https://github.com/QwenLM/qwen-code/pull/22454) | merged | test(web-shell): expect localized Dispatch failed label in Event Inbox progress tests | [pr-22454.md](pr-22454.md) |
+| [#22478](https://github.com/QwenLM/qwen-code/pull/22478) | open | feat(serve): Hand waiting Turns over when a Harness stops | [pr-22478.md](pr-22478.md) |
 
-_按个人 PR 口径更新于 2026-12-25_
+_按个人 PR 口径更新于 2026-12-26_

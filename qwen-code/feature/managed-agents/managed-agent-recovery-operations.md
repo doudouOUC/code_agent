@@ -1,5 +1,16 @@
 # Managed Runtime：持久回执、平台与运行验收
 
+## Hook恢复、步骤交接与私有导入worker，2026-12-26
+
+北京时间12-25新增27个本人PR；W52累计99个，97 merged / 1 open / 1 closed，对照main `e6b407567514`。97个merge commit均在main ancestry内；open按固定head，不作main承诺。本节替代较早日期的重叠现状，不改变原PR范围与创建周。
+
+[#22003](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22003.md)、[#22303](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22303.md)、[#22342](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22342.md)、[#22346](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22346.md)、[#22347](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22347.md)、[#22354](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22354.md)、[#22360](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22360.md)、[#22361](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22361.md)、[#22362](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22362.md)、[#22366](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22366.md)、[#22367](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22367.md)、[#22375](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22375.md)、[#22384](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22384.md)、[#22388](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22388.md)、[#22391](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22391.md)、[#22404](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22404.md)、[#22406](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22406.md)、[#22409](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22409.md)、[#22414](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22414.md)、[#22426](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22426.md)、[#22428](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22428.md)、[#22436](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22436.md)、[#22440](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22440.md)、[#22445](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22445.md)、[#22450](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22450.md)、[#22478](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22478.md)。
+
+Hook取消先停止明确拒绝重试、定位原execution owner；未答复继续有界问原执行，180秒未知窗口、660秒总窗口。恢复Hook Turn可等原工具630秒/工具但仍受原Turn deadline，证据全且保存结果一致才续模型。Shell结算与capture producer_lost分离，不虚构输出。
+
+本轮只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## External恢复、Drain交接与历史读优化，2026-12-25
 
 北京时间12-24新增16个本人PR；W52累计72个，69 merged / 2 open / 1 closed，对照main `dbc335a20804`。69个merge commit均在main ancestry内；open按各自固定head，不作main承诺。本节替代较早日期的重叠现状，不改变原PR范围与创建周。
