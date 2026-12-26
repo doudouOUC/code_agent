@@ -1,5 +1,16 @@
 # SDK (Python / TypeScript / Java) 技术方案
 
+## 保存回复、扩展包降级与导入持久化候选，2026-12-27
+
+北京时间12-26新增14个本人PR；W52累计113个，107 merged / 5 open / 1 closed，对照main `165a77199976`。107个merge commit均在main ancestry内；open按各自固定head，不作main承诺。本节替代较早日期的重叠现状，不改变原PR范围与创建周。
+
+[#22488](../weekly-report/2026-12-21_2026-12-27/implementations/pr-22488.md)、[#22520](../weekly-report/2026-12-21_2026-12-27/implementations/pr-22520.md)。
+
+Java SDK新增可选savedReplySequence并沿adapter传递；未报值保旧尾部撤回策略，不代表SDK发行。扩展包manifest与degraded enum含workflows但不执行。OpenAPI版本元数据candidate与main相同值不能当PR已合入或发布证明。
+
+本轮只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## Hook恢复、步骤交接与私有导入worker，2026-12-26
 
 北京时间12-25新增27个本人PR；W52累计99个，97 merged / 1 open / 1 closed，对照main `e6b407567514`。97个merge commit均在main ancestry内；open按固定head，不作main承诺。本节替代较早日期的重叠现状，不改变原PR范围与创建周。

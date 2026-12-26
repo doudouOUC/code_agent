@@ -1,5 +1,16 @@
 # Managed 普通客户端、交互与事件投影
 
+## 保存回复、扩展包降级与导入持久化候选，2026-12-27
+
+北京时间12-26新增14个本人PR；W52累计113个，107 merged / 5 open / 1 closed，对照main `165a77199976`。107个merge commit均在main ancestry内；open按各自固定head，不作main承诺。本节替代较早日期的重叠现状，不改变原PR范围与创建周。
+
+[#22488](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22488.md)、[#22492](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22492.md)、[#22497](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22497.md)、[#22519](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22519.md)、[#22520](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22520.md)、[#22542](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22542.md)。
+
+ACP/WebShell原已保存回复在接管后保留，未保存尾部仍可撤回。扩展包预览明确workflows不运行；错误可含受限reasons。question Hooks/MCP方案仍open，只有用户能回答，PermissionRequest allow不代答。OpenAPI main已1.171.0与版本PR仍open分开记。
+
+本轮只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## Hook恢复、步骤交接与私有导入worker，2026-12-26
 
 北京时间12-25新增27个本人PR；W52累计99个，97 merged / 1 open / 1 closed，对照main `e6b407567514`。97个merge commit均在main ancestry内；open按固定head，不作main承诺。本节替代较早日期的重叠现状，不改变原PR范围与创建周。

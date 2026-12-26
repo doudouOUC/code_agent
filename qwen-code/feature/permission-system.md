@@ -1,5 +1,16 @@
 # 权限系统技术方案
 
+## 保存回复、扩展包降级与导入持久化候选，2026-12-27
+
+北京时间12-26新增14个本人PR；W52累计113个，107 merged / 5 open / 1 closed，对照main `165a77199976`。107个merge commit均在main ancestry内；open按各自固定head，不作main承诺。本节替代较早日期的重叠现状，不改变原PR范围与创建周。
+
+[#22492](../weekly-report/2026-12-21_2026-12-27/implementations/pr-22492.md)。
+
+问答候选不是Hook自动批准：PreToolUse/PermissionRequest可deny/stop，allow不回答也不替换question输入；原single-call与选项约束继续。Profile、child depth、本地public child及native-owner可恢复性仍参与准入，不能扩成所有Hook/MCP Session通用能力。
+
+本轮只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## 合批恢复、增量schema与Session配置，2026-12-23
 
 北京时间12-22新增17个本人PR；W52累计29个，28 merged / 0 open / 1 closed，对照main `82fca851cb9e`。28个merge commit均在main ancestry内；本节替代较早日期的重叠现状，不改变原PR范围与创建周。

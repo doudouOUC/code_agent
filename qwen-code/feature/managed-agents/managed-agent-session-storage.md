@@ -1,5 +1,16 @@
 # Managed Session：记录格式、提交与协议限额
 
+## 保存回复、扩展包降级与导入持久化候选，2026-12-27
+
+北京时间12-26新增14个本人PR；W52累计113个，107 merged / 5 open / 1 closed，对照main `165a77199976`。107个merge commit均在main ancestry内；open按各自固定head，不作main承诺。本节替代较早日期的重叠现状，不改变原PR范围与创建周。
+
+[#22488](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22488.md)、[#22495](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22495.md)、[#22497](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22497.md)、[#22546](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22546.md)。
+
+跨Harness恢复保存assistant journal水位，下界前的公开回复不撤回，未保存尾部仍重建。导入详情候选用resourceId+entryKey定位单个有界bundle，避免扫描全历史；O(1)不等于零IO或不解析8MiB。writesStopped候选另提供durableSequence防内存已提交水位越过持久尾部。
+
+本轮只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## Hook恢复、步骤交接与私有导入worker，2026-12-26
 
 北京时间12-25新增27个本人PR；W52累计99个，97 merged / 1 open / 1 closed，对照main `e6b407567514`。97个merge commit均在main ancestry内；open按固定head，不作main承诺。本节替代较早日期的重叠现状，不改变原PR范围与创建周。

@@ -100,6 +100,20 @@
 | [#22445](https://github.com/QwenLM/qwen-code/pull/22445) | merged | feat(serve): continue a Hook Turn whose tool outlived its Harness | [pr-22445.md](pr-22445.md) |
 | [#22450](https://github.com/QwenLM/qwen-code/pull/22450) | merged | fix(serve): keep asking for a Hook after a failed status read | [pr-22450.md](pr-22450.md) |
 | [#22454](https://github.com/QwenLM/qwen-code/pull/22454) | merged | test(web-shell): expect localized Dispatch failed label in Event Inbox progress tests | [pr-22454.md](pr-22454.md) |
-| [#22478](https://github.com/QwenLM/qwen-code/pull/22478) | open | feat(serve): Hand waiting Turns over when a Harness stops | [pr-22478.md](pr-22478.md) |
+| [#22478](https://github.com/QwenLM/qwen-code/pull/22478) | merged | feat(serve): Hand waiting Turns over when a Harness stops | [pr-22478.md](pr-22478.md) |
+| [#22479](https://github.com/QwenLM/qwen-code/pull/22479) | merged | fix(serve): rebuild a blocked Session once when two rechecks overlap | [pr-22479.md](pr-22479.md) |
+| [#22482](https://github.com/QwenLM/qwen-code/pull/22482) | merged | fix(serve): outlast a lost Broker's claim when a tool waits | [pr-22482.md](pr-22482.md) |
+| [#22485](https://github.com/QwenLM/qwen-code/pull/22485) | merged | fix(serve): keep a retried tool wait within its 630 s limit | [pr-22485.md](pr-22485.md) |
+| [#22488](https://github.com/QwenLM/qwen-code/pull/22488) | merged | fix(managed-agent): Keep saved replies when another Harness takes over a Turn | [pr-22488.md](pr-22488.md) |
+| [#22492](https://github.com/QwenLM/qwen-code/pull/22492) | open | feat(serve): Let Sessions with Hooks or MCP ask the user questions | [pr-22492.md](pr-22492.md) |
+| [#22493](https://github.com/QwenLM/qwen-code/pull/22493) | merged | feat(kubernetes): expose the approval timeout and Turn deadline in the chart | [pr-22493.md](pr-22493.md) |
+| [#22494](https://github.com/QwenLM/qwen-code/pull/22494) | merged | fix(serve): load a Session whose Shell output was not admitted | [pr-22494.md](pr-22494.md) |
+| [#22495](https://github.com/QwenLM/qwen-code/pull/22495) | open | fix(serve): settle a blocked Turn whose Session stopped its writes | [pr-22495.md](pr-22495.md) |
+| [#22497](https://github.com/QwenLM/qwen-code/pull/22497) | open | feat(managed-agent): add session import schema, persistence store, and O(1) tool details | [pr-22497.md](pr-22497.md) |
+| [#22515](https://github.com/QwenLM/qwen-code/pull/22515) | merged | test(managed-agent): wait for the wake Turn to settle in the FG11f publisher-death gate | [pr-22515.md](pr-22515.md) |
+| [#22519](https://github.com/QwenLM/qwen-code/pull/22519) | merged | fix(managed-agent): Return why a package was refused | [pr-22519.md](pr-22519.md) |
+| [#22520](https://github.com/QwenLM/qwen-code/pull/22520) | merged | feat(managed-agent): Import extension packages that contain workflows | [pr-22520.md](pr-22520.md) |
+| [#22542](https://github.com/QwenLM/qwen-code/pull/22542) | open | fix(managed-agent): Give the merged API contract its own version | [pr-22542.md](pr-22542.md) |
+| [#22546](https://github.com/QwenLM/qwen-code/pull/22546) | open | feat(serve): Request a cut-off reply again in Sessions with Hooks or MCP | [pr-22546.md](pr-22546.md) |
 
-_按个人 PR 口径更新于 2026-12-26_
+_按个人 PR 口径更新于 2026-12-27_

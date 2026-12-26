@@ -1,5 +1,16 @@
 # Managed Agent：有效配置、初始化、Skills、MCP 与 Hooks
 
+## 保存回复、扩展包降级与导入持久化候选，2026-12-27
+
+北京时间12-26新增14个本人PR；W52累计113个，107 merged / 5 open / 1 closed，对照main `165a77199976`。107个merge commit均在main ancestry内；open按各自固定head，不作main承诺。本节替代较早日期的重叠现状，不改变原PR范围与创建周。
+
+[#22478](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22478.md)、[#22492](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22492.md)、[#22493](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22493.md)、[#22497](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22497.md)、[#22519](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22519.md)、[#22520](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22520.md)、[#22542](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22542.md)。
+
+含workflows的包不再整体拒绝：compiler只登记presence，Runtime永远degraded workflows并提示不执行，其他组件按原能力激活。package拒绝reasons最多32条/每条512 code points，非法JSON省略，截断不等于脱敏。Chart两时限留空保600秒/1800秒。
+
+本轮只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## Hook恢复、步骤交接与私有导入worker，2026-12-26
 
 北京时间12-25新增27个本人PR；W52累计99个，97 merged / 1 open / 1 closed，对照main `e6b407567514`。97个merge commit均在main ancestry内；open按固定head，不作main承诺。本节替代较早日期的重叠现状，不改变原PR范围与创建周。

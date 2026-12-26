@@ -1,5 +1,16 @@
 # Managed 自动任务、Channels 与子任务交付
 
+## 保存回复、扩展包降级与导入持久化候选，2026-12-27
+
+北京时间12-26新增14个本人PR；W52累计113个，107 merged / 5 open / 1 closed，对照main `165a77199976`。107个merge commit均在main ancestry内；open按各自固定head，不作main承诺。本节替代较早日期的重叠现状，不改变原PR范围与创建周。
+
+[#22478](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22478.md)、[#22479](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22479.md)、[#22482](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22482.md)、[#22485](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22485.md)、[#22493](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22493.md)、[#22495](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22495.md)、[#22497](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22497.md)、[#22515](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22515.md)、[#22546](../../weekly-report/2026-12-21_2026-12-27/implementations/pr-22546.md)。
+
+Action/MCP parking Chart开关现已合入，默认false；原freeze/seal/owner证明不删。新的审批等待/Turn总deadline分别对Session创建与新Turn生效，等待用户也消耗总时间。私有导入worker在main，SQL导入队列/claim仍open。
+
+本轮只核对完整PR diff/changed files、固定head与最新main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。以下命令仅为复核建议。 定向入口见各实现页。
+
+
 ## Hook恢复、步骤交接与私有导入worker，2026-12-26
 
 北京时间12-25新增27个本人PR；W52累计99个，97 merged / 1 open / 1 closed，对照main `e6b407567514`。97个merge commit均在main ancestry内；open按固定head，不作main承诺。本节替代较早日期的重叠现状，不改变原PR范围与创建周。
