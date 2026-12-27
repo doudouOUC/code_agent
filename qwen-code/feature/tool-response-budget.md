@@ -1,5 +1,14 @@
 # 最终工具响应预算技术方案
 
+## Shell残留、未提交恢复与Plan和压缩候选，2026-12-28
+
+工具结果引用已合入。只有read_file允许且Session可回读原完整提交文本才广告tool-result://；canonical callId+摘要匹配，仅读同Session。虚拟行最长2000字符、8000/半预算为软目标，首行可超软目标，inline Store另有硬限；因此并非严格8k字符硬上限。
+
+对照main `c147580e271f`；以下状态为本次快照，旧日期段落保留原时点，不代替当前状态。本轮仅核对PR完整diff、changed files、固定head和main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。
+
+- [#22730](https://github.com/QwenLM/qwen-code/pull/22730)（merged）：Hosted截断工具响应提示本地输出文件不可靠，模型需从当前Session已提交结果中按页重读完整文本。 完整方案：[[qwen-code/weekly-report/2026-12-21_2026-12-27/implementations/pr-22730|PR #22730]]。
+
+
 > 适用范围：`QwenLM/qwen-code` 的 Core scheduler、interactive TUI、headless、ACP session、Agent runtime 与 speculative follow-up。
 > 当前记录：#7323 已合入；#7470 已合入并补 Shell 无 artifact truncation 回归测试；#8450 已合入，只在 ACP transport 边界裁剪 textual tool-result projection；#9012 已合入，在 Headless JSON/stream-json/SDK/subagent/Dual Output 边界裁剪 `tool_result.content`，不改变 canonical transcript、producer artifact 或 model-facing response；#9039 已合入 opt-in、privacy-safe 的 tool-result boundary diagnostics，不记录正文或 raw id；#11727已合入producer预算单一决策。
 

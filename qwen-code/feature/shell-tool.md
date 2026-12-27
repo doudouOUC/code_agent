@@ -1,5 +1,15 @@
 # Shell 工具执行语义技术方案
 
+## Shell残留、未提交恢复与Plan和压缩候选，2026-12-28
+
+raw capture在原命令退出而输出未闭合时只对原group发TERM/KILL并再drain，提示后台进程重定向输出。独立setsid不在清理范围，因此operator故障fixture改用setsid仍可制造未知结果；没有本轮真实进程验证。
+
+对照main `c147580e271f`；以下状态为本次快照，旧日期段落保留原时点，不代替当前状态。本轮仅核对PR完整diff、changed files、固定head和main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。
+
+- [#22644](https://github.com/QwenLM/qwen-code/pull/22644)（merged）：原命令已退出，但同进程组后台子进程还占stdout/stderr，raw capture不能形成完整结束证明。 完整方案：[[qwen-code/weekly-report/2026-12-21_2026-12-27/implementations/pr-22644|PR #22644]]。
+- [#22713](https://github.com/QwenLM/qwen-code/pull/22713)（merged）：Shell会停止原group内输出holder，旧故障fixture不再产生预期未知结果。 完整方案：[[qwen-code/weekly-report/2026-12-21_2026-12-27/implementations/pr-22713|PR #22713]]。
+
+
 > 适用代码库：`QwenLM/qwen-code`。
 > 当前记录：#6864 shell timeout error semantics、#6876 silent foreground shell heartbeat、#7053 shell safety tri-state classification、#7172 Plan-mode shell safety routing，以及#11727已合入的producer预算单一决策。
 

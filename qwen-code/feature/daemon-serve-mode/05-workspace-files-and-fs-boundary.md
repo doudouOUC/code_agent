@@ -35,8 +35,8 @@ Mode B 的文件子系统要解决一个本质上敌对的问题：**一个 HTTP
 | PR | 子主题（Wave/PR） | 在本文的作用 |
 | --- | --- | --- |
 | #4250 | FileSystemService 边界（Wave 4 PR 18） | 落地 `paths.ts` 边界解析 + `workspaceFileSystem.ts` 原子写/CAS/TOCTOU 守卫 + `policy.ts`/`errors.ts`；`ResolvedPath` brand。 |
-| #4269 | 安全 workspace 文件读路由（PR 19） | `routes/workspaceFileRead.ts`：`GET /file|/list|/glob|/stat`、`applyReadHeaders`、`parseIntInRange` fail-closed、`workspaceRelative` POSIX 归一。 |
-| #4280 | workspace 文件 write/edit 路由（PR 20） | `routes/workspaceFileWrite.ts`：`POST /file/write|/file/edit`、`mutate({strict:true})`、`expectedHash` CAS、`/file/bytes`。 |
+| #4269 | 安全 workspace 文件读路由（PR 19） | `routes/workspaceFileRead.ts`：`GET /file\|/list\|/glob\|/stat`、`applyReadHeaders`、`parseIntInRange` fail-closed、`workspaceRelative` POSIX 归一。 |
+| #4280 | workspace 文件 write/edit 路由（PR 20） | `routes/workspaceFileWrite.ts`：`POST /file/write\|/file/edit`、`mutate({strict:true})`、`expectedHash` CAS、`/file/bytes`。 |
 | #4279 | 文件路由 follow-up | 读/写路由的边界与审计 fold-in（与 #4269/#4280 同批）。 |
 | #4319 | acp-bridge F1（`BridgeFileSystem` seam） | 把 `BridgeFileSystem` 接口（`packages/acp-bridge/src/bridgeFileSystem.ts`）抬到 bridge 包，给 ACP 子进程侧 fs 调用留注入点。 |
 | #4334 | acp-bridge F1 follow-up（adapter wiring） | `bridgeFileSystemAdapter.ts` 把 ACP `readTextFile`/`writeTextFile` 路由到**同一** `WorkspaceFileSystemFactory`，统一审计 + 信任门 + 路径约束。 |

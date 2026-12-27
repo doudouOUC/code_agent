@@ -1,5 +1,14 @@
 # 上下文压缩技术方案
 
+## Shell残留、未提交恢复与Plan和压缩候选，2026-12-28
+
+手动压缩idle SEALED/released Session仍是候选：要求READY/OPEN、journal/activation/wake水位一致，无park/background/wake/runtime/cleanup或排队工作。claim/preparation预算从原operation/demand起算，未知已接受压缩只等原record证据，不盲重发。
+
+对照main `c147580e271f`；以下状态为本次快照，旧日期段落保留原时点，不代替当前状态。本轮仅核对PR完整diff、changed files、固定head和main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。
+
+- [#22662](https://github.com/QwenLM/qwen-code/pull/22662)（open）：手动压缩只接受resident ACTIVE head，正常空闲SEALED/released Session被拒绝，重建attachment又可能误重提已执行压缩。 完整方案：[[qwen-code/weekly-report/2026-12-21_2026-12-27/implementations/pr-22662|PR #22662]]。
+
+
 > 适用范围：`QwenLM/qwen-code`，`packages/core` + `packages/cli`。
 > 代码锚点格式：`file:symbol`，行号以仓库 `main` 为准（实现已在 PR 之后继续演进，差异在文中标注）。
 

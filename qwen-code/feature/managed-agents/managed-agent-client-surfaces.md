@@ -1,5 +1,21 @@
 # Managed 普通客户端、交互与事件投影
 
+## Shell残留、未提交恢复与Plan和压缩候选，2026-12-28
+
+重命名不启动Harness，stats.unavailable修正transcript-stub文案；document字节基线按PR记录校准，不代表本轮实测。旧版本PR已closed，最终0diff，本页只留历史观察，不能由相同版本推断其合入。
+
+对照main `c147580e271f`；以下状态为本次快照，旧日期段落保留原时点，不代替当前状态。本轮仅核对PR完整diff、changed files、固定head和main，并执行文档/源码静态检查；未运行产品测试、构建/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。
+
+- [#22492](https://github.com/QwenLM/qwen-code/pull/22492)（merged）：原questionsAdmitted一律排除Hook/MCP，使这些Session不能走持久question Action向用户确认。 完整方案：[[qwen-code/weekly-report/2026-12-21_2026-12-27/implementations/pr-22492|PR #22492]]。
+- [#22542](https://github.com/QwenLM/qwen-code/pull/22542)（closed）：此前候选希望独立递增API契约版本号；当前关闭快照的head/base比较已为空，仅保留历史单行变化。 完整方案：[[qwen-code/weekly-report/2026-12-21_2026-12-27/implementations/pr-22542|PR #22542]]。
+- [#22651](https://github.com/QwenLM/qwen-code/pull/22651)（merged）：SQL标题已经持久化，通知一个没有Turn的Session却产生新claim demand，没人消费reservation。 完整方案：[[qwen-code/weekly-report/2026-12-21_2026-12-27/implementations/pr-22651|PR #22651]]。
+- [#22656](https://github.com/QwenLM/qwen-code/pull/22656)（merged）：main的导出JS变化让固定byte baseline落后，预算门禁需要和当前构建输入对齐。 完整方案：[[qwen-code/weekly-report/2026-12-21_2026-12-27/implementations/pr-22656|PR #22656]]。
+- [#22663](https://github.com/QwenLM/qwen-code/pull/22663)（open）：Plan准入按是否有Hook/MCP整体排除，配置owner空闲仍阻止政策修改；Hook allow不能替代用户批准退出Plan。 完整方案：[[qwen-code/weekly-report/2026-12-21_2026-12-27/implementations/pr-22663|PR #22663]]。
+- [#22707](https://github.com/QwenLM/qwen-code/pull/22707)（open）：已有历史的Session末次Turn容量不足未提交时，恢复只看最后SQL终态，找不到Harness可能仍持有的前一input。 完整方案：[[qwen-code/weekly-report/2026-12-21_2026-12-27/implementations/pr-22707|PR #22707]]。
+- [#22730](https://github.com/QwenLM/qwen-code/pull/22730)（merged）：Hosted截断工具响应提示本地输出文件不可靠，模型需从当前Session已提交结果中按页重读完整文本。 完整方案：[[qwen-code/weekly-report/2026-12-21_2026-12-27/implementations/pr-22730|PR #22730]]。
+- [#22748](https://github.com/QwenLM/qwen-code/pull/22748)（merged）：Usage & Time不可用提示沿tokenUsage键被transcript-stubbed，导出/消息bundle得不到正确文案。 完整方案：[[qwen-code/weekly-report/2026-12-21_2026-12-27/implementations/pr-22748|PR #22748]]。
+
+
 ## 保存回复、扩展包降级与导入持久化候选，2026-12-27
 
 北京时间12-26新增14个本人PR；W52累计113个，107 merged / 5 open / 1 closed，对照main `165a77199976`。107个merge commit均在main ancestry内；open按各自固定head，不作main承诺。本节替代较早日期的重叠现状，不改变原PR范围与创建周。
