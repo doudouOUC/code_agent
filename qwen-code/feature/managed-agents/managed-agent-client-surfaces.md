@@ -1,5 +1,18 @@
 # Managed 普通客户端、交互与事件投影
 
+## 平台扩展包、动态模型目录与外部Worker恢复，2026-12-29
+
+batch-get按Session微任务合批、最多20 item ID并共享同ID waiter；逐项limit与明确404旧路由可回单查，单个取消不影响其他waiter。question开关缺省true、false固定进durable定义，直接调用也按denied而非只隐藏声明。
+
+对照main `f085d2da444b`；旧日期段落保留原时点，本段校准当前状态。仅源码及文档静态复核，未执行产品测试、build/typecheck、CI、SQL/进程/provider/浏览器或性能验收。
+
+- [#22790](https://github.com/QwenLM/qwen-code/pull/22790)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22790|PR #22790]]。
+- [#22791](https://github.com/QwenLM/qwen-code/pull/22791)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22791|PR #22791]]。
+- [#22794](https://github.com/QwenLM/qwen-code/pull/22794)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22794|PR #22794]]。
+- [#22806](https://github.com/QwenLM/qwen-code/pull/22806)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22806|PR #22806]]。
+- [#22943](https://github.com/QwenLM/qwen-code/pull/22943)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22943|PR #22943]]。
+
+
 ## W52独立周更复核，2026-12-28
 
 原question准入现在还受Session级结构化问题开关约束；关闭值需Harness支持对应能力。恢复recheck仍面向原公开Turn与原native input，202只是请求被接纳，不等于已ready/清理完毕；未执行浏览器、SDK发布或部署验收。 当前document runtime基线已继续调整为2180518；原两次预算PR的数值保留历史，不是本轮实测。

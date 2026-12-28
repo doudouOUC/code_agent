@@ -1,5 +1,17 @@
 # 权限系统技术方案
 
+## 平台扩展包、动态模型目录与外部Worker恢复，2026-12-29
+
+平台来源的部署身份不把调用方自己的包授权一起绕过；不可运行扩展的profile拒绝创建。环境候选保allowlist/保留名/业务值限制；Session默认替换的operator门禁与输入message原权限不能混为同一API。
+
+对照main `f085d2da444b`；旧日期段落保留原时点，本段校准当前状态。仅源码及文档静态复核，未执行产品测试、build/typecheck、CI、SQL/进程/provider/浏览器或性能验收。
+
+- [#22786](https://github.com/QwenLM/qwen-code/pull/22786)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22786|PR #22786]]。
+- [#22794](https://github.com/QwenLM/qwen-code/pull/22794)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22794|PR #22794]]。
+- [#22813](https://github.com/QwenLM/qwen-code/pull/22813)（open）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22813|PR #22813]]。
+- [#22847](https://github.com/QwenLM/qwen-code/pull/22847)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22847|PR #22847]]。
+
+
 ## W52独立周更复核，2026-12-28
 
 Plan对受支持根profile生效，READY的durable MCP/config owner不阻止只改政策，active/acquiring/releasing继续阻止。公共Plan退出必须用户批准，原只读工具集、revision/SQL Action/CAS边界不变。

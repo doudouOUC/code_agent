@@ -1,5 +1,29 @@
 # qwen-code feature 技术方案
 
+## 平台扩展包、动态模型目录与外部Worker恢复，2026-12-29
+
+W53按12月28日创建窗口新增16个本人PR，15 merged / 1 open。平台包、动态模型目录、批量工具详情与结构化问题开关已合；Shell环境变量仍仅候选。设计、测试夹具和运行时实现分开，不把合入当实测。
+
+对照main `f085d2da444b`；旧日期段落保留原时点，本段校准当前状态。仅源码及文档静态复核，未执行产品测试、build/typecheck、CI、SQL/进程/provider/浏览器或性能验收。
+
+- [#22771](https://github.com/QwenLM/qwen-code/pull/22771)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22771|PR #22771]]。
+- [#22773](https://github.com/QwenLM/qwen-code/pull/22773)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22773|PR #22773]]。
+- [#22780](https://github.com/QwenLM/qwen-code/pull/22780)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22780|PR #22780]]。
+- [#22781](https://github.com/QwenLM/qwen-code/pull/22781)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22781|PR #22781]]。
+- [#22786](https://github.com/QwenLM/qwen-code/pull/22786)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22786|PR #22786]]。
+- [#22790](https://github.com/QwenLM/qwen-code/pull/22790)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22790|PR #22790]]。
+- [#22791](https://github.com/QwenLM/qwen-code/pull/22791)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22791|PR #22791]]。
+- [#22794](https://github.com/QwenLM/qwen-code/pull/22794)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22794|PR #22794]]。
+- [#22806](https://github.com/QwenLM/qwen-code/pull/22806)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22806|PR #22806]]。
+- [#22813](https://github.com/QwenLM/qwen-code/pull/22813)（open）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22813|PR #22813]]。
+- [#22843](https://github.com/QwenLM/qwen-code/pull/22843)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22843|PR #22843]]。
+- [#22845](https://github.com/QwenLM/qwen-code/pull/22845)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22845|PR #22845]]。
+- [#22847](https://github.com/QwenLM/qwen-code/pull/22847)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22847|PR #22847]]。
+- [#22848](https://github.com/QwenLM/qwen-code/pull/22848)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22848|PR #22848]]。
+- [#22864](https://github.com/QwenLM/qwen-code/pull/22864)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22864|PR #22864]]。
+- [#22943](https://github.com/QwenLM/qwen-code/pull/22943)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22943|PR #22943]]。
+
+
 ## W52独立周更复核，2026-12-28
 
 独立按北京时间12月21日至27日创建周重新分页1000候选并过滤，集合仍127个本人PR：124 merged / 1 open / 2 closed，124个merge commit均可证明在当前main。四个原候选已合，只有Session导入持久化仍open；关闭方案仅留历史，不计为实现。

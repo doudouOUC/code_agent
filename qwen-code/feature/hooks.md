@@ -1,5 +1,18 @@
 # Hooks / submitted prompt provenance 与命令进程生命周期
 
+## 平台扩展包、动态模型目录与外部Worker恢复，2026-12-29
+
+平台Hook/MCP通过固定扩展包交付；chart external模式仍推迟。HTTP Hook仅检查已知metadata地址与请求前解析时点，不能把文档注释当新安全保护，Worker网络策略仍是边界；预发矩阵未在本轮执行。
+
+对照main `f085d2da444b`；旧日期段落保留原时点，本段校准当前状态。仅源码及文档静态复核，未执行产品测试、build/typecheck、CI、SQL/进程/provider/浏览器或性能验收。
+
+- [#22781](https://github.com/QwenLM/qwen-code/pull/22781)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22781|PR #22781]]。
+- [#22786](https://github.com/QwenLM/qwen-code/pull/22786)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22786|PR #22786]]。
+- [#22794](https://github.com/QwenLM/qwen-code/pull/22794)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22794|PR #22794]]。
+- [#22847](https://github.com/QwenLM/qwen-code/pull/22847)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22847|PR #22847]]。
+- [#22848](https://github.com/QwenLM/qwen-code/pull/22848)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22848|PR #22848]]。
+
+
 ## W52独立周更复核，2026-12-28
 
 公共question/exit_plan_mode为humanOnly，PermissionRequest allow不能代答或改写审批负载。Plan对activation Hook owner的窄live例外不放开冷接管/停靠；私网HTTP Hook只增加显式开关，不删除URL allowlist。

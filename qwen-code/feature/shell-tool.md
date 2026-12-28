@@ -1,5 +1,16 @@
 # Shell 工具执行语义技术方案
 
+## 平台扩展包、动态模型目录与外部Worker恢复，2026-12-29
+
+存活Worker上的原Shell由新的Broker接过过期dispatch并继续观察，state/generation不重置、不再执行命令。永久容器丢失另需provider证明。环境候选用ALS复制Shell/Monitor子环境、不改全局process.env，且不能当秘密通道。
+
+对照main `f085d2da444b`；旧日期段落保留原时点，本段校准当前状态。仅源码及文档静态复核，未执行产品测试、build/typecheck、CI、SQL/进程/provider/浏览器或性能验收。
+
+- [#22773](https://github.com/QwenLM/qwen-code/pull/22773)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22773|PR #22773]]。
+- [#22813](https://github.com/QwenLM/qwen-code/pull/22813)（open）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22813|PR #22813]]。
+- [#22864](https://github.com/QwenLM/qwen-code/pull/22864)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22864|PR #22864]]。
+
+
 ## Shell残留、未提交恢复与Plan和压缩候选，2026-12-28
 
 raw capture在原命令退出而输出未闭合时只对原group发TERM/KILL并再drain，提示后台进程重定向输出。独立setsid不在清理范围，因此operator故障fixture改用setsid仍可制造未知结果；没有本轮真实进程验证。

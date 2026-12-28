@@ -1,5 +1,15 @@
 # Managed Session：记录格式、提交与协议限额
 
+## 平台扩展包、动态模型目录与外部Worker恢复，2026-12-29
+
+目录更新在新工作时重验模型/effort，并把上下文窗口和能力冻结到Turn/压缩请求；不追溯改旧Turn。环境候选也区分Session默认与原input/Turn冻结值，值是可读业务数据，不是凭据存储。
+
+对照main `f085d2da444b`；旧日期段落保留原时点，本段校准当前状态。仅源码及文档静态复核，未执行产品测试、build/typecheck、CI、SQL/进程/provider/浏览器或性能验收。
+
+- [#22790](https://github.com/QwenLM/qwen-code/pull/22790)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22790|PR #22790]]。
+- [#22813](https://github.com/QwenLM/qwen-code/pull/22813)（open）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22813|PR #22813]]。
+
+
 ## W52独立周更复核，2026-12-28
 
 导入候选仍是原head的持久任务、public batch checkpoint和直接详情资源引用观察；没有因周更而变成完整上传/分派/回调链路。main新增的问题开关迁移与导入候选不同，旧V1至V13基线仅保历史时点。

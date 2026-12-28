@@ -1,5 +1,21 @@
 # Managed Agent：有效配置、初始化、Skills、MCP 与 Hooks
 
+## 平台扩展包、动态模型目录与外部Worker恢复，2026-12-29
+
+平台来源文件在启动读清单/设置/digest，嵌入可自供唯一SPI；非空平台包缺扩展enabled或配置归档存储拒绝启动。动态模型目录由operator内部接口维护，目录不携带provider凭据，也不任意启用不明确gateway。
+
+对照main `f085d2da444b`；旧日期段落保留原时点，本段校准当前状态。仅源码及文档静态复核，未执行产品测试、build/typecheck、CI、SQL/进程/provider/浏览器或性能验收。
+
+- [#22781](https://github.com/QwenLM/qwen-code/pull/22781)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22781|PR #22781]]。
+- [#22786](https://github.com/QwenLM/qwen-code/pull/22786)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22786|PR #22786]]。
+- [#22790](https://github.com/QwenLM/qwen-code/pull/22790)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22790|PR #22790]]。
+- [#22794](https://github.com/QwenLM/qwen-code/pull/22794)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22794|PR #22794]]。
+- [#22813](https://github.com/QwenLM/qwen-code/pull/22813)（open）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22813|PR #22813]]。
+- [#22843](https://github.com/QwenLM/qwen-code/pull/22843)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22843|PR #22843]]。
+- [#22847](https://github.com/QwenLM/qwen-code/pull/22847)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22847|PR #22847]]。
+- [#22848](https://github.com/QwenLM/qwen-code/pull/22848)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22848|PR #22848]]。
+
+
 ## W52独立周更复核，2026-12-28
 
 Hosted私网Hook需环境值严格为'true'，未设置则不允许；通用HookRunner省略新增参数时才从Config取策略，精确URL allowlist不变。Plan与压缩虽已合入，仍受原profile、owner及idle debt门禁；后续main的askUserQuestionEnabled是额外Session开关，不与这些能力混为一项。

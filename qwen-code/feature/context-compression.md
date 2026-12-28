@@ -1,5 +1,14 @@
 # 上下文压缩技术方案
 
+## 平台扩展包、动态模型目录与外部Worker恢复，2026-12-29
+
+模型目录的窗口与显式配置取较小值，压缩携相同模型选择；v2 policy pin加入窗口，旧v1继续按兼容规则验证。目录变化不是覆盖已保存压缩请求或忽略原provider/policy pin。
+
+对照main `f085d2da444b`；旧日期段落保留原时点，本段校准当前状态。仅源码及文档静态复核，未执行产品测试、build/typecheck、CI、SQL/进程/provider/浏览器或性能验收。
+
+- [#22790](https://github.com/QwenLM/qwen-code/pull/22790)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22790|PR #22790]]。
+
+
 ## W52独立周更复核，2026-12-28
 
 手动压缩idle SEALED/released Session已合入：需READY/OPEN、revision及activation/wake水位一致，且无active/queued/claimed消息、Hook/Action/history/recovery/runtime/cleanup债务。未知是否已接受时继续等待原记录，不盲重发；本轮仅源码与文档检查。
