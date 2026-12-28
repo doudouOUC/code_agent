@@ -1,5 +1,16 @@
 # Managed Agent 存储、事件与会话恢复设计
 
+## W52独立周更复核，2026-12-28
+
+当前main迁移V1至V14、共68表；V14新增Session结构化问题开关，缺省1。open导入方案仍提出自己的V14并复用operation/receipt，不能把main同编号迁移当作导入落地或已完成兼容。
+
+对照main `aec49460549d`；旧日期段落保留原时点，本段校准当前状态。仅核对固定head、完整diff/changed files、main及文档/源码静态检查；未运行产品测试、build/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。
+
+- [#22497](https://github.com/QwenLM/qwen-code/pull/22497)（open）：[[qwen-code/weekly-report/2026-12-21_2026-12-27/implementations/pr-22497|PR #22497]]。
+- [#22662](https://github.com/QwenLM/qwen-code/pull/22662)（merged）：[[qwen-code/weekly-report/2026-12-21_2026-12-27/implementations/pr-22662|PR #22662]]。
+- [#22707](https://github.com/QwenLM/qwen-code/pull/22707)（merged）：[[qwen-code/weekly-report/2026-12-21_2026-12-27/implementations/pr-22707|PR #22707]]。
+
+
 ## Shell残留、未提交恢复与Plan和压缩候选，2026-12-28
 
 固定main迁移为V1至V13、共68表；既有Session导入V14仍open，不因文档复核变成已交付。新恢复候选联合submission mark/event epoch和journal admission；当前SQL终态不是原生terminal证明，保tenant/Session/head及worktree边界。

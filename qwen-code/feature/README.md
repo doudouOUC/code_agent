@@ -1,5 +1,21 @@
 # qwen-code feature 技术方案
 
+## W52独立周更复核，2026-12-28
+
+独立按北京时间12月21日至27日创建周重新分页1000候选并过滤，集合仍127个本人PR：124 merged / 1 open / 2 closed，124个merge commit均可证明在当前main。四个原候选已合，只有Session导入持久化仍open；关闭方案仅留历史，不计为实现。
+
+对照main `aec49460549d`；旧日期段落保留原时点，本段校准当前状态。仅核对固定head、完整diff/changed files、main及文档/源码静态检查；未运行产品测试、build/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。
+
+- [#22492](https://github.com/QwenLM/qwen-code/pull/22492)（merged）：[[qwen-code/weekly-report/2026-12-21_2026-12-27/implementations/pr-22492|PR #22492]]。
+- [#22497](https://github.com/QwenLM/qwen-code/pull/22497)（open）：[[qwen-code/weekly-report/2026-12-21_2026-12-27/implementations/pr-22497|PR #22497]]。
+- [#22656](https://github.com/QwenLM/qwen-code/pull/22656)（merged）：[[qwen-code/weekly-report/2026-12-21_2026-12-27/implementations/pr-22656|PR #22656]]。
+- [#22662](https://github.com/QwenLM/qwen-code/pull/22662)（merged）：[[qwen-code/weekly-report/2026-12-21_2026-12-27/implementations/pr-22662|PR #22662]]。
+- [#22663](https://github.com/QwenLM/qwen-code/pull/22663)（merged）：[[qwen-code/weekly-report/2026-12-21_2026-12-27/implementations/pr-22663|PR #22663]]。
+- [#22707](https://github.com/QwenLM/qwen-code/pull/22707)（merged）：[[qwen-code/weekly-report/2026-12-21_2026-12-27/implementations/pr-22707|PR #22707]]。
+- [#22714](https://github.com/QwenLM/qwen-code/pull/22714)（merged）：[[qwen-code/weekly-report/2026-12-21_2026-12-27/implementations/pr-22714|PR #22714]]。
+- [#22748](https://github.com/QwenLM/qwen-code/pull/22748)（merged）：[[qwen-code/weekly-report/2026-12-21_2026-12-27/implementations/pr-22748|PR #22748]]。
+
+
 ## Shell残留、未提交恢复与Plan和压缩候选，2026-12-28
 
 新增14个，10 merged/4 open。Hook/MCP问答、stopped writer与截断回复恢复由候选转为已合；工具结果引用在实时复核时也已合入。版本PR关闭且最终diff为空。主干补Shell group残留清理、工具未答复观察、初始未claim恢复及claim撤销；Plan、手动压缩、后续未claim和私网Hooks仍各自候选。

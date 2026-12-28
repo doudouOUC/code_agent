@@ -1,5 +1,18 @@
 # Managed Agent：有效配置、初始化、Skills、MCP 与 Hooks
 
+## W52独立周更复核，2026-12-28
+
+Hosted私网Hook需环境值严格为'true'，未设置则不允许；通用HookRunner省略新增参数时才从Config取策略，精确URL allowlist不变。Plan与压缩虽已合入，仍受原profile、owner及idle debt门禁；后续main的askUserQuestionEnabled是额外Session开关，不与这些能力混为一项。
+
+对照main `aec49460549d`；旧日期段落保留原时点，本段校准当前状态。仅核对固定head、完整diff/changed files、main及文档/源码静态检查；未运行产品测试、build/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。
+
+- [#22492](https://github.com/QwenLM/qwen-code/pull/22492)（merged）：[[qwen-code/weekly-report/2026-12-21_2026-12-27/implementations/pr-22492|PR #22492]]。
+- [#22497](https://github.com/QwenLM/qwen-code/pull/22497)（open）：[[qwen-code/weekly-report/2026-12-21_2026-12-27/implementations/pr-22497|PR #22497]]。
+- [#22662](https://github.com/QwenLM/qwen-code/pull/22662)（merged）：[[qwen-code/weekly-report/2026-12-21_2026-12-27/implementations/pr-22662|PR #22662]]。
+- [#22663](https://github.com/QwenLM/qwen-code/pull/22663)（merged）：[[qwen-code/weekly-report/2026-12-21_2026-12-27/implementations/pr-22663|PR #22663]]。
+- [#22714](https://github.com/QwenLM/qwen-code/pull/22714)（merged）：[[qwen-code/weekly-report/2026-12-21_2026-12-27/implementations/pr-22714|PR #22714]]。
+
+
 ## Shell残留、未提交恢复与Plan和压缩候选，2026-12-28
 
 Hook/MCP question已合，只有用户可答，顺序Hook也不能用allow改写后续看到的问题。Plan模式和idle-suspended压缩分别仍候选；配置Runtime owner的READY例外不扩为任意active owner。私网HTTP Hook开关仍候选且仅字面true。

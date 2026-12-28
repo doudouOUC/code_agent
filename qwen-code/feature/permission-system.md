@@ -1,5 +1,16 @@
 # 权限系统技术方案
 
+## W52独立周更复核，2026-12-28
+
+Plan对受支持根profile生效，READY的durable MCP/config owner不阻止只改政策，active/acquiring/releasing继续阻止。公共Plan退出必须用户批准，原只读工具集、revision/SQL Action/CAS边界不变。
+
+对照main `aec49460549d`；旧日期段落保留原时点，本段校准当前状态。仅核对固定head、完整diff/changed files、main及文档/源码静态检查；未运行产品测试、build/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。
+
+- [#22492](https://github.com/QwenLM/qwen-code/pull/22492)（merged）：[[qwen-code/weekly-report/2026-12-21_2026-12-27/implementations/pr-22492|PR #22492]]。
+- [#22663](https://github.com/QwenLM/qwen-code/pull/22663)（merged）：[[qwen-code/weekly-report/2026-12-21_2026-12-27/implementations/pr-22663|PR #22663]]。
+- [#22714](https://github.com/QwenLM/qwen-code/pull/22714)（merged）：[[qwen-code/weekly-report/2026-12-21_2026-12-27/implementations/pr-22714|PR #22714]]。
+
+
 ## Shell残留、未提交恢复与Plan和压缩候选，2026-12-28
 
 Plan候选保根profile、原revision和SQL Action；公共exit_plan_mode为humanOnly，Hook allow不代批准，active/acquiring/releasing Runtime继续阻止政策变更。私网Hook候选保URL allowlist，不是默认撤SSRF边界。

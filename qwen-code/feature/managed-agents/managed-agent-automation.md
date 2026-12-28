@@ -1,5 +1,16 @@
 # Managed 自动任务、Channels 与子任务交付
 
+## W52独立周更复核，2026-12-28
+
+claim不足从未提交的首次/后续Turn继续路径已合入，但分别校验pristine初态或原native input证据。空闲压缩也沿原operation/demand截止计算，已经可能执行的工作不会因重试重新起预算或再提交。
+
+对照main `aec49460549d`；旧日期段落保留原时点，本段校准当前状态。仅核对固定head、完整diff/changed files、main及文档/源码静态检查；未运行产品测试、build/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。
+
+- [#22497](https://github.com/QwenLM/qwen-code/pull/22497)（open）：[[qwen-code/weekly-report/2026-12-21_2026-12-27/implementations/pr-22497|PR #22497]]。
+- [#22662](https://github.com/QwenLM/qwen-code/pull/22662)（merged）：[[qwen-code/weekly-report/2026-12-21_2026-12-27/implementations/pr-22662|PR #22662]]。
+- [#22707](https://github.com/QwenLM/qwen-code/pull/22707)（merged）：[[qwen-code/weekly-report/2026-12-21_2026-12-27/implementations/pr-22707|PR #22707]]。
+
+
 ## Shell残留、未提交恢复与Plan和压缩候选，2026-12-28
 
 无人等的空Session reservation过完整窗口后撤demand，活跃/有journal/lifecycle不走该例外。初始capacity失败可在严格初态继续；后续Turn失败恢复仍open。状态观察/重试预算不等于工具可重执行或退出完成保证。

@@ -1,5 +1,19 @@
 # Managed 普通客户端、交互与事件投影
 
+## W52独立周更复核，2026-12-28
+
+原question准入现在还受Session级结构化问题开关约束；关闭值需Harness支持对应能力。恢复recheck仍面向原公开Turn与原native input，202只是请求被接纳，不等于已ready/清理完毕；未执行浏览器、SDK发布或部署验收。 当前document runtime基线已继续调整为2180518；原两次预算PR的数值保留历史，不是本轮实测。
+
+对照main `aec49460549d`；旧日期段落保留原时点，本段校准当前状态。仅核对固定head、完整diff/changed files、main及文档/源码静态检查；未运行产品测试、build/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。
+
+- [#22492](https://github.com/QwenLM/qwen-code/pull/22492)（merged）：[[qwen-code/weekly-report/2026-12-21_2026-12-27/implementations/pr-22492|PR #22492]]。
+- [#22497](https://github.com/QwenLM/qwen-code/pull/22497)（open）：[[qwen-code/weekly-report/2026-12-21_2026-12-27/implementations/pr-22497|PR #22497]]。
+- [#22656](https://github.com/QwenLM/qwen-code/pull/22656)（merged）：[[qwen-code/weekly-report/2026-12-21_2026-12-27/implementations/pr-22656|PR #22656]]。
+- [#22663](https://github.com/QwenLM/qwen-code/pull/22663)（merged）：[[qwen-code/weekly-report/2026-12-21_2026-12-27/implementations/pr-22663|PR #22663]]。
+- [#22707](https://github.com/QwenLM/qwen-code/pull/22707)（merged）：[[qwen-code/weekly-report/2026-12-21_2026-12-27/implementations/pr-22707|PR #22707]]。
+- [#22748](https://github.com/QwenLM/qwen-code/pull/22748)（merged）：[[qwen-code/weekly-report/2026-12-21_2026-12-27/implementations/pr-22748|PR #22748]]。
+
+
 ## Shell残留、未提交恢复与Plan和压缩候选，2026-12-28
 
 重命名不启动Harness，stats.unavailable修正transcript-stub文案；document字节基线按PR记录校准，不代表本轮实测。旧版本PR已closed，最终0diff，本页只留历史观察，不能由相同版本推断其合入。

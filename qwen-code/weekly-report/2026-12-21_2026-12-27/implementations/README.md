@@ -1,5 +1,7 @@
 # 2026-12-21 ~ 2026-12-27 PR 实现文档
 
+> W52周更于2026-12-28周一上午独立核验完整创建集合：127个，124 merged / 1 open / 2 closed；对照main `aec49460549d`，不按后续合入时间补收。
+
 | PR | 状态 | 标题 | 实现文档 |
 |---|---|---|---|
 | [#21693](https://github.com/QwenLM/qwen-code/pull/21693) | merged | perf(managed-agent): issue fewer statements per journal commit | [pr-21693.md](pr-21693.md) |
@@ -122,11 +124,11 @@
 | [#22655](https://github.com/QwenLM/qwen-code/pull/22655) | merged | fix(managed-agent): Stop reserving a Session nobody waits for | [pr-22655.md](pr-22655.md) |
 | [#22656](https://github.com/QwenLM/qwen-code/pull/22656) | merged | fix(web-templates): re-track document export runtime byte budget for main | [pr-22656.md](pr-22656.md) |
 | [#22659](https://github.com/QwenLM/qwen-code/pull/22659) | merged | fix(serve): load an idle Session again once its writes stopped | [pr-22659.md](pr-22659.md) |
-| [#22662](https://github.com/QwenLM/qwen-code/pull/22662) | open | feat(managed-agent): allow manual context compression after idle suspension | [pr-22662.md](pr-22662.md) |
-| [#22663](https://github.com/QwenLM/qwen-code/pull/22663) | open | feat(managed-agent): support Plan mode in Hosted Sessions with Hooks or MCP | [pr-22663.md](pr-22663.md) |
-| [#22707](https://github.com/QwenLM/qwen-code/pull/22707) | open | fix(managed-agent): Let a Session continue after a later Turn was never claimed | [pr-22707.md](pr-22707.md) |
+| [#22662](https://github.com/QwenLM/qwen-code/pull/22662) | merged | feat(managed-agent): allow manual context compression after idle suspension | [pr-22662.md](pr-22662.md) |
+| [#22663](https://github.com/QwenLM/qwen-code/pull/22663) | merged | feat(managed-agent): support Plan mode in Hosted Sessions with Hooks or MCP | [pr-22663.md](pr-22663.md) |
+| [#22707](https://github.com/QwenLM/qwen-code/pull/22707) | merged | fix(managed-agent): Let a Session continue after a later Turn was never claimed | [pr-22707.md](pr-22707.md) |
 | [#22713](https://github.com/QwenLM/qwen-code/pull/22713) | merged | test(managed-agent): Repair the operator recovery test after Shell leftovers are stopped | [pr-22713.md](pr-22713.md) |
-| [#22714](https://github.com/QwenLM/qwen-code/pull/22714) | open | feat(serve): Let HTTP Hooks on Hosted Workers reach private networks | [pr-22714.md](pr-22714.md) |
+| [#22714](https://github.com/QwenLM/qwen-code/pull/22714) | merged | feat(serve): Let HTTP Hooks on Hosted Workers reach private networks | [pr-22714.md](pr-22714.md) |
 | [#22730](https://github.com/QwenLM/qwen-code/pull/22730) | merged | fix(serve,core): support Session-scoped tool-result references in Hosted read_file | [pr-22730.md](pr-22730.md) |
 | [#22748](https://github.com/QwenLM/qwen-code/pull/22748) | merged | fix(web-shell): keep Usage & Time copy out of the transcript bundle | [pr-22748.md](pr-22748.md) |
 

@@ -1,5 +1,14 @@
 # Managed Session：记录格式、提交与协议限额
 
+## W52独立周更复核，2026-12-28
+
+导入候选仍是原head的持久任务、public batch checkpoint和直接详情资源引用观察；没有因周更而变成完整上传/分派/回调链路。main新增的问题开关迁移与导入候选不同，旧V1至V13基线仅保历史时点。
+
+对照main `aec49460549d`；旧日期段落保留原时点，本段校准当前状态。仅核对固定head、完整diff/changed files、main及文档/源码静态检查；未运行产品测试、build/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。
+
+- [#22497](https://github.com/QwenLM/qwen-code/pull/22497)（open）：[[qwen-code/weekly-report/2026-12-21_2026-12-27/implementations/pr-22497|PR #22497]]。
+
+
 ## Shell残留、未提交恢复与Plan和压缩候选，2026-12-28
 
 已合入恢复继续用Store确认durableSequence，不把被拒绝held batch的内存水位当持久progress；取消重开writer后原pusher按旧cursor在新Session续推。已合入的结果引用只回读本Session已提交tool_result并验证digest，不是通用文件URL或零IO。

@@ -1,5 +1,14 @@
 # 上下文压缩技术方案
 
+## W52独立周更复核，2026-12-28
+
+手动压缩idle SEALED/released Session已合入：需READY/OPEN、revision及activation/wake水位一致，且无active/queued/claimed消息、Hook/Action/history/recovery/runtime/cleanup债务。未知是否已接受时继续等待原记录，不盲重发；本轮仅源码与文档检查。
+
+对照main `aec49460549d`；旧日期段落保留原时点，本段校准当前状态。仅核对固定head、完整diff/changed files、main及文档/源码静态检查；未运行产品测试、build/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。
+
+- [#22662](https://github.com/QwenLM/qwen-code/pull/22662)（merged）：[[qwen-code/weekly-report/2026-12-21_2026-12-27/implementations/pr-22662|PR #22662]]。
+
+
 ## Shell残留、未提交恢复与Plan和压缩候选，2026-12-28
 
 手动压缩idle SEALED/released Session仍是候选：要求READY/OPEN、journal/activation/wake水位一致，无park/background/wake/runtime/cleanup或排队工作。claim/preparation预算从原operation/demand起算，未知已接受压缩只等原record证据，不盲重发。

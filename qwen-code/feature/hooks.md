@@ -1,5 +1,16 @@
 # Hooks / submitted prompt provenance 与命令进程生命周期
 
+## W52独立周更复核，2026-12-28
+
+公共question/exit_plan_mode为humanOnly，PermissionRequest allow不能代答或改写审批负载。Plan对activation Hook owner的窄live例外不放开冷接管/停靠；私网HTTP Hook只增加显式开关，不删除URL allowlist。
+
+对照main `aec49460549d`；旧日期段落保留原时点，本段校准当前状态。仅核对固定head、完整diff/changed files、main及文档/源码静态检查；未运行产品测试、build/typecheck、CI、MySQL、Hosted、OSS、RocketMQ、Helm/Kubernetes、provider、浏览器或性能验收。
+
+- [#22492](https://github.com/QwenLM/qwen-code/pull/22492)（merged）：[[qwen-code/weekly-report/2026-12-21_2026-12-27/implementations/pr-22492|PR #22492]]。
+- [#22663](https://github.com/QwenLM/qwen-code/pull/22663)（merged）：[[qwen-code/weekly-report/2026-12-21_2026-12-27/implementations/pr-22663|PR #22663]]。
+- [#22714](https://github.com/QwenLM/qwen-code/pull/22714)（merged）：[[qwen-code/weekly-report/2026-12-21_2026-12-27/implementations/pr-22714|PR #22714]]。
+
+
 ## Shell残留、未提交恢复与Plan和压缩候选，2026-12-28
 
 问答和截断模型回复恢复已合：pending Hook或保存请求之后创建Hook的证据都阻止再请求并记录跳过原因，PermissionRequest allow不可代用户回答。Plan exit humanOnly、activation owner live验证及私网回调都是open增量，不混为主干。
