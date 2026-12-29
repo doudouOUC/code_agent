@@ -1,5 +1,15 @@
 # 权限系统技术方案
 
+## 恢复阻塞通知、Worker迁移与Shell环境最终范围，2026-12-30
+
+环境键的Core/settings共享拒绝规则与Java固定fixture对齐，普通业务值仍以明文存储且由Session读权限保护。委派设计要求同tenant、所有者及Turn提交人的双主体授权、精确Turn与新目标Session的收紧模式，尚未实现，不可当现有跨Workspace授权入口。
+
+对照main `84d61dcd9d54`；旧日期段落保留原时点，本段校准当前状态。仅源码及文档静态复核，未执行产品测试、build/typecheck、CI、SQL/进程/provider/浏览器或性能验收。
+
+- [#22813](https://github.com/QwenLM/qwen-code/pull/22813)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22813|PR #22813]]。
+- [#23118](https://github.com/QwenLM/qwen-code/pull/23118)（open）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23118|PR #23118]]。
+
+
 ## 平台扩展包、动态模型目录与外部Worker恢复，2026-12-29
 
 平台来源的部署身份不把调用方自己的包授权一起绕过；不可运行扩展的profile拒绝创建。环境候选保allowlist/保留名/业务值限制；Session默认替换的operator门禁与输入message原权限不能混为同一API。

@@ -1,5 +1,19 @@
 # Managed 自动任务、Channels 与子任务交付
 
+## 恢复阻塞通知、Worker迁移与Shell环境最终范围，2026-12-30
+
+后继Worker迁移仅新prompt入口启用；跨Workspace新Session、精确Turn取消和sent结果通知仍是设计计划，首片不排目标FIFO，按Session ID跟进及是否需要队列留Slice 2。不能用原同Workspace子Agent能力代替；带平台pin的公共子Agent限制仍保留。
+
+对照main `84d61dcd9d54`；旧日期段落保留原时点，本段校准当前状态。仅源码及文档静态复核，未执行产品测试、build/typecheck、CI、SQL/进程/provider/浏览器或性能验收。
+
+- [#22813](https://github.com/QwenLM/qwen-code/pull/22813)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22813|PR #22813]]。
+- [#22864](https://github.com/QwenLM/qwen-code/pull/22864)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22864|PR #22864]]。
+- [#22956](https://github.com/QwenLM/qwen-code/pull/22956)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22956|PR #22956]]。
+- [#22959](https://github.com/QwenLM/qwen-code/pull/22959)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22959|PR #22959]]。
+- [#22970](https://github.com/QwenLM/qwen-code/pull/22970)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22970|PR #22970]]。
+- [#23118](https://github.com/QwenLM/qwen-code/pull/23118)（open）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23118|PR #23118]]。
+
+
 ## 平台扩展包、动态模型目录与外部Worker恢复，2026-12-29
 
 平台pin不能被空列表或后续完整选择删除；导入或初始配置失败则拒绝该创建请求。带平台pin的新Session关闭公共子Agent以避免漏平台Hook，不是全局关闭子Agent。未知原工具仍不重执行；容器替换需正证明，不是任意探测失败。

@@ -1,5 +1,17 @@
 # SDK (Python / TypeScript / Java) 技术方案
 
+## 恢复阻塞通知、Worker迁移与Shell环境最终范围，2026-12-30
+
+Shell环境字段与shell-environment/1已随最终diff进入main；仍需部署allowlist与支持的Worker。新增恢复事件为非终态，数据只含Turn ID和code；API契约合入不代表SDK已发行或实际进程验收。
+
+对照main `84d61dcd9d54`；旧日期段落保留原时点，本段校准当前状态。仅源码及文档静态复核，未执行产品测试、build/typecheck、CI、SQL/进程/provider/浏览器或性能验收。
+
+- [#22790](https://github.com/QwenLM/qwen-code/pull/22790)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22790|PR #22790]]。
+- [#22813](https://github.com/QwenLM/qwen-code/pull/22813)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22813|PR #22813]]。
+- [#22950](https://github.com/QwenLM/qwen-code/pull/22950)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22950|PR #22950]]。
+- [#22956](https://github.com/QwenLM/qwen-code/pull/22956)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22956|PR #22956]]。
+
+
 ## 平台扩展包、动态模型目录与外部Worker恢复，2026-12-29
 
 Java SDK可选模型窗口/reasoning/hostCatalog及question开关沿create/load/Turn请求传递，不是SDK发行证明。环境字段和旧Worker拒绝marker仍只在open head，不能写成现有SDK保证。

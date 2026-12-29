@@ -1,5 +1,16 @@
 # Managed 普通客户端、交互与事件投影
 
+## 恢复阻塞通知、Worker迁移与Shell环境最终范围，2026-12-30
+
+WebShell将turn.recovery_blocked映射context_changed并刷新恢复查询，不造终态。发布Agent可见模型options放开了内建ID限制；委派目标ID、精确取消与跨WorkspaceAction边界仍只有设计。
+
+对照main `84d61dcd9d54`；旧日期段落保留原时点，本段校准当前状态。仅源码及文档静态复核，未执行产品测试、build/typecheck、CI、SQL/进程/provider/浏览器或性能验收。
+
+- [#22790](https://github.com/QwenLM/qwen-code/pull/22790)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22790|PR #22790]]。
+- [#22950](https://github.com/QwenLM/qwen-code/pull/22950)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22950|PR #22950]]。
+- [#22956](https://github.com/QwenLM/qwen-code/pull/22956)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22956|PR #22956]]。
+
+
 ## 平台扩展包、动态模型目录与外部Worker恢复，2026-12-29
 
 batch-get按Session微任务合批、最多20 item ID并共享同ID waiter；逐项limit与明确404旧路由可回单查，单个取消不影响其他waiter。question开关缺省true、false固定进durable定义，直接调用也按denied而非只隐藏声明。

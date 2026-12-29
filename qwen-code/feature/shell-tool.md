@@ -1,5 +1,17 @@
 # Shell 工具执行语义技术方案
 
+## 恢复阻塞通知、Worker迁移与Shell环境最终范围，2026-12-30
+
+最终环境规则共享不可信子进程键校验，ALS只复制Shell/Monitor子环境，不改全局process.env。无监督能力的扩展Worker在Harness提前拒绝background/Monitor；不扩散为所有external Worker禁令。
+
+对照main `84d61dcd9d54`；旧日期段落保留原时点，本段校准当前状态。仅源码及文档静态复核，未执行产品测试、build/typecheck、CI、SQL/进程/provider/浏览器或性能验收。
+
+- [#22813](https://github.com/QwenLM/qwen-code/pull/22813)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22813|PR #22813]]。
+- [#22864](https://github.com/QwenLM/qwen-code/pull/22864)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22864|PR #22864]]。
+- [#22959](https://github.com/QwenLM/qwen-code/pull/22959)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22959|PR #22959]]。
+- [#22970](https://github.com/QwenLM/qwen-code/pull/22970)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22970|PR #22970]]。
+
+
 ## 平台扩展包、动态模型目录与外部Worker恢复，2026-12-29
 
 存活Worker上的原Shell由新的Broker接过过期dispatch并继续观察，state/generation不重置、不再执行命令。永久容器丢失另需provider证明。环境候选用ALS复制Shell/Monitor子环境、不改全局process.env，且不能当秘密通道。

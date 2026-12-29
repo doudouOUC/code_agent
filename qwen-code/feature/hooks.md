@@ -1,5 +1,14 @@
 # Hooks / submitted prompt provenance 与命令进程生命周期
 
+## 恢复阻塞通知、Worker迁移与Shell环境最终范围，2026-12-30
+
+带终止证明时先为旧MCP连接提交释放，再记录新root和新Hook/MCP owner。取消或已有结算证据的Hook可收尾，未见证的效果不因换Worker变成成功；同一固定包按原revision恢复到后继Runtime。
+
+对照main `84d61dcd9d54`；旧日期段落保留原时点，本段校准当前状态。仅源码及文档静态复核，未执行产品测试、build/typecheck、CI、SQL/进程/provider/浏览器或性能验收。
+
+- [#22959](https://github.com/QwenLM/qwen-code/pull/22959)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22959|PR #22959]]。
+
+
 ## 平台扩展包、动态模型目录与外部Worker恢复，2026-12-29
 
 平台Hook/MCP通过固定扩展包交付；chart external模式仍推迟。HTTP Hook仅检查已知metadata地址与请求前解析时点，不能把文档注释当新安全保护，Worker网络策略仍是边界；预发矩阵未在本轮执行。

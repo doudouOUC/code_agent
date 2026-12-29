@@ -11,12 +11,17 @@
 | [#22791](https://github.com/QwenLM/qwen-code/pull/22791) | merged | feat(managed-agent,web-shell): batch tool call detail queries by item ID | [pr-22791.md](pr-22791.md) |
 | [#22794](https://github.com/QwenLM/qwen-code/pull/22794) | merged | feat(managed-agent): allow disabling ask_user_question per session | [pr-22794.md](pr-22794.md) |
 | [#22806](https://github.com/QwenLM/qwen-code/pull/22806) | merged | fix(managed-agent): Limit Session reads that ask a silent Harness | [pr-22806.md](pr-22806.md) |
-| [#22813](https://github.com/QwenLM/qwen-code/pull/22813) | open | feat(managed-agent): add Session and Turn environment variables for Shell tools | [pr-22813.md](pr-22813.md) |
+| [#22813](https://github.com/QwenLM/qwen-code/pull/22813) | merged | feat(managed-agent): add Session and Turn environment variables for Shell tools | [pr-22813.md](pr-22813.md) |
 | [#22843](https://github.com/QwenLM/qwen-code/pull/22843) | merged | test(managed-agent): repair connector tests after the question control | [pr-22843.md](pr-22843.md) |
 | [#22845](https://github.com/QwenLM/qwen-code/pull/22845) | merged | test(serve): Keep storage restore tests off randomly assigned ports | [pr-22845.md](pr-22845.md) |
 | [#22847](https://github.com/QwenLM/qwen-code/pull/22847) | merged | docs(managed-agent): plan platform packages for embedding hosts | [pr-22847.md](pr-22847.md) |
 | [#22848](https://github.com/QwenLM/qwen-code/pull/22848) | merged | fix(managed-agent): refuse to start when platform packages cannot be stored | [pr-22848.md](pr-22848.md) |
 | [#22864](https://github.com/QwenLM/qwen-code/pull/22864) | merged | feat(managed-agent): Replace an external Worker whose container is gone for good | [pr-22864.md](pr-22864.md) |
 | [#22943](https://github.com/QwenLM/qwen-code/pull/22943) | merged | fix(managed-agent): Let a recovery recheck wait for a slow Harness | [pr-22943.md](pr-22943.md) |
+| [#22950](https://github.com/QwenLM/qwen-code/pull/22950) | merged | feat(managed-agent): Tell clients when a Turn is blocked on recovery | [pr-22950.md](pr-22950.md) |
+| [#22956](https://github.com/QwenLM/qwen-code/pull/22956) | merged | feat(managed-agent): Let published agents start on a catalog model | [pr-22956.md](pr-22956.md) |
+| [#22959](https://github.com/QwenLM/qwen-code/pull/22959) | merged | feat(managed-agent): Move Sessions to the next Worker after their container is gone for good | [pr-22959.md](pr-22959.md) |
+| [#22970](https://github.com/QwenLM/qwen-code/pull/22970) | merged | fix(serve): Refuse background Shell and Monitor on an external Worker | [pr-22970.md](pr-22970.md) |
+| [#23118](https://github.com/QwenLM/qwen-code/pull/23118) | open | docs(design): add managed agent cross-workspace delegation design | [pr-23118.md](pr-23118.md) |
 
-_按个人 PR 口径更新于 2026-12-29_
+_按个人 PR 口径更新于 2026-12-30_

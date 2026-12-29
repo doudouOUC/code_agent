@@ -1,5 +1,17 @@
 # Managed Session：记录格式、提交与协议限额
 
+## 恢复阻塞通知、Worker迁移与Shell环境最终范围，2026-12-30
+
+Shell环境默认值完整替换与Turn冻结已合入，非null项的键名加值总8192字节；null删除项不计总字节数，仍须满足键数、键长及键名规则。扩展move保原固定包、配置revision和command，只用新root派生后继owner；不恢复丢失的旧文件撤销备份。
+
+对照main `84d61dcd9d54`；旧日期段落保留原时点，本段校准当前状态。仅源码及文档静态复核，未执行产品测试、build/typecheck、CI、SQL/进程/provider/浏览器或性能验收。
+
+- [#22790](https://github.com/QwenLM/qwen-code/pull/22790)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22790|PR #22790]]。
+- [#22813](https://github.com/QwenLM/qwen-code/pull/22813)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22813|PR #22813]]。
+- [#22956](https://github.com/QwenLM/qwen-code/pull/22956)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22956|PR #22956]]。
+- [#22959](https://github.com/QwenLM/qwen-code/pull/22959)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22959|PR #22959]]。
+
+
 ## 平台扩展包、动态模型目录与外部Worker恢复，2026-12-29
 
 目录更新在新工作时重验模型/effort，并把上下文窗口和能力冻结到Turn/压缩请求；不追溯改旧Turn。环境候选也区分Session默认与原input/Turn冻结值，值是可读业务数据，不是凭据存储。

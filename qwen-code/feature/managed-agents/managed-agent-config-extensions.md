@@ -1,5 +1,16 @@
 # Managed Agent：有效配置、初始化、Skills、MCP 与 Hooks
 
+## 恢复阻塞通知、Worker迁移与Shell环境最终范围，2026-12-30
+
+发布Agent创建options与内建Agent共用可见模型目录；显式选择优先于定义默认，不绕actor权限、Workspace或Harness能力。环境allowlist缺省空，最终键规则还拒绝TLS信任、配置重定向、执行器和秘密类名称，不是凭据渠道。
+
+对照main `84d61dcd9d54`；旧日期段落保留原时点，本段校准当前状态。仅源码及文档静态复核，未执行产品测试、build/typecheck、CI、SQL/进程/provider/浏览器或性能验收。
+
+- [#22790](https://github.com/QwenLM/qwen-code/pull/22790)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22790|PR #22790]]。
+- [#22813](https://github.com/QwenLM/qwen-code/pull/22813)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22813|PR #22813]]。
+- [#22956](https://github.com/QwenLM/qwen-code/pull/22956)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22956|PR #22956]]。
+
+
 ## 平台扩展包、动态模型目录与外部Worker恢复，2026-12-29
 
 平台来源文件在启动读清单/设置/digest，嵌入可自供唯一SPI；非空平台包缺扩展enabled或配置归档存储拒绝启动。动态模型目录由operator内部接口维护，目录不携带provider凭据，也不任意启用不明确gateway。
