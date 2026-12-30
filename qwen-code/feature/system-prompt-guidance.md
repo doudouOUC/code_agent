@@ -1,5 +1,14 @@
 # 系统提示词指引
 
+## 委派契约、Turn设置与有界文本迁移，2026-12-31
+
+宿主additional_instructions作为最后一层Additional instructions加入原Agent/用户/Workspace上下文。文本64KiB UTF8且拒绝NUL/坏surrogate，省略继承、空串清空；不可变resource和Turn冻结保证恢复读取原值，不改全局Workspace指令，也不是权限/秘密边界。
+
+对照main `eda2fe932ba7`；旧日期段落保留原时点，本段校准当前状态。仅源码及文档静态复核，未执行产品测试、build/typecheck、CI、SQL/进程/provider/浏览器或性能验收。
+
+- [#23259](https://github.com/QwenLM/qwen-code/pull/23259)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23259|PR #23259]]。
+
+
 ## 当前状态
 
 #12360、#12546 与 #12784 已合入三轮系统提示词精简；结构验证不等于真实模型行为等价证明。

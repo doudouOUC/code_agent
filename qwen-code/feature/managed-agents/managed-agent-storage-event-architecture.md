@@ -1,5 +1,29 @@
 # Managed Agent 存储、事件与会话恢复设计
 
+## 委派契约、Turn设置与有界文本迁移，2026-12-31
+
+main为V1至V21、70表。V18四列、V19十八列改TEXT，V20十列改MEDIUMTEXT；升级前聚合检查历史最大UTF8字节和超限数，拒绝而非截断。V21仅host instructions三列。writer加固已合，剩余15列V22仍open，当前仍LONGTEXT。
+
+对照main `eda2fe932ba7`；旧日期段落保留原时点，本段校准当前状态。仅源码及文档静态复核，未执行产品测试、build/typecheck、CI、SQL/进程/provider/浏览器或性能验收。
+
+- [#22790](https://github.com/QwenLM/qwen-code/pull/22790)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22790|PR #22790]]。
+- [#22813](https://github.com/QwenLM/qwen-code/pull/22813)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22813|PR #22813]]。
+- [#23118](https://github.com/QwenLM/qwen-code/pull/23118)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23118|PR #23118]]。
+- [#23146](https://github.com/QwenLM/qwen-code/pull/23146)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23146|PR #23146]]。
+- [#23161](https://github.com/QwenLM/qwen-code/pull/23161)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23161|PR #23161]]。
+- [#23162](https://github.com/QwenLM/qwen-code/pull/23162)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23162|PR #23162]]。
+- [#23183](https://github.com/QwenLM/qwen-code/pull/23183)（open）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23183|PR #23183]]。
+- [#23194](https://github.com/QwenLM/qwen-code/pull/23194)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23194|PR #23194]]。
+- [#23213](https://github.com/QwenLM/qwen-code/pull/23213)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23213|PR #23213]]。
+- [#23215](https://github.com/QwenLM/qwen-code/pull/23215)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23215|PR #23215]]。
+- [#23259](https://github.com/QwenLM/qwen-code/pull/23259)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23259|PR #23259]]。
+- [#23287](https://github.com/QwenLM/qwen-code/pull/23287)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23287|PR #23287]]。
+- [#23311](https://github.com/QwenLM/qwen-code/pull/23311)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23311|PR #23311]]。
+- [#23326](https://github.com/QwenLM/qwen-code/pull/23326)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23326|PR #23326]]。
+- [#23343](https://github.com/QwenLM/qwen-code/pull/23343)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23343|PR #23343]]。
+- [#23351](https://github.com/QwenLM/qwen-code/pull/23351)（open）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23351|PR #23351]]。
+
+
 ## 恢复阻塞通知、Worker迁移与Shell环境最终范围，2026-12-30
 
 main现为V1至V17、70表，V17是Shell环境增列，不是跨Workspace委派。turn.recovery_blocked在原租约CAS成功后提交非终态事件；config move只换root，其他内容固定，Core/Java对齐。

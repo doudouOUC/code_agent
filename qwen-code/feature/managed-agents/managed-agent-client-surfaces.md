@@ -1,5 +1,19 @@
 # Managed 普通客户端、交互与事件投影
 
+## 委派契约、Turn设置与有界文本迁移，2026-12-31
+
+Task投影只读增加委派target Session/Turn ID，不形成新执行入口。instructions GET沿Session读权；PUT需feature/capability，绑定Workspace还需operator，并按revision/receipt替换。创建/消息additional_instructions按各自原准入冻结；这不是新增WebShell UI。client-files在service/store两侧校验序列化大小，默认60KiB、硬上限16MiB-1。
+
+对照main `eda2fe932ba7`；旧日期段落保留原时点，本段校准当前状态。仅源码及文档静态复核，未执行产品测试、build/typecheck、CI、SQL/进程/provider/浏览器或性能验收。
+
+- [#22790](https://github.com/QwenLM/qwen-code/pull/22790)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22790|PR #22790]]。
+- [#22956](https://github.com/QwenLM/qwen-code/pull/22956)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22956|PR #22956]]。
+- [#23146](https://github.com/QwenLM/qwen-code/pull/23146)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23146|PR #23146]]。
+- [#23183](https://github.com/QwenLM/qwen-code/pull/23183)（open）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23183|PR #23183]]。
+- [#23259](https://github.com/QwenLM/qwen-code/pull/23259)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23259|PR #23259]]。
+- [#23343](https://github.com/QwenLM/qwen-code/pull/23343)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23343|PR #23343]]。
+
+
 ## 恢复阻塞通知、Worker迁移与Shell环境最终范围，2026-12-30
 
 WebShell将turn.recovery_blocked映射context_changed并刷新恢复查询，不造终态。发布Agent可见模型options放开了内建ID限制；委派目标ID、精确取消与跨WorkspaceAction边界仍只有设计。

@@ -1,5 +1,15 @@
 # Hooks / submitted prompt provenance 与命令进程生命周期
 
+## 委派契约、Turn设置与有界文本迁移，2026-12-31
+
+commit-batch只新增白名单/hold guard等测试定义，lifecycle authority存在时不hold、Broker请求前flush。关闭Stage调用贯通当前cleanup authority，Hook/MCP由自身终态close；不以stopRequested替代Worker实际执行结果，也不因后台hold跳过身份围栏。
+
+对照main `eda2fe932ba7`；旧日期段落保留原时点，本段校准当前状态。仅源码及文档静态复核，未执行产品测试、build/typecheck、CI、SQL/进程/provider/浏览器或性能验收。
+
+- [#23161](https://github.com/QwenLM/qwen-code/pull/23161)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23161|PR #23161]]。
+- [#23162](https://github.com/QwenLM/qwen-code/pull/23162)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23162|PR #23162]]。
+
+
 ## 恢复阻塞通知、Worker迁移与Shell环境最终范围，2026-12-30
 
 带终止证明时先为旧MCP连接提交释放，再记录新root和新Hook/MCP owner。取消或已有结算证据的Hook可收尾，未见证的效果不因换Worker变成成功；同一固定包按原revision恢复到后继Runtime。

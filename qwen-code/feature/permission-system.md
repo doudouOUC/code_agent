@@ -1,5 +1,22 @@
 # 权限系统技术方案
 
+## 委派契约、Turn设置与有界文本迁移，2026-12-31
+
+指令文本只影响模型上下文，不授予工具权限或隔离秘密。绑定Workspace的instructions修改须OPERATOR且ACTIVE根Session，读取沿Session读权。委派设计与候选在创建前解析全部主体并验目标操作权，回传前再验A所有者及acting person的B读权；撤权则target_failed且不复制B文本。
+
+对照main `eda2fe932ba7`；旧日期段落保留原时点，本段校准当前状态。仅源码及文档静态复核，未执行产品测试、build/typecheck、CI、SQL/进程/provider/浏览器或性能验收。
+
+- [#22813](https://github.com/QwenLM/qwen-code/pull/22813)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22813|PR #22813]]。
+- [#23118](https://github.com/QwenLM/qwen-code/pull/23118)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23118|PR #23118]]。
+- [#23130](https://github.com/QwenLM/qwen-code/pull/23130)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23130|PR #23130]]。
+- [#23146](https://github.com/QwenLM/qwen-code/pull/23146)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23146|PR #23146]]。
+- [#23183](https://github.com/QwenLM/qwen-code/pull/23183)（open）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23183|PR #23183]]。
+- [#23224](https://github.com/QwenLM/qwen-code/pull/23224)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23224|PR #23224]]。
+- [#23228](https://github.com/QwenLM/qwen-code/pull/23228)（closed）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23228|PR #23228]]。
+- [#23259](https://github.com/QwenLM/qwen-code/pull/23259)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23259|PR #23259]]。
+- [#23343](https://github.com/QwenLM/qwen-code/pull/23343)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23343|PR #23343]]。
+
+
 ## 恢复阻塞通知、Worker迁移与Shell环境最终范围，2026-12-30
 
 环境键的Core/settings共享拒绝规则与Java固定fixture对齐，普通业务值仍以明文存储且由Session读权限保护。委派设计要求同tenant、所有者及Turn提交人的双主体授权、精确Turn与新目标Session的收紧模式，尚未实现，不可当现有跨Workspace授权入口。

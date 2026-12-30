@@ -1,5 +1,17 @@
 # SDK (Python / TypeScript / Java) 技术方案
 
+## 委派契约、Turn设置与有界文本迁移，2026-12-31
+
+host-instructions/1与WriterGrant turnSettings、统一turn-settings:query已进入契约；旧shell-environment查询仍保留，Harness原admission/wake恢复。公共additional_instructions不是秘密通道，不等于SDK新版本已发行。委派Task目标ID仅只读，Server开放候选没有完整SDK/Harness创建wire。
+
+对照main `eda2fe932ba7`；旧日期段落保留原时点，本段校准当前状态。仅源码及文档静态复核，未执行产品测试、build/typecheck、CI、SQL/进程/provider/浏览器或性能验收。
+
+- [#22790](https://github.com/QwenLM/qwen-code/pull/22790)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22790|PR #22790]]。
+- [#22813](https://github.com/QwenLM/qwen-code/pull/22813)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22813|PR #22813]]。
+- [#22956](https://github.com/QwenLM/qwen-code/pull/22956)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22956|PR #22956]]。
+- [#23259](https://github.com/QwenLM/qwen-code/pull/23259)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23259|PR #23259]]。
+
+
 ## 恢复阻塞通知、Worker迁移与Shell环境最终范围，2026-12-30
 
 Shell环境字段与shell-environment/1已随最终diff进入main；仍需部署allowlist与支持的Worker。新增恢复事件为非终态，数据只含Turn ID和code；API契约合入不代表SDK已发行或实际进程验收。

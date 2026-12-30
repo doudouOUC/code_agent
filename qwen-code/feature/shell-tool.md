@@ -1,5 +1,17 @@
 # Shell 工具执行语义技术方案
 
+## 委派契约、Turn设置与有界文本迁移，2026-12-31
+
+后台Shell下允许文件历史bind不等于允许rewind；Hook/后台/Monitor hold在写前精确拒绝。Stage结算按实际executionStatus，退休要求后台与Monitor集合空；有证明停止的given-up调用不欠输出，但不被改写为success。逐seed锁只解除条带碰撞，不替代全池容量协调。
+
+对照main `eda2fe932ba7`；旧日期段落保留原时点，本段校准当前状态。仅源码及文档静态复核，未执行产品测试、build/typecheck、CI、SQL/进程/provider/浏览器或性能验收。
+
+- [#22813](https://github.com/QwenLM/qwen-code/pull/22813)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22813|PR #22813]]。
+- [#23162](https://github.com/QwenLM/qwen-code/pull/23162)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23162|PR #23162]]。
+- [#23194](https://github.com/QwenLM/qwen-code/pull/23194)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23194|PR #23194]]。
+- [#23213](https://github.com/QwenLM/qwen-code/pull/23213)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23213|PR #23213]]。
+
+
 ## 恢复阻塞通知、Worker迁移与Shell环境最终范围，2026-12-30
 
 最终环境规则共享不可信子进程键校验，ALS只复制Shell/Monitor子环境，不改全局process.env。无监督能力的扩展Worker在Harness提前拒绝background/Monitor；不扩散为所有external Worker禁令。
