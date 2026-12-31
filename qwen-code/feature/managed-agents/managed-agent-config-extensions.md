@@ -1,5 +1,34 @@
 # Managed Agent：有效配置、初始化、Skills、MCP 与 Hooks
 
+## 委派完整链路、模型声明与导入候选，2027-01-01
+
+Java DirectModelSelection是宿主担保actor的非HTTP入口，grant限制新工作；目录reasoning声明和V26已补齐none，不再停留Harness消费者。Skill禁用默认false、Session/Turn冻结；External后台未设置变量时默认，显式只有1开启，其他值关闭。
+
+对照main `621142b5147c`；旧日期段落保留原时点，本段校准当前状态。仅源码及文档静态复核，未执行产品测试、build/typecheck、CI、SQL/进程/provider/浏览器或性能验收。
+
+- [#22790](https://github.com/QwenLM/qwen-code/pull/22790)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22790|PR #22790]]。
+- [#22956](https://github.com/QwenLM/qwen-code/pull/22956)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22956|PR #22956]]。
+- [#23224](https://github.com/QwenLM/qwen-code/pull/23224)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23224|PR #23224]]。
+- [#23228](https://github.com/QwenLM/qwen-code/pull/23228)（closed）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23228|PR #23228]]。
+- [#23351](https://github.com/QwenLM/qwen-code/pull/23351)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23351|PR #23351]]。
+- [#23385](https://github.com/QwenLM/qwen-code/pull/23385)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23385|PR #23385]]。
+- [#23401](https://github.com/QwenLM/qwen-code/pull/23401)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23401|PR #23401]]。
+- [#23420](https://github.com/QwenLM/qwen-code/pull/23420)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23420|PR #23420]]。
+- [#23433](https://github.com/QwenLM/qwen-code/pull/23433)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23433|PR #23433]]。
+- [#23435](https://github.com/QwenLM/qwen-code/pull/23435)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23435|PR #23435]]。
+- [#23461](https://github.com/QwenLM/qwen-code/pull/23461)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23461|PR #23461]]。
+- [#23474](https://github.com/QwenLM/qwen-code/pull/23474)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23474|PR #23474]]。
+- [#23479](https://github.com/QwenLM/qwen-code/pull/23479)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23479|PR #23479]]。
+- [#23481](https://github.com/QwenLM/qwen-code/pull/23481)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23481|PR #23481]]。
+- [#23490](https://github.com/QwenLM/qwen-code/pull/23490)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23490|PR #23490]]。
+- [#23494](https://github.com/QwenLM/qwen-code/pull/23494)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23494|PR #23494]]。
+- [#23497](https://github.com/QwenLM/qwen-code/pull/23497)（open）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23497|PR #23497]]。
+- [#23510](https://github.com/QwenLM/qwen-code/pull/23510)（open）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23510|PR #23510]]。
+- [#23511](https://github.com/QwenLM/qwen-code/pull/23511)（open）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23511|PR #23511]]。
+- [#23516](https://github.com/QwenLM/qwen-code/pull/23516)（open）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23516|PR #23516]]。
+- [#23523](https://github.com/QwenLM/qwen-code/pull/23523)（open）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23523|PR #23523]]。
+
+
 ## 委派契约、Turn设置与有界文本迁移，2026-12-31
 
 父reasoning取原sourcePromptId快照，命名子模型移除父目录window污染并选择最近支持tier。Harness支持声明模型thinking off，但Java动态目录仍无reasoning声明、CHECK仍不接受none；不可把消费者交付写成公开API已支持。host-instructions-enabled默认false；宿主选模型Java overload仅关闭前设计。

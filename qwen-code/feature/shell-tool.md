@@ -1,5 +1,19 @@
 # Shell 工具执行语义技术方案
 
+## 委派完整链路、模型声明与导入候选，2027-01-01
+
+External后台现默认使用可监督的developer-process-group路径，启动gate先记ledger再放行；最新Worker响应声明为1才允许Broker后台准入。每run outbox8MiB、Worker共享64MiB，不是RSS硬上限；任何显式非1变量关闭。Linux测试cgroup改动仅fixture未执行。
+
+对照main `621142b5147c`；旧日期段落保留原时点，本段校准当前状态。仅源码及文档静态复核，未执行产品测试、build/typecheck、CI、SQL/进程/provider/浏览器或性能验收。
+
+- [#22970](https://github.com/QwenLM/qwen-code/pull/22970)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22970|PR #22970]]。
+- [#23420](https://github.com/QwenLM/qwen-code/pull/23420)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23420|PR #23420]]。
+- [#23423](https://github.com/QwenLM/qwen-code/pull/23423)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23423|PR #23423]]。
+- [#23474](https://github.com/QwenLM/qwen-code/pull/23474)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23474|PR #23474]]。
+- [#23477](https://github.com/QwenLM/qwen-code/pull/23477)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23477|PR #23477]]。
+- [#23494](https://github.com/QwenLM/qwen-code/pull/23494)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23494|PR #23494]]。
+
+
 ## 委派契约、Turn设置与有界文本迁移，2026-12-31
 
 后台Shell下允许文件历史bind不等于允许rewind；Hook/后台/Monitor hold在写前精确拒绝。Stage结算按实际executionStatus，退休要求后台与Monitor集合空；有证明停止的given-up调用不欠输出，但不被改写为success。逐seed锁只解除条带碰撞，不替代全池容量协调。

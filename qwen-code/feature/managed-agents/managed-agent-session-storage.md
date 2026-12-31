@@ -1,5 +1,22 @@
 # Managed Session：记录格式、提交与协议限额
 
+## 委派完整链路、模型声明与导入候选，2027-01-01
+
+disabledSkills默认/单Turn覆盖、省略继承/空列表清空与首次wake绑定已进入持久设置；父Turn冻结值沿child/workflow/team。模型声明随Turn冻结，direct grant限制新准入；自启wake模型进一步固定仍是open候选。导入三个候选共享同一Service/Coordinator，不重复算服务上线。
+
+对照main `621142b5147c`；旧日期段落保留原时点，本段校准当前状态。仅源码及文档静态复核，未执行产品测试、build/typecheck、CI、SQL/进程/provider/浏览器或性能验收。
+
+- [#22790](https://github.com/QwenLM/qwen-code/pull/22790)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22790|PR #22790]]。
+- [#22956](https://github.com/QwenLM/qwen-code/pull/22956)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-22956|PR #22956]]。
+- [#23351](https://github.com/QwenLM/qwen-code/pull/23351)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23351|PR #23351]]。
+- [#23385](https://github.com/QwenLM/qwen-code/pull/23385)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23385|PR #23385]]。
+- [#23401](https://github.com/QwenLM/qwen-code/pull/23401)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23401|PR #23401]]。
+- [#23497](https://github.com/QwenLM/qwen-code/pull/23497)（open）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23497|PR #23497]]。
+- [#23511](https://github.com/QwenLM/qwen-code/pull/23511)（open）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23511|PR #23511]]。
+- [#23516](https://github.com/QwenLM/qwen-code/pull/23516)（open）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23516|PR #23516]]。
+- [#23523](https://github.com/QwenLM/qwen-code/pull/23523)（open）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23523|PR #23523]]。
+
+
 ## 委派契约、Turn设置与有界文本迁移，2026-12-31
 
 additional_instructions保存为不可变managed-host-instructions资源：Session默认revision与资源ID、Turn冻结资源ID；省略继承，空串清空，null拒绝，child/wake使用原绑定值。统一turn-settings查询保留旧Shell环境route，既有Turn不受以后默认改动影响。文本收窄须先清理历史超限行，不能只看当前writer。

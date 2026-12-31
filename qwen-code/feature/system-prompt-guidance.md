@@ -1,5 +1,14 @@
 # 系统提示词指引
 
+## 委派完整链路、模型声明与导入候选，2027-01-01
+
+Skill禁用与宿主指令各自保原Turn设置。Rules候选将.qwen/rules pin到Session，成功工具批次命中路径才提交rules_state后激活；100ms解析/匹配预算和64KiB规则正文预算，不替代工具权限。候选迁移编号尚需和最新main重校。
+
+对照main `621142b5147c`；旧日期段落保留原时点，本段校准当前状态。仅源码及文档静态复核，未执行产品测试、build/typecheck、CI、SQL/进程/provider/浏览器或性能验收。
+
+- [#23511](https://github.com/QwenLM/qwen-code/pull/23511)（open）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23511|PR #23511]]。
+
+
 ## 委派契约、Turn设置与有界文本迁移，2026-12-31
 
 宿主additional_instructions作为最后一层Additional instructions加入原Agent/用户/Workspace上下文。文本64KiB UTF8且拒绝NUL/坏surrogate，省略继承、空串清空；不可变resource和Turn冻结保证恢复读取原值，不改全局Workspace指令，也不是权限/秘密边界。

@@ -28,7 +28,7 @@
 | [#23158](https://github.com/QwenLM/qwen-code/pull/23158) | merged | fix(managed-agent): Run child Sessions with the parent Turn's reasoning effort | [pr-23158.md](pr-23158.md) |
 | [#23161](https://github.com/QwenLM/qwen-code/pull/23161) | merged | test(managed-agent): Pin commit-batch allowlist parity and hold guards | [pr-23161.md](pr-23161.md) |
 | [#23162](https://github.com/QwenLM/qwen-code/pull/23162) | merged | fix(managed-agent): Let Sessions with background Shell runs close and keep working | [pr-23162.md](pr-23162.md) |
-| [#23183](https://github.com/QwenLM/qwen-code/pull/23183) | open | feat(managed-agent): Dispatch, relay and stop cross-Workspace delegations | [pr-23183.md](pr-23183.md) |
+| [#23183](https://github.com/QwenLM/qwen-code/pull/23183) | merged | feat(managed-agent): Dispatch, relay and stop cross-Workspace delegations | [pr-23183.md](pr-23183.md) |
 | [#23185](https://github.com/QwenLM/qwen-code/pull/23185) | merged | fix(managed-agent): Run child agents that name a model when the parent has a catalog window | [pr-23185.md](pr-23185.md) |
 | [#23193](https://github.com/QwenLM/qwen-code/pull/23193) | merged | fix(managed-agent): Run child agents that name another model at the parent Turn's effort | [pr-23193.md](pr-23193.md) |
 | [#23194](https://github.com/QwenLM/qwen-code/pull/23194) | merged | fix(serve): Allow retiring extension Runtimes after detached background runs | [pr-23194.md](pr-23194.md) |
@@ -41,6 +41,33 @@
 | [#23311](https://github.com/QwenLM/qwen-code/pull/23311) | merged | feat(managed-agent): narrow remaining 18 Group A bounded text columns in V19 | [pr-23311.md](pr-23311.md) |
 | [#23326](https://github.com/QwenLM/qwen-code/pull/23326) | merged | feat(managed-agent): narrow 10 proven bounded columns to MEDIUMTEXT in V20 | [pr-23326.md](pr-23326.md) |
 | [#23343](https://github.com/QwenLM/qwen-code/pull/23343) | merged | feat(managed-agent): bound 15 remaining large-text writers before schema narrowing | [pr-23343.md](pr-23343.md) |
-| [#23351](https://github.com/QwenLM/qwen-code/pull/23351) | open | feat(managed-agent): narrow 15 hardened large-text columns to TEXT and MEDIUMTEXT in V22 | [pr-23351.md](pr-23351.md) |
+| [#23351](https://github.com/QwenLM/qwen-code/pull/23351) | merged | feat(managed-agent): narrow 15 hardened large-text columns to TEXT and MEDIUMTEXT in V22 | [pr-23351.md](pr-23351.md) |
+| [#23360](https://github.com/QwenLM/qwen-code/pull/23360) | merged | test(managed-agent): disable durable physical worker pool guard tests on Windows | [pr-23360.md](pr-23360.md) |
+| [#23367](https://github.com/QwenLM/qwen-code/pull/23367) | merged | feat(managed-agent): Delegate a task to a Session in another Workspace | [pr-23367.md](pr-23367.md) |
+| [#23373](https://github.com/QwenLM/qwen-code/pull/23373) | merged | test(serve): match per-run webhook session title against recorded trigger time | [pr-23373.md](pr-23373.md) |
+| [#23385](https://github.com/QwenLM/qwen-code/pull/23385) | merged | feat(managed-agent): Let embedding hosts select a model without a catalog | [pr-23385.md](pr-23385.md) |
+| [#23401](https://github.com/QwenLM/qwen-code/pull/23401) | merged | feat(managed-agent): Let a host disable Skills for a Session or one Turn | [pr-23401.md](pr-23401.md) |
+| [#23420](https://github.com/QwenLM/qwen-code/pull/23420) | merged | feat(managed-agent): Run background Shells and Monitors on external Workers | [pr-23420.md](pr-23420.md) |
+| [#23423](https://github.com/QwenLM/qwen-code/pull/23423) | merged | fix(managed-agent): Move a Turn to a new container when the old one was just deleted | [pr-23423.md](pr-23423.md) |
+| [#23424](https://github.com/QwenLM/qwen-code/pull/23424) | merged | fix(managed-agent): Leave a Session's first attachment to its Turn on rename | [pr-23424.md](pr-23424.md) |
+| [#23433](https://github.com/QwenLM/qwen-code/pull/23433) | merged | feat(managed-agent): Let a catalog declare how a model turns thinking off | [pr-23433.md](pr-23433.md) |
+| [#23435](https://github.com/QwenLM/qwen-code/pull/23435) | merged | fix(managed-agent): make worker environment routing optional and align Hosted IT expectations | [pr-23435.md](pr-23435.md) |
+| [#23436](https://github.com/QwenLM/qwen-code/pull/23436) | merged | feat(managed-agent): Continue an existing Session in another Workspace | [pr-23436.md](pr-23436.md) |
+| [#23461](https://github.com/QwenLM/qwen-code/pull/23461) | merged | fix(ci): Enable fastjson2 SafeMode for RocketMQ test processes | [pr-23461.md](pr-23461.md) |
+| [#23474](https://github.com/QwenLM/qwen-code/pull/23474) | merged | feat(managed-agent): Turn on background work on external Workers by default | [pr-23474.md](pr-23474.md) |
+| [#23476](https://github.com/QwenLM/qwen-code/pull/23476) | merged | fix(managed-agent): Let running delegations take turns in the relay scan | [pr-23476.md](pr-23476.md) |
+| [#23477](https://github.com/QwenLM/qwen-code/pull/23477) | merged | test(managed-agent): pass delegated cgroup root to extension worker on Linux | [pr-23477.md](pr-23477.md) |
+| [#23479](https://github.com/QwenLM/qwen-code/pull/23479) | merged | refactor(managed-agent): remove legacy SessionCreationCommand constructors | [pr-23479.md](pr-23479.md) |
+| [#23481](https://github.com/QwenLM/qwen-code/pull/23481) | merged | fix(managed-agent): Refuse a Harness reply body its column cannot hold | [pr-23481.md](pr-23481.md) |
+| [#23482](https://github.com/QwenLM/qwen-code/pull/23482) | merged | fix(managed-agent): Let child runs take turns in the relay scan | [pr-23482.md](pr-23482.md) |
+| [#23490](https://github.com/QwenLM/qwen-code/pull/23490) | merged | feat(web-shell): add reasoning effort controls to Managed sessions | [pr-23490.md](pr-23490.md) |
+| [#23493](https://github.com/QwenLM/qwen-code/pull/23493) | merged | perf(managed-agent): Stop the child relay scan from reading finished children | [pr-23493.md](pr-23493.md) |
+| [#23494](https://github.com/QwenLM/qwen-code/pull/23494) | merged | fix(managed-agent): Turn external background work off for any value but 1 | [pr-23494.md](pr-23494.md) |
+| [#23497](https://github.com/QwenLM/qwen-code/pull/23497) | open | feat(managed-agent): add session import orchestration, work-poll dispatch, and internal callbacks | [pr-23497.md](pr-23497.md) |
+| [#23510](https://github.com/QwenLM/qwen-code/pull/23510) | open | feat(managed-agent): expose public and WebShell session import HTTP API and OpenAPI contract | [pr-23510.md](pr-23510.md) |
+| [#23511](https://github.com/QwenLM/qwen-code/pull/23511) | open | feat(managed-agent): Support .qwen/rules in Hosted Sessions of external Workspaces | [pr-23511.md](pr-23511.md) |
+| [#23516](https://github.com/QwenLM/qwen-code/pull/23516) | open | fix(managed-agent): Run Harness-started turns on the selected model | [pr-23516.md](pr-23516.md) |
+| [#23523](https://github.com/QwenLM/qwen-code/pull/23523) | open | feat(web-shell): add cloud JSONL session import dialog and chunked upload flow | [pr-23523.md](pr-23523.md) |
+| [#23526](https://github.com/QwenLM/qwen-code/pull/23526) | open | fix(managed-agent): let a load answer while its Turn waits for a child, and test delegation crashes | [pr-23526.md](pr-23526.md) |
 
-_按个人 PR 口径更新于 2026-12-31_
+_按个人 PR 口径更新于 2027-01-01_

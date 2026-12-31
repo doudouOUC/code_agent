@@ -1,5 +1,15 @@
 # Hooks / submitted prompt provenance 与命令进程生命周期
 
+## 委派完整链路、模型声明与导入候选，2027-01-01
+
+Worker后台监督不替代Hook/MCP原owner和终态close。Linux扩展Shell环境IT现在使用委派cgroup并聚合清理错误，其他系统保developer-process-group；这是测试前置定义，不是本轮真实Hook/进程验收。
+
+对照main `621142b5147c`；旧日期段落保留原时点，本段校准当前状态。仅源码及文档静态复核，未执行产品测试、build/typecheck、CI、SQL/进程/provider/浏览器或性能验收。
+
+- [#23420](https://github.com/QwenLM/qwen-code/pull/23420)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23420|PR #23420]]。
+- [#23477](https://github.com/QwenLM/qwen-code/pull/23477)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23477|PR #23477]]。
+
+
 ## 委派契约、Turn设置与有界文本迁移，2026-12-31
 
 commit-batch只新增白名单/hold guard等测试定义，lifecycle authority存在时不hold、Broker请求前flush。关闭Stage调用贯通当前cleanup authority，Hook/MCP由自身终态close；不以stopRequested替代Worker实际执行结果，也不因后台hold跳过身份围栏。
