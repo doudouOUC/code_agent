@@ -1,5 +1,21 @@
 # Managed 自动任务、Channels 与子任务交付
 
+## Rules落地、wake输入判定与共享Worker候选，2027-01-02
+
+wake、Monitor、loop的模型设置与原input绑定，永久输入丢失不无限续生continuation；临时故障仍等待。已合childWaitStarted只提前回答恢复load。共享External槽位的并发、drain与进程替换门禁未执行，不能将fixture定义当作调度容量或验收结果。 最新main还为委派增加原sourcePrompt/冻结审批revision的SQL重验，以及独立能力和显式isolation的LOCAL worktree新建分支；后者仅sent，不归到原跨WorkspacePR交付。
+
+对照main `7efe2f06b0be`；旧日期段落保留原时点，本段校准当前状态。仅源码及文档静态复核，未执行产品测试、build/typecheck、CI、SQL/进程/provider/浏览器或性能验收。
+
+- [#23367](https://github.com/QwenLM/qwen-code/pull/23367)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23367|PR #23367]]。
+- [#23436](https://github.com/QwenLM/qwen-code/pull/23436)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23436|PR #23436]]。
+- [#23497](https://github.com/QwenLM/qwen-code/pull/23497)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23497|PR #23497]]。
+- [#23511](https://github.com/QwenLM/qwen-code/pull/23511)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23511|PR #23511]]。
+- [#23516](https://github.com/QwenLM/qwen-code/pull/23516)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23516|PR #23516]]。
+- [#23526](https://github.com/QwenLM/qwen-code/pull/23526)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23526|PR #23526]]。
+- [#23577](https://github.com/QwenLM/qwen-code/pull/23577)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23577|PR #23577]]。
+- [#23731](https://github.com/QwenLM/qwen-code/pull/23731)（open）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23731|PR #23731]]。
+
+
 ## 委派完整链路、模型声明与导入候选，2027-01-01
 
 新建与既有Session委派保独立B上下文，busy B最多等待10分钟且不注入它当前Turn；不同effective approval不能临时收紧目标时拒绝。External持mount不能foreground等委派结果。running/unstarted及close debt各自有界扫描，仍保租约围栏。

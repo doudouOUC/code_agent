@@ -1,5 +1,15 @@
 # 系统提示词指引
 
+## Rules落地、wake输入判定与共享Worker候选，2027-01-02
+
+External Rules已合入，最终V29、5/100ms两轮尝试、slice让出与累计预算替代早期单次100ms描述，64KiB层为提示名称预留空间。本地/SSH候选只导入完整普通.md文件，旧worker/EXTERNAL不支持时拒绝，失败不写空snapshot，既有Session pin不变。
+
+对照main `7efe2f06b0be`；旧日期段落保留原时点，本段校准当前状态。仅源码及文档静态复核，未执行产品测试、build/typecheck、CI、SQL/进程/provider/浏览器或性能验收。
+
+- [#23511](https://github.com/QwenLM/qwen-code/pull/23511)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23511|PR #23511]]。
+- [#23733](https://github.com/QwenLM/qwen-code/pull/23733)（open）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23733|PR #23733]]。
+
+
 ## 委派完整链路、模型声明与导入候选，2027-01-01
 
 Skill禁用与宿主指令各自保原Turn设置。Rules候选将.qwen/rules pin到Session，成功工具批次命中路径才提交rules_state后激活；100ms解析/匹配预算和64KiB规则正文预算，不替代工具权限。候选迁移编号尚需和最新main重校。

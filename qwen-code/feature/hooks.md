@@ -1,5 +1,14 @@
 # Hooks / submitted prompt provenance 与命令进程生命周期
 
+## Rules落地、wake输入判定与共享Worker候选，2027-01-02
+
+共享External候选将每binding的Hook/MCP预加载与close置于独立slot生命周期，单槽drain不关整个进程；恢复失败保留已知槽拒绝边界。相关Hosted gate只是定义，未执行真实Hook/MCP或容器替换验收。
+
+对照main `7efe2f06b0be`；旧日期段落保留原时点，本段校准当前状态。仅源码及文档静态复核，未执行产品测试、build/typecheck、CI、SQL/进程/provider/浏览器或性能验收。
+
+- [#23731](https://github.com/QwenLM/qwen-code/pull/23731)（open）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23731|PR #23731]]。
+
+
 ## 委派完整链路、模型声明与导入候选，2027-01-01
 
 Worker后台监督不替代Hook/MCP原owner和终态close。Linux扩展Shell环境IT现在使用委派cgroup并聚合清理错误，其他系统保developer-process-group；这是测试前置定义，不是本轮真实Hook/进程验收。

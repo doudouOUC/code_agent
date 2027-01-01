@@ -1,5 +1,20 @@
 # Managed Agent：有效配置、初始化、Skills、MCP 与 Hooks
 
+## Rules落地、wake输入判定与共享Worker候选，2027-01-02
+
+session-import.enabled仍默认false，启动校验Session Store、resources与对象存储。External Rules实际迁移是V29而非早期候选V28，最终匹配尝试/累计预算与64KiB完整层界限已校准。LOCAL/SSH自动Rules读取及多Workspace external pool仍open。
+
+对照main `7efe2f06b0be`；旧日期段落保留原时点，本段校准当前状态。仅源码及文档静态复核，未执行产品测试、build/typecheck、CI、SQL/进程/provider/浏览器或性能验收。
+
+- [#23497](https://github.com/QwenLM/qwen-code/pull/23497)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23497|PR #23497]]。
+- [#23510](https://github.com/QwenLM/qwen-code/pull/23510)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23510|PR #23510]]。
+- [#23511](https://github.com/QwenLM/qwen-code/pull/23511)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23511|PR #23511]]。
+- [#23516](https://github.com/QwenLM/qwen-code/pull/23516)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23516|PR #23516]]。
+- [#23523](https://github.com/QwenLM/qwen-code/pull/23523)（open）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23523|PR #23523]]。
+- [#23731](https://github.com/QwenLM/qwen-code/pull/23731)（open）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23731|PR #23731]]。
+- [#23733](https://github.com/QwenLM/qwen-code/pull/23733)（open）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23733|PR #23733]]。
+
+
 ## 委派完整链路、模型声明与导入候选，2027-01-01
 
 Java DirectModelSelection是宿主担保actor的非HTTP入口，grant限制新工作；目录reasoning声明和V26已补齐none，不再停留Harness消费者。Skill禁用默认false、Session/Turn冻结；External后台未设置变量时默认，显式只有1开启，其他值关闭。

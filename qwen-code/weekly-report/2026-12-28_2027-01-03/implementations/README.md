@@ -63,11 +63,15 @@
 | [#23490](https://github.com/QwenLM/qwen-code/pull/23490) | merged | feat(web-shell): add reasoning effort controls to Managed sessions | [pr-23490.md](pr-23490.md) |
 | [#23493](https://github.com/QwenLM/qwen-code/pull/23493) | merged | perf(managed-agent): Stop the child relay scan from reading finished children | [pr-23493.md](pr-23493.md) |
 | [#23494](https://github.com/QwenLM/qwen-code/pull/23494) | merged | fix(managed-agent): Turn external background work off for any value but 1 | [pr-23494.md](pr-23494.md) |
-| [#23497](https://github.com/QwenLM/qwen-code/pull/23497) | open | feat(managed-agent): add session import orchestration, work-poll dispatch, and internal callbacks | [pr-23497.md](pr-23497.md) |
-| [#23510](https://github.com/QwenLM/qwen-code/pull/23510) | open | feat(managed-agent): expose public and WebShell session import HTTP API and OpenAPI contract | [pr-23510.md](pr-23510.md) |
-| [#23511](https://github.com/QwenLM/qwen-code/pull/23511) | open | feat(managed-agent): Support .qwen/rules in Hosted Sessions of external Workspaces | [pr-23511.md](pr-23511.md) |
-| [#23516](https://github.com/QwenLM/qwen-code/pull/23516) | open | fix(managed-agent): Run Harness-started turns on the selected model | [pr-23516.md](pr-23516.md) |
+| [#23497](https://github.com/QwenLM/qwen-code/pull/23497) | merged | feat(managed-agent): add session import orchestration, work-poll dispatch, and internal callbacks | [pr-23497.md](pr-23497.md) |
+| [#23510](https://github.com/QwenLM/qwen-code/pull/23510) | merged | feat(managed-agent): expose public and WebShell session import HTTP API and OpenAPI contract | [pr-23510.md](pr-23510.md) |
+| [#23511](https://github.com/QwenLM/qwen-code/pull/23511) | merged | feat(managed-agent): Support .qwen/rules in Hosted Sessions of external Workspaces | [pr-23511.md](pr-23511.md) |
+| [#23516](https://github.com/QwenLM/qwen-code/pull/23516) | merged | fix(managed-agent): Run Harness-started turns on the selected model | [pr-23516.md](pr-23516.md) |
 | [#23523](https://github.com/QwenLM/qwen-code/pull/23523) | open | feat(web-shell): add cloud JSONL session import dialog and chunked upload flow | [pr-23523.md](pr-23523.md) |
-| [#23526](https://github.com/QwenLM/qwen-code/pull/23526) | open | fix(managed-agent): let a load answer while its Turn waits for a child, and test delegation crashes | [pr-23526.md](pr-23526.md) |
+| [#23526](https://github.com/QwenLM/qwen-code/pull/23526) | merged | fix(managed-agent): let a load answer while its Turn waits for a child, and test delegation crashes | [pr-23526.md](pr-23526.md) |
+| [#23577](https://github.com/QwenLM/qwen-code/pull/23577) | merged | fix(serve): End a wake turn whose input the Store has lost | [pr-23577.md](pr-23577.md) |
+| [#23583](https://github.com/QwenLM/qwen-code/pull/23583) | closed | test(serve): advance live session timestamp relative to persisted transcript time | [pr-23583.md](pr-23583.md) |
+| [#23731](https://github.com/QwenLM/qwen-code/pull/23731) | open | feat(managed-agent): Serve several Workspaces in one external Worker | [pr-23731.md](pr-23731.md) |
+| [#23733](https://github.com/QwenLM/qwen-code/pull/23733) | open | feat(managed-agent): Import .qwen/rules from local and SSH Workspaces | [pr-23733.md](pr-23733.md) |
 
-_按个人 PR 口径更新于 2027-01-01_
+_按个人 PR 口径更新于 2027-01-02_

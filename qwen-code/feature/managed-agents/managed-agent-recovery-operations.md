@@ -1,5 +1,25 @@
 # Managed Runtime：持久回执、平台与运行验收
 
+## Rules落地、wake输入判定与共享Worker候选，2027-01-02
+
+输入资源not_found/missing/corrupt与网络/5xx临时故障分流：前者原Turn持久error/input_unreadable且不运行模型，后者pump继续重试。已合load ready解除child relay互等，但不是child终态。共享Worker候选持久drain证明、重启恢复槽位及未知槽拒绝仍只有代码/测试定义。
+
+对照main `7efe2f06b0be`；旧日期段落保留原时点，本段校准当前状态。仅源码及文档静态复核，未执行产品测试、build/typecheck、CI、SQL/进程/provider/浏览器或性能验收。
+
+- [#23367](https://github.com/QwenLM/qwen-code/pull/23367)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23367|PR #23367]]。
+- [#23436](https://github.com/QwenLM/qwen-code/pull/23436)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23436|PR #23436]]。
+- [#23497](https://github.com/QwenLM/qwen-code/pull/23497)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23497|PR #23497]]。
+- [#23510](https://github.com/QwenLM/qwen-code/pull/23510)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23510|PR #23510]]。
+- [#23511](https://github.com/QwenLM/qwen-code/pull/23511)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23511|PR #23511]]。
+- [#23516](https://github.com/QwenLM/qwen-code/pull/23516)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23516|PR #23516]]。
+- [#23523](https://github.com/QwenLM/qwen-code/pull/23523)（open）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23523|PR #23523]]。
+- [#23526](https://github.com/QwenLM/qwen-code/pull/23526)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23526|PR #23526]]。
+- [#23577](https://github.com/QwenLM/qwen-code/pull/23577)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23577|PR #23577]]。
+- [#23583](https://github.com/QwenLM/qwen-code/pull/23583)（closed）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23583|PR #23583]]。
+- [#23731](https://github.com/QwenLM/qwen-code/pull/23731)（open）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23731|PR #23731]]。
+- [#23733](https://github.com/QwenLM/qwen-code/pull/23733)（open）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23733|PR #23733]]。
+
+
 ## 委派完整链路、模型声明与导入候选，2027-01-01
 
 External后台由最后staged entry结束，Worker不识别原run须原start终态和fence证明才能give up；process group逃逸不受该监督保护。load等待child的互等修复仍open。relay按due轮转并从活动ledger起步，不把SQL形状视为性能实测。

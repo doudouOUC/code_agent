@@ -1,5 +1,16 @@
 # SDK (Python / TypeScript / Java) 技术方案
 
+## Rules落地、wake输入判定与共享Worker候选，2027-01-02
+
+本轮刷新导入HTTP最终公开DTO/能力拒绝与模型receipt最终范围，没有发布SDK。旧UI候选仍保留旧基线；不能仅凭旧stack服务相同推导兼容，也不能将private import callback当作普通writer授权入口。
+
+对照main `7efe2f06b0be`；旧日期段落保留原时点，本段校准当前状态。仅源码及文档静态复核，未执行产品测试、build/typecheck、CI、SQL/进程/provider/浏览器或性能验收。
+
+- [#23367](https://github.com/QwenLM/qwen-code/pull/23367)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23367|PR #23367]]。
+- [#23510](https://github.com/QwenLM/qwen-code/pull/23510)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23510|PR #23510]]。
+- [#23516](https://github.com/QwenLM/qwen-code/pull/23516)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23516|PR #23516]]。
+
+
 ## 委派完整链路、模型声明与导入候选，2027-01-01
 
 模型reasoning options与none已通过Server契约接线；Java direct host入口不新增公开REST绕目录字段。disabled-skills/1、turnSettings和冻结值进入Harness/SDK wire，不代表发行新版本。候选导入HTTP/API和wake设置明确标为open。

@@ -1,5 +1,19 @@
 # Managed Session：记录格式、提交与协议限额
 
+## Rules落地、wake输入判定与共享Worker候选，2027-01-02
+
+Rules新Session固定不可变资源、激活先提交rules_state，最终层预算包含遗漏名称/提示空间；模型receipt按原input首次绑定，恢复不读最新默认。丢失输入不会生成新的continuation链。LOCAL/SSH自动导入候选保留旧pin，并报告skipped/truncated而非承诺完整读取。
+
+对照main `7efe2f06b0be`；旧日期段落保留原时点，本段校准当前状态。仅源码及文档静态复核，未执行产品测试、build/typecheck、CI、SQL/进程/provider/浏览器或性能验收。
+
+- [#23497](https://github.com/QwenLM/qwen-code/pull/23497)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23497|PR #23497]]。
+- [#23511](https://github.com/QwenLM/qwen-code/pull/23511)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23511|PR #23511]]。
+- [#23516](https://github.com/QwenLM/qwen-code/pull/23516)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23516|PR #23516]]。
+- [#23523](https://github.com/QwenLM/qwen-code/pull/23523)（open）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23523|PR #23523]]。
+- [#23577](https://github.com/QwenLM/qwen-code/pull/23577)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23577|PR #23577]]。
+- [#23733](https://github.com/QwenLM/qwen-code/pull/23733)（open）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23733|PR #23733]]。
+
+
 ## 委派完整链路、模型声明与导入候选，2027-01-01
 
 disabledSkills默认/单Turn覆盖、省略继承/空列表清空与首次wake绑定已进入持久设置；父Turn冻结值沿child/workflow/team。模型声明随Turn冻结，direct grant限制新准入；自启wake模型进一步固定仍是open候选。导入三个候选共享同一Service/Coordinator，不重复算服务上线。

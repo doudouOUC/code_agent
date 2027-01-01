@@ -1,5 +1,18 @@
 # 权限系统技术方案
 
+## Rules落地、wake输入判定与共享Worker候选，2027-01-02
+
+Rules是指令，不是权限授予；operator内部同步与read/operator公开导入候选分别限定原root Workspace。入库/首次Session pin不改变已有会话。共享External候选为单tenant同进程并按token/identity隔离路由，不是跨租户或进程安全沙箱。 后续main对委派原Turn与当前Session审批快照及参与主体在SQL准入再核验，Plan和被委派Turn仍不可继续委派。
+
+对照main `7efe2f06b0be`；旧日期段落保留原时点，本段校准当前状态。仅源码及文档静态复核，未执行产品测试、build/typecheck、CI、SQL/进程/provider/浏览器或性能验收。
+
+- [#23367](https://github.com/QwenLM/qwen-code/pull/23367)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23367|PR #23367]]。
+- [#23436](https://github.com/QwenLM/qwen-code/pull/23436)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23436|PR #23436]]。
+- [#23511](https://github.com/QwenLM/qwen-code/pull/23511)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23511|PR #23511]]。
+- [#23731](https://github.com/QwenLM/qwen-code/pull/23731)（open）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23731|PR #23731]]。
+- [#23733](https://github.com/QwenLM/qwen-code/pull/23733)（open）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23733|PR #23733]]。
+
+
 ## 委派完整链路、模型声明与导入候选，2027-01-01
 
 direct模型选择由宿主担保actor，grant不替代Workspace读/operator、revision与旧Turn冻结；目录声明不能给mandatory模型强制none。Skill禁用仅收窄可用性，不授予额外权限；Rules即使候选激活也只是上下文，不是安全沙箱。

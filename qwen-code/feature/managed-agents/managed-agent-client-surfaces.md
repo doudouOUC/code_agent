@@ -1,5 +1,20 @@
 # Managed 普通客户端、交互与事件投影
 
+## Rules落地、wake输入判定与共享Worker候选，2027-01-02
+
+公开JSONL HTTP已重基并合入main，UI候选尚保留旧stack；公开入口落地不等于UI交付或二者兼容已验收。Rules GET/POST公开导入仅本地/SSH候选。关闭的live-overlay测试只调整测试时间基准，不是本轮生产列表或ETag修复。
+
+对照main `7efe2f06b0be`；旧日期段落保留原时点，本段校准当前状态。仅源码及文档静态复核，未执行产品测试、build/typecheck、CI、SQL/进程/provider/浏览器或性能验收。
+
+- [#23367](https://github.com/QwenLM/qwen-code/pull/23367)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23367|PR #23367]]。
+- [#23436](https://github.com/QwenLM/qwen-code/pull/23436)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23436|PR #23436]]。
+- [#23497](https://github.com/QwenLM/qwen-code/pull/23497)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23497|PR #23497]]。
+- [#23510](https://github.com/QwenLM/qwen-code/pull/23510)（merged）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23510|PR #23510]]。
+- [#23523](https://github.com/QwenLM/qwen-code/pull/23523)（open）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23523|PR #23523]]。
+- [#23583](https://github.com/QwenLM/qwen-code/pull/23583)（closed）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23583|PR #23583]]。
+- [#23733](https://github.com/QwenLM/qwen-code/pull/23733)（open）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23733|PR #23733]]。
+
+
 ## 委派完整链路、模型声明与导入候选，2027-01-01
 
 Managed创建/切模型UI依据options提供tier、toggle或none，能力缺失不展示；切换保目标支持的原effort并验revision/响应。JSONL导入对话框、HTTP与worker编排仍open，无本轮浏览器或上传验收。readonly delegation Task ID不替代授权。

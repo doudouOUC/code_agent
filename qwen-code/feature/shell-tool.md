@@ -1,5 +1,14 @@
 # Shell 工具执行语义技术方案
 
+## Rules落地、wake输入判定与共享Worker候选，2027-01-02
+
+共享External候选为每binding独立executor/terminal/publication，共享进程与outbox预算；重叠mount、跨tenant、privateRoot及非workspace/developer-process-group配置拒绝。drain只停该槽且保存原证明，不能冒充生产自动扩容或强文件系统隔离。
+
+对照main `7efe2f06b0be`；旧日期段落保留原时点，本段校准当前状态。仅源码及文档静态复核，未执行产品测试、build/typecheck、CI、SQL/进程/provider/浏览器或性能验收。
+
+- [#23731](https://github.com/QwenLM/qwen-code/pull/23731)（open）：[[qwen-code/weekly-report/2026-12-28_2027-01-03/implementations/pr-23731|PR #23731]]。
+
+
 ## 委派完整链路、模型声明与导入候选，2027-01-01
 
 External后台现默认使用可监督的developer-process-group路径，启动gate先记ledger再放行；最新Worker响应声明为1才允许Broker后台准入。每run outbox8MiB、Worker共享64MiB，不是RSS硬上限；任何显式非1变量关闭。Linux测试cgroup改动仅fixture未执行。
